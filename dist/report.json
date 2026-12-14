@@ -1,0 +1,25 @@
+{
+  "updated_at_cst": "2026-12-14 12:26:06 CST",
+  "total_candidates": 16713,
+  "checked_count": 2800,
+  "carousel_candidates": 2800,
+  "valid_carousel_count": 40,
+  "invalid_carousel_count": 2760,
+  "valid_all_count": 40,
+  "invalid_all_count": 2760,
+  "avg_latency_ms": 2195,
+  "top_carousel_groups": [
+    {
+      "group": "综合频道",
+      "count": 40
+    }
+  ],
+  "links": {
+    "accelerated_lunbo_m3u": "https://github.niefeng.eu.org/https://raw.githubusercontent.com/niefeng712/iptv-lunbo-auto/main/dist/lunbo.m3u",
+    "accelerated_lunbo_txt": "https://github.niefeng.eu.org/https://raw.githubusercontent.com/niefeng712/iptv-lunbo-auto/main/dist/lunbo.txt",
+    "accelerated_all_m3u": "https://github.niefeng.eu.org/https://raw.githubusercontent.com/niefeng712/iptv-lunbo-auto/main/dist/all.m3u",
+    "accelerated_all_txt": "https://github.niefeng.eu.org/https://raw.githubusercontent.com/niefeng712/iptv-lunbo-auto/main/dist/all.txt",
+    "raw_lunbo_m3u": "https://raw.githubusercontent.com/niefeng712/iptv-lunbo-auto/main/dist/lunbo.m3u",
+    "raw_lunbo_txt": "https://raw.githubusercontent.com/niefeng712/iptv-lunbo-auto/main/dist/lunbo.txt"
+  }
+}
