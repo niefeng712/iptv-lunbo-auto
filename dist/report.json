@@ -1,76 +1,48 @@
 {
-  "updated_at_cst": "2026-12-14 13:13:02 CST",
-  "total_candidates": 7838,
-  "checked_count": 1822,
-  "carousel_candidates": 1541,
-  "unique_carousel_programs": 198,
-  "valid_carousel_count": 243,
-  "invalid_carousel_count": 1215,
-  "merged_duplicates_count": 83,
-  "valid_all_count": 313,
-  "invalid_all_count": 1426,
-  "avg_latency_ms": 725,
-  "avg_speed_kbps": 1285.8,
+  "updated_at_cst": "2026-12-14 13:29:32 CST",
+  "total_candidates": 7834,
+  "checked_count": 1976,
+  "carousel_candidates": 1695,
+  "unique_carousel_programs": 216,
+  "valid_carousel_count": 260,
+  "invalid_carousel_count": 1360,
+  "merged_duplicates_count": 75,
+  "valid_all_count": 359,
+  "invalid_all_count": 1541,
+  "avg_latency_ms": 846,
+  "avg_speed_kbps": 1759.4,
   "top_carousel_groups": [
     {
-      "group": "电影频道",
-      "count": 55
-    },
-    {
-      "group": "电影",
-      "count": 30
-    },
-    {
-      "group": "电视剧频道",
-      "count": 29
-    },
-    {
-      "group": "春晚频道",
-      "count": 21
-    },
-    {
-      "group": "电视剧",
-      "count": 18
-    },
-    {
-      "group": "历年春晚",
-      "count": 17
-    },
-    {
-      "group": "纪录频道",
-      "count": 9
-    },
-    {
-      "group": "经典剧场",
-      "count": 8
-    },
-    {
-      "group": "儿童频道",
-      "count": 7
+      "group": "电影轮播",
+      "count": 74
     },
     {
       "group": "电视剧轮播",
-      "count": 7
+      "count": 74
     },
     {
-      "group": "央视付费频道",
-      "count": 6
+      "group": "经典剧场",
+      "count": 15
+    },
+    {
+      "group": "少儿动漫",
+      "count": 18
     },
     {
       "group": "纪录片",
-      "count": 5
+      "count": 30
     },
     {
-      "group": "湖南频道",
-      "count": 4
+      "group": "历年春晚",
+      "count": 37
     },
     {
-      "group": "港澳台",
-      "count": 3
+      "group": "音乐与曲艺",
+      "count": 2
     },
     {
-      "group": "福建频道",
-      "count": 3
+      "group": "综合轮播",
+      "count": 10
     }
   ],
   "links": {
