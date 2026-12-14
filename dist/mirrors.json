@@ -1,2571 +1,3212 @@
 [
   {
-    "program": "靖天电影台",
-    "program_key": "靖天电影台",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://4gtv.cnlive.club/channel/3fcf6ae8/index.m3u8?q=1782639885837",
-    "latency_ms": 48,
-    "speed_kbps": 6146.4,
-    "speed_score": 86.46,
-    "backups": []
-  },
-  {
-    "program": "笑傲江湖",
-    "program_key": "笑傲江湖",
-    "tested_valid_mirrors": 4,
-    "selected_url": "https://alimov2.a.kwimgs.com/upic/2023/03/07/20/BMjAyMzAzMDcyMDMyNDdfNjE2NzgxMTQwXzk3NzEzNDY4NjgxXzBfMw==_b_B75baa98fedb7da382eb4a29e5f7df2bf.mp4",
-    "latency_ms": 107,
-    "speed_kbps": 3834.4,
-    "speed_score": 57.04,
-    "backups": [
+    "program": "第一剧场",
+    "program_key": "第一剧场",
+    "total_valid_mirrors": 5,
+    "kept_top_mirrors": [
       {
-        "url": "https://vd4.bdstatic.com/mda-ki3e6haxdv0x0tgr/v1-cae/mda-ki3e6haxdv0x0tgr.mp4?auth_key=1602763155-0-0-1dae92370a0b1d7d9dca0d3d9c748b00&bcevod_channel=searchbox_feed&pd=1&pt=3&abtest=8797_2&sle=1&sl=537&split=597343",
+        "rank": 1,
+        "url": "http://198.204.228.26/live/dyjc.m3u8",
         "source": "CCSH 综合电影与剧场",
-        "latency_ms": 855,
-        "speed_kbps": 1638.6
+        "latency_ms": 131,
+        "speed_kbps": 927.2,
+        "speed_score": 23.04
       },
       {
-        "url": "https://live.metshop.top/huya/26355790",
+        "rank": 2,
+        "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=dyjc",
         "source": "Guovin 精选剧场与动画",
-        "latency_ms": 1022,
-        "speed_kbps": 1353.9
+        "latency_ms": 192,
+        "speed_kbps": 1152.6,
+        "speed_score": 18.94
       },
       {
-        "url": "http://live.ottiptv.cc/huya/26355790",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 978,
-        "speed_kbps": 1314.6
-      }
-    ]
-  },
-  {
-    "program": "春晚2011",
-    "program_key": "春晚2011",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://alimov2.a.kwimgs.com/upic/2023/01/16/11/BMjAyMzAxMTYxMTA3MjFfNDAzMDAxOTlfOTM3MjcyMjA3ODhfMF8z_b_B8214200efc869dc6fcf99dad619fa4c1.mp4",
-    "latency_ms": 383,
-    "speed_kbps": 5024.6,
-    "speed_score": 55.47,
-    "backups": []
-  },
-  {
-    "program": "春晚2022",
-    "program_key": "春晚2022",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://alimov2.a.kwimgs.com/upic/2022/02/01/11/BMjAyMjAyMDExMTEwMjNfNDAzMDAxOTlfNjYzNzA4MTk4NzNfMF8z_b_B898cc7ddd0025bf54ddb18ec1f723c84.mp4",
-    "latency_ms": 120,
-    "speed_kbps": 3812.7,
-    "speed_score": 54.79,
-    "backups": []
-  },
-  {
-    "program": "春晚2021",
-    "program_key": "春晚2021",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://alimov2.a.kwimgs.com/upic/2022/01/30/17/BMjAyMjAxMzAxNzE4NTJfNDAzMDAxOTlfNjYxNzUzOTg3NjlfMF8z_b_Be41d9503181d7b0608a839ed401e02c2.mp4",
-    "latency_ms": 127,
-    "speed_kbps": 3857.2,
-    "speed_score": 54.32,
-    "backups": []
-  },
-  {
-    "program": "2001年春晚",
-    "program_key": "2001年春晚",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/20/BMjAyMzAxMTMyMDA5MjJfNDAzMDAxOTlfOTM0OTkwNDQyMDFfMF8z_b_B70592cb7c4054e9cabb675e849bbf4bd.mp4",
-    "latency_ms": 421,
-    "speed_kbps": 4946.4,
-    "speed_score": 54.21,
-    "backups": []
-  },
-  {
-    "program": "2018年春晚",
-    "program_key": "2018年春晚",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://alimov2.a.kwimgs.com/upic/2023/01/06/16/BMjAyMzAxMDYxNjMxMTRfNDAzMDAxOTlfOTI4OTY2ODE2MTBfMF8z_b_B11a778e34390a21de42d407e94f45b91.mp4",
-    "latency_ms": 200,
-    "speed_kbps": 4316.9,
-    "speed_score": 53.17,
-    "backups": []
-  },
-  {
-    "program": "2007年春晚",
-    "program_key": "2007年春晚",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/20/BMjAyMzAxMTMyMDA5MjJfNDAzMDAxOTlfOTM0OTkwNDQzMjNfMF8z_b_B00b069c7899976459ceeaa99353dfefe.mp4",
-    "latency_ms": 328,
-    "speed_kbps": 4319.9,
-    "speed_score": 49.3,
-    "backups": []
-  },
-  {
-    "program": "2009年春晚",
-    "program_key": "2009年春晚",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/20/BMjAyMzAxMTMyMDA5MjJfNDAzMDAxOTlfOTM0OTkwNDQzOTBfMF8z_b_B29a36a85e0277f6c2a1f033ef7c10708.mp4",
-    "latency_ms": 296,
-    "speed_kbps": 4246.6,
-    "speed_score": 49.22,
-    "backups": []
-  },
-  {
-    "program": "春晚2020",
-    "program_key": "春晚2020",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://alimov2.a.kwimgs.com/upic/2022/01/30/17/BMjAyMjAxMzAxNzA5NDdfNDAzMDAxOTlfNjYxNzQ2MDAyMTFfMF8z_b_B5d51d9564c5670dc66faeba20aa7af3f.mp4",
-    "latency_ms": 156,
-    "speed_kbps": 3545.8,
-    "speed_score": 48.28,
-    "backups": []
-  },
-  {
-    "program": "春晚2017",
-    "program_key": "春晚2017",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/20/BMjAyMzAxMTMyMDA5MjJfNDAzMDAxOTlfOTM0OTkwNDQ2NDhfMF8z_b_B6527b0c2ce3dda1d9b3f34edd4fdb9aa.mp4",
-    "latency_ms": 202,
-    "speed_kbps": 3763.5,
-    "speed_score": 47.54,
-    "backups": []
-  },
-  {
-    "program": "2013年春晚",
-    "program_key": "2013年春晚",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/20/BMjAyMzAxMTMyMDA5MjJfNDAzMDAxOTlfOTM0OTkwNDQ1NjNfMF8z_b_B4fea55408dca4471a68a963ae096be59.mp4",
-    "latency_ms": 291,
-    "speed_kbps": 3959.5,
-    "speed_score": 46.47,
-    "backups": []
-  },
-  {
-    "program": "春晚2015",
-    "program_key": "春晚2015",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/20/BMjAyMzAxMTMyMDA5MjJfNDAzMDAxOTlfOTM0OTkwNDQ2MTZfMF8z_b_B4851f43f5a2bc2871a9b0ec87294a6e7.mp4",
-    "latency_ms": 327,
-    "speed_kbps": 3947.4,
-    "speed_score": 45.59,
-    "backups": []
-  },
-  {
-    "program": "春晚1999",
-    "program_key": "春晚1999",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/20/BMjAyMzAxMTMyMDA5MjJfNDAzMDAxOTlfOTM0OTkwNDQxNTRfMF8z_b_B0b5e52bc003285ef66ec0cbb2be08556.mp4",
-    "latency_ms": 414,
-    "speed_kbps": 3967.9,
-    "speed_score": 44.51,
-    "backups": []
-  },
-  {
-    "program": "2000年春晚",
-    "program_key": "2000年春晚",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/21/BMjAyMzAxMTMyMTE4MzRfNDAzMDAxOTlfOTM1MDY4ODIxMTNfMF8z_b_Bdddf4e7ef0ff6cfd477857bb40e78419.mp4",
-    "latency_ms": 462,
-    "speed_kbps": 3958.9,
-    "speed_score": 43.92,
-    "backups": []
-  },
-  {
-    "program": "2010年春晚",
-    "program_key": "2010年春晚",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/20/BMjAyMzAxMTMyMDA5MjJfNDAzMDAxOTlfOTM0OTkwNDQ0MjlfMF8z_b_B8818807a00eed329a69fb494f405bd43.mp4",
-    "latency_ms": 542,
-    "speed_kbps": 3965.6,
-    "speed_score": 43.35,
-    "backups": []
-  },
-  {
-    "program": "春晚1987",
-    "program_key": "春晚1987",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://alimov2.a.kwimgs.com/upic/2022/01/31/16/BMjAyMjAxMzExNjAwMDhfNDAzMDAxOTlfNjYyNzMyNjMyMDNfMF8z_b_B570493ed8f7200d4013a66b2d21b2de9.mp4",
-    "latency_ms": 482,
-    "speed_kbps": 3903.9,
-    "speed_score": 43.19,
-    "backups": []
-  },
-  {
-    "program": "春晚1989",
-    "program_key": "春晚1989",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://alimov2.a.kwimgs.com/upic/2022/01/31/16/BMjAyMjAxMzExNjAwMTVfNDAzMDAxOTlfNjYyNzMyNzQ2OTlfMF8z_b_Be477b27b9ce655d2372df56a5a3d96ef.mp4",
-    "latency_ms": 455,
-    "speed_kbps": 3809.0,
-    "speed_score": 42.49,
-    "backups": []
-  },
-  {
-    "program": "春晚1985",
-    "program_key": "春晚1985",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://alimov2.a.kwimgs.com/upic/2022/01/31/16/BMjAyMjAxMzExNjAwMDFfNDAzMDAxOTlfNjYyNzMyNTAwMzJfMF8z_b_Be73c5abcbc0eeb2ec9fce6842e1362a4.mp4",
-    "latency_ms": 469,
-    "speed_kbps": 3815.4,
-    "speed_score": 42.42,
-    "backups": []
-  },
-  {
-    "program": "春晚2008",
-    "program_key": "春晚2008",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/20/BMjAyMzAxMTMyMDA5MjJfNDAzMDAxOTlfOTM0OTkwNDQzNTNfMF8z_b_Bd7346962e61bd7b84e11a1fa6e4616f9.mp4",
-    "latency_ms": 392,
-    "speed_kbps": 3707.4,
-    "speed_score": 42.18,
-    "backups": []
-  },
-  {
-    "program": "1995年春晚",
-    "program_key": "1995年春晚",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/20/BMjAyMzAxMTMyMDA5MjJfNDAzMDAxOTlfOTM0OTkwNDQwNzVfMF8z_b_B811c0dec6b9a3d3074a18522c185010a.mp4",
-    "latency_ms": 515,
-    "speed_kbps": 3823.8,
-    "speed_score": 42.12,
-    "backups": []
-  },
-  {
-    "program": "1996年春晚",
-    "program_key": "1996年春晚",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/22/BMjAyMzAxMTMyMjEwMDNfNDAzMDAxOTlfOTM1MTIzMzYxNTJfMF8z_b_Bd841eae10ab1c9955ef55fbedfae6c45.mp4",
-    "latency_ms": 501,
-    "speed_kbps": 3803.9,
-    "speed_score": 42.03,
-    "backups": []
-  },
-  {
-    "program": "春晚1983",
-    "program_key": "春晚1983",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://alimov2.a.kwimgs.com/upic/2022/01/31/15/BMjAyMjAxMzExNTU5MTRfNDAzMDAxOTlfNjYyNzMxNjcwMjBfMF8z_b_Beb3bda599f76c60c463c433ca7460153.mp4",
-    "latency_ms": 480,
-    "speed_kbps": 3748.7,
-    "speed_score": 41.65,
-    "backups": []
-  },
-  {
-    "program": "1993年春晚",
-    "program_key": "1993年春晚",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/22/BMjAyMzAxMTMyMjEwMDNfNDAzMDAxOTlfOTM1MTIzMzYwODJfMF8z_b_B647d10e431b4cc5e48e6c77347d69021.mp4",
-    "latency_ms": 554,
-    "speed_kbps": 3779.8,
-    "speed_score": 41.41,
-    "backups": []
-  },
-  {
-    "program": "春晚1984",
-    "program_key": "春晚1984",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://alimov2.a.kwimgs.com/upic/2022/01/31/15/BMjAyMjAxMzExNTU5NTRfNDAzMDAxOTlfNjYyNzMyMzg3MTRfMF8z_b_B192356dadbc90d207ba16964d4c2914c.mp4",
-    "latency_ms": 474,
-    "speed_kbps": 3701.1,
-    "speed_score": 41.23,
-    "backups": []
-  },
-  {
-    "program": "春晚1991",
-    "program_key": "春晚1991",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://alimov2.a.kwimgs.com/upic/2022/01/31/16/BMjAyMjAxMzExNjI2MTVfNDAzMDAxOTlfNjYyNzYwNjUxNjVfMF8z_b_B8feb7b85888678d71bf37a259c6850f6.mp4",
-    "latency_ms": 427,
-    "speed_kbps": 3556.3,
-    "speed_score": 40.25,
-    "backups": []
-  },
-  {
-    "program": "春晚1988",
-    "program_key": "春晚1988",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://alimov2.a.kwimgs.com/upic/2022/01/31/16/BMjAyMjAxMzExNjAwMTJfNDAzMDAxOTlfNjYyNzMyNjkxNjBfMF8z_b_B8c835b83a92d25bde81ba22c5cd9521e.mp4",
-    "latency_ms": 473,
-    "speed_kbps": 3532.1,
-    "speed_score": 39.55,
-    "backups": []
-  },
-  {
-    "program": "2003年春晚",
-    "program_key": "2003年春晚",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://alimov2.a.kwimgs.com/upic/2023/01/14/23/BMjAyMzAxMTQyMzQxNDdfNDAzMDAxOTlfOTM2MTU0MTk1NDFfMF8z_b_B182749d2cd2ea9323639254af385f24b.mp4",
-    "latency_ms": 380,
-    "speed_kbps": 3406.3,
-    "speed_score": 39.33,
-    "backups": []
-  },
-  {
-    "program": "天龙八部",
-    "program_key": "天龙八部",
-    "tested_valid_mirrors": 4,
-    "selected_url": "https://txmov2.a.kwimgs.com/upic/2021/02/26/11/BMjAyMTAyMjYxMTAwNTBfNDAzMDAxOTlfNDUwNDcyNzM5MTRfMF8z_b_B75ed716649c36f65fc2354f75dba47a5.mp4",
-    "latency_ms": 475,
-    "speed_kbps": 3504.3,
-    "speed_score": 39.25,
-    "backups": [
-      {
-        "url": "https://live.metshop.top/huya/20985816",
+        "rank": 3,
+        "url": "http://38.75.136.137:98/gslb/dsdqpub/dyjc.m3u8?auth=testpub",
         "source": "Guovin 精选剧场与动画",
-        "latency_ms": 944,
-        "speed_kbps": 922.8
-      },
-      {
-        "url": "https://live.ottiptv.cc/huya/20985816",
-        "source": "Guovin 精选剧场与动画",
-        "latency_ms": 932,
-        "speed_kbps": 902.4
-      },
-      {
-        "url": "https://godmusic.bs2dl.yy.com/dHZlZmVhMWUxMDYzYjQ0ZmJkYjU4MmE4NDlkYjRmNmMxMy0xMTY2Mzk0Njky?Cf=cf.mp4",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 959,
-        "speed_kbps": 436.8
-      }
-    ]
-  },
-  {
-    "program": "1994年春晚",
-    "program_key": "1994年春晚",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/22/BMjAyMzAxMTMyMjEwMDNfNDAzMDAxOTlfOTM1MTIzMzYxMjNfMF8z_b_B3dde97f36273f04403d4dc5eec611a35.mp4",
-    "latency_ms": 531,
-    "speed_kbps": 3363.7,
-    "speed_score": 37.4,
-    "backups": []
-  },
-  {
-    "program": "2004年春晚",
-    "program_key": "2004年春晚",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/21/BMjAyMzAxMTMyMTE4MzRfNDAzMDAxOTlfOTM1MDY4ODIxOTVfMF8z_b_B86c4430b82ff5a7f4e8132f6ee558536.mp4",
-    "latency_ms": 373,
-    "speed_kbps": 3168.2,
-    "speed_score": 37.04,
-    "backups": []
-  },
-  {
-    "program": "2005年春晚",
-    "program_key": "2005年春晚",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/20/BMjAyMzAxMTMyMDA5MjJfNDAzMDAxOTlfOTM0OTkwNDQyMzhfMF8z_b_B35ad7cc86aec8fc9e5ddfb31fc7bed63.mp4",
-    "latency_ms": 354,
-    "speed_kbps": 3102.5,
-    "speed_score": 36.67,
-    "backups": []
-  },
-  {
-    "program": "春晚1986",
-    "program_key": "春晚1986",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://alimov2.a.kwimgs.com/upic/2022/01/31/16/BMjAyMjAxMzExNjAwMDRfNDAzMDAxOTlfNjYyNzMyNTU0OTRfMF8z_b_B24f7d19f1132fa5d7f502f8377ad5567.mp4",
-    "latency_ms": 474,
-    "speed_kbps": 3240.6,
-    "speed_score": 36.63,
-    "backups": []
-  },
-  {
-    "program": "2002年春晚",
-    "program_key": "2002年春晚",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/21/BMjAyMzAxMTMyMTE4MzRfNDAzMDAxOTlfOTM1MDY4ODIxNDdfMF8z_b_Ba6271d10b7e6cfae83759033a091f257.mp4",
-    "latency_ms": 396,
-    "speed_kbps": 3113.3,
-    "speed_score": 36.18,
-    "backups": []
-  },
-  {
-    "program": "2006年春晚",
-    "program_key": "2006年春晚",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/20/BMjAyMzAxMTMyMDA5MjJfNDAzMDAxOTlfOTM0OTkwNDQyNzlfMF8z_b_Bbc3703fc331dc994c50859c19aad28ff.mp4",
-    "latency_ms": 355,
-    "speed_kbps": 3053.9,
-    "speed_score": 36.17,
-    "backups": []
-  },
-  {
-    "program": "2014年春晚",
-    "program_key": "2014年春晚",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://alimov2.a.kwimgs.com/upic/2023/01/06/16/BMjAyMzAxMDYxNjMxMTNfNDAzMDAxOTlfOTI4OTY2ODAzNjlfMF8z_b_Bdee65c77f9e7b2120a185c919dad81d2.mp4",
-    "latency_ms": 267,
-    "speed_kbps": 2853.7,
-    "speed_score": 36.03,
-    "backups": []
-  },
-  {
-    "program": "DJ13首《经典老歌》",
-    "program_key": "dj13首《经典老歌》",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://vd4.bdstatic.com/mda-igbpw1bm4vdxitj0/logo/sc/mda-igbpw1bm4vdxitj0.mp4",
-    "latency_ms": 199,
-    "speed_kbps": 2554.7,
-    "speed_score": 35.6,
-    "backups": []
-  },
-  {
-    "program": "上海滩",
-    "program_key": "上海滩",
-    "tested_valid_mirrors": 2,
-    "selected_url": "https://vd4.bdstatic.com/mda-keck5jhdaagebxkm/v1-cae/mda-keck5jhdaagebxkm.mp4?auth_key=1602762530-0-0-3e02c62e492e00c28c5557d41188d769&bcevod_channel=searchbox_feed&pd=1&pt=3&abtest=8797_2&sle=1&sl=288&split=391503",
-    "latency_ms": 202,
-    "speed_kbps": 1623.1,
-    "speed_score": 26.13,
-    "backups": [
-      {
-        "url": "https://txmov2.a.kwimgs.com/upic/2021/02/22/22/BMjAyMTAyMjIyMjU2NDFfMTI0MzE0NjMyOF80NDg1MDgzMTY5NF8yXzM=_b_B35aa4e9376173041991a9a379ff4ac56.mp4",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 353,
-        "speed_kbps": 1106.2
-      }
-    ]
-  },
-  {
-    "program": "解说_亮哥讲电影",
-    "program_key": "解说亮哥讲",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://lbds.us.ci/16144175",
-    "latency_ms": 884,
-    "speed_kbps": 2528.7,
-    "speed_score": 26.05,
-    "backups": []
-  },
-  {
-    "program": "电影_经典女神",
-    "program_key": "经典女神",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://lbds.us.ci/11352909",
-    "latency_ms": 1448,
-    "speed_kbps": 2557.7,
-    "speed_score": 25.46,
-    "backups": []
-  },
-  {
-    "program": "CGTN纪录",
-    "program_key": "cgtn纪录",
-    "tested_valid_mirrors": 2,
-    "selected_url": "https://0472.org/hls/cgtnd.m3u8",
-    "latency_ms": 105,
-    "speed_kbps": 628.6,
-    "speed_score": 25.33,
-    "backups": [
-      {
-        "url": "https://english-livebkali.cgtn.com/live/doccgtn_0.m3u8",
-        "source": "Kimentanm 历年春晚与4K",
-        "latency_ms": 551,
-        "speed_kbps": 326.6
-      }
-    ]
-  },
-  {
-    "program": "美食星球",
-    "program_key": "美食星球",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://167.88.62.43:64017/0.ts",
-    "latency_ms": 123,
-    "speed_kbps": 832.4,
-    "speed_score": 24.58,
-    "backups": []
-  },
-  {
-    "program": "Discovery",
-    "program_key": "discovery",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/477713.m3u8",
-    "latency_ms": 215,
-    "speed_kbps": 1407.9,
-    "speed_score": 23.38,
-    "backups": []
-  },
-  {
-    "program": "喜剧影院",
-    "program_key": "喜剧影院",
-    "tested_valid_mirrors": 2,
-    "selected_url": "http://173.208.234.146/live/vlxjyy.m3u8",
-    "latency_ms": 169,
-    "speed_kbps": 1117.5,
-    "speed_score": 21.51,
-    "backups": [
-      {
-        "url": "http://74.91.26.218:82/live/vlxjyy.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 171,
-        "speed_kbps": 674.7
-      }
-    ]
-  },
-  {
-    "program": "爱情公寓",
-    "program_key": "爱情公寓",
-    "tested_valid_mirrors": 4,
-    "selected_url": "http://173.208.234.146/live/vlaqgy.m3u8",
-    "latency_ms": 170,
-    "speed_kbps": 1117.5,
-    "speed_score": 21.44,
-    "backups": [
-      {
-        "url": "http://74.91.26.218:82/live/vlaqgy.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 171,
-        "speed_kbps": 684.6
-      },
-      {
-        "url": "https://live.metshop.top/huya/11336726",
-        "source": "suxuang 影视剧场频道",
-        "latency_ms": 963,
-        "speed_kbps": 1337.0
-      },
-      {
-        "url": "http://live.ottiptv.cc/huya/11336726",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 896,
-        "speed_kbps": 1346.5
-      }
-    ]
-  },
-  {
-    "program": "成龙",
-    "program_key": "成龙",
-    "tested_valid_mirrors": 6,
-    "selected_url": "http://173.208.234.146/live/vlcl.m3u8",
-    "latency_ms": 170,
-    "speed_kbps": 1114.3,
-    "speed_score": 21.41,
-    "backups": [
-      {
-        "url": "http://74.91.26.218:82/live/vlcl.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 171,
-        "speed_kbps": 671.5
-      },
-      {
-        "url": "http://192.151.150.154/live/lbcl.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 172,
-        "speed_kbps": 673.8
-      },
-      {
-        "url": "https://live.metshop.top/huya/11342386",
-        "source": "vbskycn 影视与纪录轮播",
-        "latency_ms": 1275,
-        "speed_kbps": 1318.6
-      },
-      {
-        "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=lbcl",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 241,
-        "speed_kbps": 646.7
-      }
-    ]
-  },
-  {
-    "program": "闯关东",
-    "program_key": "闯关东",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://173.208.234.146/live/lbchuangguandong.m3u8",
-    "latency_ms": 170,
-    "speed_kbps": 1109.4,
-    "speed_score": 21.36,
-    "backups": []
-  },
-  {
-    "program": "洪金宝",
-    "program_key": "洪金宝",
-    "tested_valid_mirrors": 3,
-    "selected_url": "http://173.208.234.146/live/vlhjb.m3u8",
-    "latency_ms": 170,
-    "speed_kbps": 1108.5,
-    "speed_score": 21.35,
-    "backups": [
-      {
-        "url": "http://74.91.26.218:82/live/vlhjb.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 170,
-        "speed_kbps": 680.2
-      },
-      {
-        "url": "https://lbds.us.ci/11279251",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 817,
-        "speed_kbps": 1280.0
-      }
-    ]
-  },
-  {
-    "program": "林正英",
-    "program_key": "林正英",
-    "tested_valid_mirrors": 5,
-    "selected_url": "http://173.208.234.146/live/vllzy.m3u8",
-    "latency_ms": 170,
-    "speed_kbps": 1103.5,
-    "speed_score": 21.3,
-    "backups": [
-      {
-        "url": "http://74.91.26.218:82/live/vllzy.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 172,
-        "speed_kbps": 685.7
-      },
-      {
-        "url": "http://107.150.60.122/live/lblzy.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 170,
-        "speed_kbps": 669.2
-      },
-      {
-        "url": "https://live.metshop.top/huya/11342421",
-        "source": "vbskycn 影视与纪录轮播",
-        "latency_ms": 1281,
-        "speed_kbps": 1290.4
-      },
-      {
-        "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=lblzy",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 230,
-        "speed_kbps": 680.6
-      }
-    ]
-  },
-  {
-    "program": "康熙王朝",
-    "program_key": "康熙王朝",
-    "tested_valid_mirrors": 2,
-    "selected_url": "http://173.208.234.146/live/lbkangxiwc.m3u8",
-    "latency_ms": 170,
-    "speed_kbps": 1103.3,
-    "speed_score": 21.3,
-    "backups": [
-      {
-        "url": "https://live.metshop.top/huya/11352940",
-        "source": "suxuang 影视剧场频道",
-        "latency_ms": 890,
-        "speed_kbps": 1335.4
-      }
-    ]
-  },
-  {
-    "program": "水浒传",
-    "program_key": "水浒传",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://173.208.234.146/live/vlshz.m3u8",
-    "latency_ms": 170,
-    "speed_kbps": 1101.6,
-    "speed_score": 21.28,
-    "backups": []
-  },
-  {
-    "program": "三国演义",
-    "program_key": "三国演义",
-    "tested_valid_mirrors": 3,
-    "selected_url": "http://173.208.234.146/live/vlsgyy.m3u8",
-    "latency_ms": 170,
-    "speed_kbps": 1099.6,
-    "speed_score": 21.26,
-    "backups": [
-      {
-        "url": "https://live.ottiptv.cc/huya/11602081",
-        "source": "Guovin 精选剧场与动画",
-        "latency_ms": 887,
-        "speed_kbps": 1271.3
-      },
-      {
-        "url": "https://live.metshop.top/huya/11602081",
-        "source": "Guovin 精选剧场与动画",
-        "latency_ms": 890,
-        "speed_kbps": 1251.4
-      }
-    ]
-  },
-  {
-    "program": "武林外传",
-    "program_key": "武林外传",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://173.208.234.146/live/lbwlwz.m3u8",
-    "latency_ms": 170,
-    "speed_kbps": 1096.7,
-    "speed_score": 21.23,
-    "backups": []
-  },
-  {
-    "program": "西游记",
-    "program_key": "西游记",
-    "tested_valid_mirrors": 3,
-    "selected_url": "http://173.208.234.146/live/vlxyj.m3u8",
-    "latency_ms": 170,
-    "speed_kbps": 1090.1,
-    "speed_score": 21.17,
-    "backups": [
-      {
-        "url": "https://live.ottiptv.cc/huya/26355861",
-        "source": "Guovin 精选剧场与动画",
-        "latency_ms": 745,
-        "speed_kbps": 733.4
-      },
-      {
-        "url": "https://live.metshop.top/huya/26355861",
-        "source": "suxuang 影视剧场频道",
-        "latency_ms": 734,
-        "speed_kbps": 723.9
-      }
-    ]
-  },
-  {
-    "program": "父母爱情",
-    "program_key": "父母爱情",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://173.208.234.146/live/lbfumuaiqing.m3u8",
-    "latency_ms": 171,
-    "speed_kbps": 1084.0,
-    "speed_score": 21.04,
-    "backups": []
-  },
-  {
-    "program": "雍正王朝",
-    "program_key": "雍正王朝",
-    "tested_valid_mirrors": 2,
-    "selected_url": "http://173.208.234.146/live/lbyongzhengwc.m3u8",
-    "latency_ms": 171,
-    "speed_kbps": 1081.2,
-    "speed_score": 21.01,
-    "backups": [
-      {
-        "url": "https://live.metshop.top/huya/11342439",
-        "source": "xiongjian83 影视剧场轮播",
-        "latency_ms": 889,
-        "speed_kbps": 1296.6
-      }
-    ]
-  },
-  {
-    "program": "欢笑剧场",
-    "program_key": "欢笑剧场",
-    "tested_valid_mirrors": 2,
-    "selected_url": "http://38.75.136.137:98/gslb/dsdqpub/hxjchd.m3u8?auth=testpub",
-    "latency_ms": 138,
-    "speed_kbps": 687.8,
-    "speed_score": 19.87,
-    "backups": [
-      {
-        "url": "http://204.12.221.218:8181/3m1080p/hxjchd.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 173,
-        "speed_kbps": 673.7
-      }
-    ]
-  },
-  {
-    "program": "CHC动作电影",
-    "program_key": "chc动作电影",
-    "tested_valid_mirrors": 3,
-    "selected_url": "http://38.75.136.137:98/gslb/dsdqpub/chcdz.m3u8?auth=testpub",
-    "latency_ms": 138,
-    "speed_kbps": 684.3,
-    "speed_score": 19.84,
-    "backups": [
-      {
-        "url": "http://107.150.60.122/live/chcdz.m3u8",
-        "source": "Guovin 精选剧场与动画",
-        "latency_ms": 170,
-        "speed_kbps": 685.8
-      },
-      {
-        "url": "http://198.204.228.26/live/chcdz.m3u8",
-        "source": "Guovin 精选剧场与动画",
-        "latency_ms": 225,
-        "speed_kbps": 680.3
-      }
-    ]
-  },
-  {
-    "program": "求索纪录",
-    "program_key": "求索纪录",
-    "tested_valid_mirrors": 6,
-    "selected_url": "http://38.75.136.137:98/gslb/dsdqpub/qsjl.m3u8?auth=testpub",
-    "latency_ms": 138,
-    "speed_kbps": 678.4,
-    "speed_score": 19.78,
-    "backups": [
-      {
-        "url": "http://192.151.150.154/live/qsjl.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 169,
-        "speed_kbps": 688.9
-      },
-      {
-        "url": "http://107.150.60.122/live/qsjl.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 170,
-        "speed_kbps": 684.9
-      },
-      {
-        "url": "http://192.187.124.34:81/live/qsjl.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 171,
-        "speed_kbps": 691.7
-      },
-      {
-        "url": "http://173.208.212.130:8181/1080p/qsjl.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 171,
-        "speed_kbps": 680.3
-      }
-    ]
-  },
-  {
-    "program": "CHC家庭影院",
-    "program_key": "chc家庭影院",
-    "tested_valid_mirrors": 5,
-    "selected_url": "http://38.75.136.137:98/gslb/dsdqpub/chcjt.m3u8?auth=testpub",
-    "latency_ms": 137,
-    "speed_kbps": 663.7,
-    "speed_score": 19.74,
-    "backups": [
-      {
-        "url": "http://192.151.150.154/live/chcjt.m3u8",
-        "source": "Guovin 精选剧场与动画",
-        "latency_ms": 171,
-        "speed_kbps": 663.7
-      },
-      {
-        "url": "http://107.150.60.122/live/chcjt.m3u8",
-        "source": "Guovin 精选剧场与动画",
-        "latency_ms": 172,
-        "speed_kbps": 667.9
-      },
-      {
-        "url": "http://198.204.228.26/live/chcjt.m3u8",
-        "source": "Guovin 精选剧场与动画",
-        "latency_ms": 172,
-        "speed_kbps": 667.6
-      },
-      {
-        "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=chcjt",
-        "source": "Guovin 精选剧场与动画",
-        "latency_ms": 232,
-        "speed_kbps": 653.9
-      }
-    ]
-  },
-  {
-    "program": "深圳少儿",
-    "program_key": "深圳少儿",
-    "tested_valid_mirrors": 6,
-    "selected_url": "http://38.75.136.137:98/gslb/dsdqbv/gdszse.m3u8?auth=test20251009",
-    "latency_ms": 139,
-    "speed_kbps": 678.8,
-    "speed_score": 19.68,
-    "backups": [
-      {
-        "url": "http://198.204.228.26/live/gdszse.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 169,
-        "speed_kbps": 688.7
-      },
-      {
-        "url": "http://173.208.212.130:8181/720p/gdszse.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 170,
-        "speed_kbps": 684.5
-      },
-      {
-        "url": "http://173.208.212.130:8181/1080p/gdszse.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 170,
-        "speed_kbps": 682.7
-      },
-      {
-        "url": "http://sagrad.org:8181/3m1080p/gdszse.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 172,
-        "speed_kbps": 693.4
-      }
-    ]
-  },
-  {
-    "program": "卡酷少儿",
-    "program_key": "卡酷少儿",
-    "tested_valid_mirrors": 6,
-    "selected_url": "http://38.75.136.137:98/gslb/dsdqpub/btvkk.m3u8?auth=testpub",
-    "latency_ms": 139,
-    "speed_kbps": 678.2,
-    "speed_score": 19.67,
-    "backups": [
-      {
-        "url": "http://107.150.60.122/live/btvkk.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 170,
-        "speed_kbps": 687.3
-      },
-      {
-        "url": "http://204.12.221.218:8181/3m1080p/btvkk.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 171,
-        "speed_kbps": 684.8
-      },
-      {
-        "url": "http://173.208.212.130:8181/720p/btvkk.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 171,
-        "speed_kbps": 669.1
-      },
-      {
-        "url": "http://192.151.150.154/live/btvkk.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 171,
-        "speed_kbps": 657.8
-      }
-    ]
-  },
-  {
-    "program": "福建电视剧",
-    "program_key": "福建电视剧",
-    "tested_valid_mirrors": 6,
-    "selected_url": "http://38.75.136.137:98/gslb/dsdqbv/fjds.m3u8?auth=test20251009",
-    "latency_ms": 140,
-    "speed_kbps": 678.1,
-    "speed_score": 19.57,
-    "backups": [
-      {
-        "url": "http://173.208.212.130:8181/720p/fjds.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 169,
-        "speed_kbps": 689.9
-      },
-      {
-        "url": "http://198.204.228.26/live/fjds.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 171,
-        "speed_kbps": 682.4
-      },
-      {
-        "url": "http://192.151.150.154/live/fjds.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 172,
-        "speed_kbps": 672.9
-      },
-      {
-        "url": "http://sagrad.org:8181/3m1080p/fjds.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 260,
-        "speed_kbps": 666.2
-      }
-    ]
-  },
-  {
-    "program": "都市剧场",
-    "program_key": "都市剧场",
-    "tested_valid_mirrors": 3,
-    "selected_url": "http://38.75.136.137:98/gslb/dsdqpub/dsjchd.m3u8?auth=testpub",
-    "latency_ms": 140,
-    "speed_kbps": 675.7,
-    "speed_score": 19.54,
-    "backups": [
-      {
-        "url": "http://173.208.212.130:8181/720p/dsjchd.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 170,
-        "speed_kbps": 680.4
-      },
-      {
-        "url": "http://107.150.60.122/live/dsjchd.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 172,
-        "speed_kbps": 668.7
-      }
-    ]
-  },
-  {
-    "program": "陕西西部电影",
-    "program_key": "陕西西部",
-    "tested_valid_mirrors": 7,
-    "selected_url": "http://38.75.136.137:98/gslb/dsdqpub/sntv8.m3u8?auth=testpub",
-    "latency_ms": 141,
-    "speed_kbps": 661.1,
-    "speed_score": 19.3,
-    "backups": [
-      {
-        "url": "http://204.12.221.218:8181/3m1080p/sntv8.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 171,
-        "speed_kbps": 680.7
-      },
-      {
-        "url": "http://107.150.60.122/live/sntv8.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 171,
-        "speed_kbps": 679.2
-      },
-      {
-        "url": "http://173.208.212.130:8181/1080p/sntv8.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 171,
-        "speed_kbps": 675.8
-      },
-      {
-        "url": "http://sagrad.org:8181/3m1080p/sntv8.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 172,
-        "speed_kbps": 679.1
-      }
-    ]
-  },
-  {
-    "program": "欧美影院",
-    "program_key": "欧美影院",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://192.187.124.34:81/live/hsomyy.m3u8",
-    "latency_ms": 170,
-    "speed_kbps": 839.8,
-    "speed_score": 18.66,
-    "backups": []
-  },
-  {
-    "program": "中视经典",
-    "program_key": "中视经典",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://167.88.62.43:64008/0.ts",
-    "latency_ms": 202,
-    "speed_kbps": 860.5,
-    "speed_score": 18.51,
-    "backups": []
-  },
-  {
-    "program": "刘德华",
-    "program_key": "刘德华",
-    "tested_valid_mirrors": 5,
-    "selected_url": "https://vd2.bdstatic.com/mda-pjkfx92jybywmm4j/720p/h264/1697888378863819752/mda-pjkfx92jybywmm4j.mp4",
-    "latency_ms": 1084,
-    "speed_kbps": 1665.5,
-    "speed_score": 18.5,
-    "backups": [
-      {
-        "url": "http://173.208.234.146/live/vlldh.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 227,
-        "speed_kbps": 1105.5
-      },
-      {
-        "url": "http://74.91.26.218:82/live/vlldh.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 229,
-        "speed_kbps": 662.6
-      },
-      {
-        "url": "https://live.metshop.top/huya/11342424",
-        "source": "vbskycn 影视与纪录轮播",
-        "latency_ms": 2029,
-        "speed_kbps": 1337.6
-      },
-      {
-        "url": "http://live.metshop.top/huya/11342424?cdn=alicdn",
-        "source": "vbskycn 影视与纪录轮播",
-        "latency_ms": 2030,
-        "speed_kbps": 1338.7
-      }
-    ]
-  },
-  {
-    "program": "周星驰",
-    "program_key": "周星驰",
-    "tested_valid_mirrors": 5,
-    "selected_url": "http://173.208.234.146/live/vlzxc.m3u8",
-    "latency_ms": 225,
-    "speed_kbps": 1108.9,
-    "speed_score": 18.48,
-    "backups": [
-      {
-        "url": "http://74.91.26.218:82/live/vlzxc.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 226,
-        "speed_kbps": 682.0
-      },
-      {
-        "url": "http://173.208.212.130:8181/720p/lbzxc.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 230,
-        "speed_kbps": 672.5
-      },
-      {
-        "url": "https://live.metshop.top/huya/11342412",
-        "source": "vbskycn 影视与纪录轮播",
-        "latency_ms": 1477,
-        "speed_kbps": 1292.6
-      },
-      {
-        "url": "http://live.metshop.top/huya/11336587?cdn=alicdn",
-        "source": "vbskycn 影视与纪录轮播",
-        "latency_ms": 1859,
-        "speed_kbps": 1294.0
-      }
-    ]
-  },
-  {
-    "program": "经典电影",
-    "program_key": "经典",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://4gtv.cnlive.club/channel/n2eb7240a/index.m3u8?q=1782639885837",
-    "latency_ms": 156,
-    "speed_kbps": 564.9,
-    "speed_score": 18.47,
-    "backups": []
-  },
-  {
-    "program": "CHC影迷电影",
-    "program_key": "chc影迷电影",
-    "tested_valid_mirrors": 2,
-    "selected_url": "http://38.75.136.137:98/gslb/dsdqpub/chchd.m3u8?auth=testpub",
-    "latency_ms": 144,
-    "speed_kbps": 548.3,
-    "speed_score": 17.87,
-    "backups": [
-      {
-        "url": "http://107.150.60.122/live/chchd.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 177,
-        "speed_kbps": 558.7
+        "latency_ms": 185,
+        "speed_kbps": 877.0,
+        "speed_score": 18.08
       }
     ]
   },
   {
     "program": "风云剧场",
     "program_key": "风云剧场",
-    "tested_valid_mirrors": 5,
-    "selected_url": "http://38.75.136.137:98/gslb/dsdqpub/fyjc.m3u8?auth=testpub",
-    "latency_ms": 162,
-    "speed_kbps": 688.8,
-    "speed_score": 17.73,
-    "backups": [
+    "total_valid_mirrors": 5,
+    "kept_top_mirrors": [
       {
+        "rank": 1,
         "url": "http://173.208.212.130:8181/720p/fyjc.m3u8",
         "source": "Guovin 精选剧场与动画",
-        "latency_ms": 226,
-        "speed_kbps": 680.7
+        "latency_ms": 130,
+        "speed_kbps": 926.9,
+        "speed_score": 23.15
       },
       {
-        "url": "http://204.12.221.218:8181/3m1080p/fyjc.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 233,
-        "speed_kbps": 677.2
-      },
-      {
+        "rank": 2,
         "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=fyjc",
         "source": "Guovin 精选剧场与动画",
-        "latency_ms": 346,
-        "speed_kbps": 661.9
+        "latency_ms": 194,
+        "speed_kbps": 1188.3,
+        "speed_score": 19.19
       },
       {
-        "url": "http://192.151.150.154/live/fyjc.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 651,
-        "speed_kbps": 417.8
+        "rank": 3,
+        "url": "http://38.75.136.137:98/gslb/dsdqpub/fyjc.m3u8?auth=testpub",
+        "source": "Guovin 精选剧场与动画",
+        "latency_ms": 184,
+        "speed_kbps": 873.1,
+        "speed_score": 18.1
       }
     ]
   },
   {
-    "program": "第一剧场",
-    "program_key": "第一剧场",
-    "tested_valid_mirrors": 5,
-    "selected_url": "http://38.75.136.137:98/gslb/dsdqpub/dyjc.m3u8?auth=testpub",
-    "latency_ms": 164,
-    "speed_kbps": 684.4,
-    "speed_score": 17.54,
-    "backups": [
+    "program": "刘德华",
+    "program_key": "刘德华",
+    "total_valid_mirrors": 4,
+    "kept_top_mirrors": [
       {
-        "url": "http://198.204.228.26/live/dyjc.m3u8",
+        "rank": 1,
+        "url": "http://173.208.234.146/live/vlldh.m3u8",
         "source": "CCSH 综合电影与剧场",
-        "latency_ms": 227,
-        "speed_kbps": 680.9
+        "latency_ms": 128,
+        "speed_kbps": 2022.6,
+        "speed_score": 34.35
       },
       {
-        "url": "http://192.151.150.154/live/dyjc.m3u8",
+        "rank": 2,
+        "url": "https://live.metshop.top/huya/11342424",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 1977,
+        "speed_kbps": 3255.4,
+        "speed_score": 32.07
+      },
+      {
+        "rank": 3,
+        "url": "http://74.91.26.218:82/live/vlldh.m3u8",
         "source": "CCSH 综合电影与剧场",
-        "latency_ms": 229,
-        "speed_kbps": 673.3
+        "latency_ms": 129,
+        "speed_kbps": 1176.1,
+        "speed_score": 25.76
+      }
+    ]
+  },
+  {
+    "program": "周星驰",
+    "program_key": "周星驰",
+    "total_valid_mirrors": 5,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/11342412",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 1557,
+        "speed_kbps": 6385.1,
+        "speed_score": 63.64
       },
       {
-        "url": "http://107.150.60.122/live/dyjc.m3u8",
-        "source": "Guovin 精选剧场与动画",
-        "latency_ms": 229,
-        "speed_kbps": 667.0
+        "rank": 2,
+        "url": "http://live.metshop.top/huya/11336587?cdn=alicdn",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 1552,
+        "speed_kbps": 6441.5,
+        "speed_score": 62.7
       },
       {
-        "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=dyjc",
+        "rank": 3,
+        "url": "http://173.208.234.146/live/vlzxc.m3u8",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 128,
+        "speed_kbps": 2005.1,
+        "speed_score": 34.18
+      }
+    ]
+  },
+  {
+    "program": "成龙",
+    "program_key": "成龙",
+    "total_valid_mirrors": 6,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/11342386",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 1171,
+        "speed_kbps": 5630.3,
+        "speed_score": 56.51
+      },
+      {
+        "rank": 2,
+        "url": "http://173.208.234.146/live/vlcl.m3u8",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 98,
+        "speed_kbps": 1990.2,
+        "speed_score": 38.81
+      },
+      {
+        "rank": 3,
+        "url": "http://192.151.150.154/live/lbcl.m3u8",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 95,
+        "speed_kbps": 1224.4,
+        "speed_score": 31.8
+      }
+    ]
+  },
+  {
+    "program": "林正英",
+    "program_key": "林正英",
+    "total_valid_mirrors": 4,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/11342421",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 949,
+        "speed_kbps": 5992.7,
+        "speed_score": 60.53
+      },
+      {
+        "rank": 2,
+        "url": "http://173.208.234.146/live/vllzy.m3u8",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 94,
+        "speed_kbps": 1998.9,
+        "speed_score": 39.77
+      },
+      {
+        "rank": 3,
+        "url": "http://107.150.60.122/live/lblzy.m3u8",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 95,
+        "speed_kbps": 1255.5,
+        "speed_score": 32.11
+      }
+    ]
+  },
+  {
+    "program": "之江纪录",
+    "program_key": "之江纪录",
+    "total_valid_mirrors": 3,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://ali-m-l.cztv.com/channels/lantian/channel12/720p.m3u8",
         "source": "Guovin 精选剧场与动画",
-        "latency_ms": 349,
-        "speed_kbps": 666.6
+        "latency_ms": 650,
+        "speed_kbps": 245.6,
+        "speed_score": 5.53
+      },
+      {
+        "rank": 2,
+        "url": "https://ali-m-l.cztv.com/channels/lantian/channel012/1080p.m3u8",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 655,
+        "speed_kbps": 245.0,
+        "speed_score": 5.5
+      },
+      {
+        "rank": 3,
+        "url": "http://ali-m-l.cztv.com/channels/lantian/channel012/1080p.m3u8",
+        "source": "Guovin 精选剧场与动画",
+        "latency_ms": 1614,
+        "speed_kbps": 220.1,
+        "speed_score": 3.44
+      }
+    ]
+  },
+  {
+    "program": "天龙八部",
+    "program_key": "天龙八部",
+    "total_valid_mirrors": 4,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://txmov2.a.kwimgs.com/upic/2021/02/26/11/BMjAyMTAyMjYxMTAwNTBfNDAzMDAxOTlfNDUwNDcyNzM5MTRfMF8z_b_B75ed716649c36f65fc2354f75dba47a5.mp4",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 539,
+        "speed_kbps": 7174.1,
+        "speed_score": 75.45
+      },
+      {
+        "rank": 2,
+        "url": "https://live.metshop.top/huya/20985816",
+        "source": "Guovin 精选剧场与动画",
+        "latency_ms": 563,
+        "speed_kbps": 5608.7,
+        "speed_score": 58.14
+      },
+      {
+        "rank": 3,
+        "url": "https://godmusic.bs2dl.yy.com/dHZlZmVhMWUxMDYzYjQ0ZmJkYjU4MmE4NDlkYjRmNmMxMy0xMTY2Mzk0Njky?Cf=cf.mp4",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 1779,
+        "speed_kbps": 298.6,
+        "speed_score": 4.11
+      }
+    ]
+  },
+  {
+    "program": "笑傲江湖",
+    "program_key": "笑傲江湖",
+    "total_valid_mirrors": 4,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://alimov2.a.kwimgs.com/upic/2023/03/07/20/BMjAyMzAzMDcyMDMyNDdfNjE2NzgxMTQwXzk3NzEzNDY4NjgxXzBfMw==_b_B75baa98fedb7da382eb4a29e5f7df2bf.mp4",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 17,
+        "speed_kbps": 9600.0,
+        "speed_score": 105.0
+      },
+      {
+        "rank": 2,
+        "url": "https://vd4.bdstatic.com/mda-ki3e6haxdv0x0tgr/v1-cae/mda-ki3e6haxdv0x0tgr.mp4?auth_key=1602763155-0-0-1dae92370a0b1d7d9dca0d3d9c748b00&bcevod_channel=searchbox_feed&pd=1&pt=3&abtest=8797_2&sle=1&sl=537&split=597343",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 1066,
+        "speed_kbps": 11146.0,
+        "speed_score": 81.88
+      },
+      {
+        "rank": 3,
+        "url": "https://live.metshop.top/huya/26355790",
+        "source": "Guovin 精选剧场与动画",
+        "latency_ms": 553,
+        "speed_kbps": 5777.4,
+        "speed_score": 59.89
+      }
+    ]
+  },
+  {
+    "program": "上海滩",
+    "program_key": "上海滩",
+    "total_valid_mirrors": 3,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://vd4.bdstatic.com/mda-keck5jhdaagebxkm/v1-cae/mda-keck5jhdaagebxkm.mp4?auth_key=1602762530-0-0-3e02c62e492e00c28c5557d41188d769&bcevod_channel=searchbox_feed&pd=1&pt=3&abtest=8797_2&sle=1&sl=288&split=391503",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 9,
+        "speed_kbps": 10355.1,
+        "speed_score": 105.0
+      },
+      {
+        "rank": 2,
+        "url": "https://txmov2.a.kwimgs.com/upic/2021/02/22/22/BMjAyMTAyMjIyMjU2NDFfMTI0MzE0NjMyOF80NDg1MDgzMTY5NF8yXzM=_b_B35aa4e9376173041991a9a379ff4ac56.mp4",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 13,
+        "speed_kbps": 9600.0,
+        "speed_score": 105.0
+      },
+      {
+        "rank": 3,
+        "url": "https://live.metshop.top/yy/1382745184",
+        "source": "xiongjian83 影视剧场轮播",
+        "latency_ms": 1281,
+        "speed_kbps": 375.1,
+        "speed_score": 3.81
+      }
+    ]
+  },
+  {
+    "program": "求索纪录",
+    "program_key": "求索纪录",
+    "total_valid_mirrors": 6,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://192.187.124.34:81/live/qsjl.m3u8",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 95,
+        "speed_kbps": 1247.2,
+        "speed_score": 32.02
+      },
+      {
+        "rank": 2,
+        "url": "http://192.151.150.154/live/qsjl.m3u8",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 95,
+        "speed_kbps": 1235.4,
+        "speed_score": 31.91
+      },
+      {
+        "rank": 3,
+        "url": "http://38.75.136.137:98/gslb/dsdqpub/qsjl.m3u8?auth=testpub",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 451,
+        "speed_kbps": 1172.5,
+        "speed_score": 13.16
+      }
+    ]
+  },
+  {
+    "program": "爱情公寓",
+    "program_key": "爱情公寓",
+    "total_valid_mirrors": 4,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/11336726",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 718,
+        "speed_kbps": 5548.5,
+        "speed_score": 56.77
+      },
+      {
+        "rank": 2,
+        "url": "http://173.208.234.146/live/vlaqgy.m3u8",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 94,
+        "speed_kbps": 2014.7,
+        "speed_score": 39.92
+      },
+      {
+        "rank": 3,
+        "url": "http://74.91.26.218:82/live/vlaqgy.m3u8",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 95,
+        "speed_kbps": 1234.2,
+        "speed_score": 31.89
       }
     ]
   },
   {
     "program": "怀旧剧场",
     "program_key": "怀旧剧场",
-    "tested_valid_mirrors": 5,
-    "selected_url": "http://38.75.136.137:98/gslb/dsdqpub/hjjc.m3u8?auth=testpub",
-    "latency_ms": 165,
-    "speed_kbps": 661.1,
-    "speed_score": 17.23,
-    "backups": [
+    "total_valid_mirrors": 5,
+    "kept_top_mirrors": [
       {
-        "url": "http://173.208.212.130:8181/720p/hjjc.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 225,
-        "speed_kbps": 684.9
-      },
-      {
+        "rank": 1,
         "url": "http://107.150.60.122/live/hjjc.m3u8",
         "source": "CCSH 综合电影与剧场",
-        "latency_ms": 228,
-        "speed_kbps": 673.7
+        "latency_ms": 131,
+        "speed_kbps": 570.0,
+        "speed_score": 19.47
       },
       {
-        "url": "http://204.12.221.218:8181/3m1080p/hjjc.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 229,
-        "speed_kbps": 675.0
-      },
-      {
+        "rank": 2,
         "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hjjc",
         "source": "Guovin 精选剧场与动画",
-        "latency_ms": 347,
-        "speed_kbps": 660.9
+        "latency_ms": 192,
+        "speed_kbps": 1175.7,
+        "speed_score": 19.17
+      }
+    ]
+  },
+  {
+    "program": "甄子丹",
+    "program_key": "甄子丹",
+    "total_valid_mirrors": 2,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://yahu.445569.xyz/live/11352935",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 1775,
+        "speed_kbps": 8653.8,
+        "speed_score": 79.63
+      },
+      {
+        "rank": 2,
+        "url": "https://live.metshop.top/huya/11352935",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 560,
+        "speed_kbps": 5367.5,
+        "speed_score": 55.75
+      }
+    ]
+  },
+  {
+    "program": "电影喜剧专场",
+    "program_key": "喜剧",
+    "total_valid_mirrors": 2,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://lbds.us.ci/11602044",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 827,
+        "speed_kbps": 5824.8,
+        "speed_score": 59.17
+      },
+      {
+        "rank": 2,
+        "url": "http://live.metshop.top/huya/11602044?cdn=alicdn",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 1584,
+        "speed_kbps": 1088.6,
+        "speed_score": 9.15
+      }
+    ]
+  },
+  {
+    "program": "电影贺岁",
+    "program_key": "贺岁",
+    "total_valid_mirrors": 3,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/11601986",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 353,
+        "speed_kbps": 5611.9,
+        "speed_score": 60.28
+      },
+      {
+        "rank": 2,
+        "url": "https://lbds.us.ci/11601971",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 1032,
+        "speed_kbps": 5550.2,
+        "speed_score": 55.94
+      }
+    ]
+  },
+  {
+    "program": "CGTN纪录",
+    "program_key": "cgtn纪录",
+    "total_valid_mirrors": 2,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://0472.org/hls/cgtnd.m3u8",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 644,
+        "speed_kbps": 2338.7,
+        "speed_score": 26.49
+      },
+      {
+        "rank": 2,
+        "url": "https://english-livebkali.cgtn.com/live/doccgtn_0.m3u8",
+        "source": "Kimentanm 历年春晚与4K",
+        "latency_ms": 1028,
+        "speed_kbps": 770.5,
+        "speed_score": 9.65
+      }
+    ]
+  },
+  {
+    "program": "洪金宝",
+    "program_key": "洪金宝",
+    "total_valid_mirrors": 2,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://173.208.234.146/live/vlhjb.m3u8",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 94,
+        "speed_kbps": 2010.1,
+        "speed_score": 39.88
+      },
+      {
+        "rank": 2,
+        "url": "http://74.91.26.218:82/live/vlhjb.m3u8",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 95,
+        "speed_kbps": 1221.3,
+        "speed_score": 31.77
+      }
+    ]
+  },
+  {
+    "program": "神雕侠侣",
+    "program_key": "神雕侠侣",
+    "total_valid_mirrors": 2,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/11352964",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 351,
+        "speed_kbps": 5436.8,
+        "speed_score": 58.57
+      },
+      {
+        "rank": 2,
+        "url": "http://live.ottiptv.cc/yy/1351762426",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 1279,
+        "speed_kbps": 354.6,
+        "speed_score": 2.11
+      }
+    ]
+  },
+  {
+    "program": "康熙王朝",
+    "program_key": "康熙王朝",
+    "total_valid_mirrors": 2,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/11352940",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 373,
+        "speed_kbps": 5674.8,
+        "speed_score": 60.61
+      },
+      {
+        "rank": 2,
+        "url": "http://173.208.234.146/live/lbkangxiwc.m3u8",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 98,
+        "speed_kbps": 2023.7,
+        "speed_score": 39.15
+      }
+    ]
+  },
+  {
+    "program": "雍正王朝",
+    "program_key": "雍正王朝",
+    "total_valid_mirrors": 2,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/11342439",
+        "source": "xiongjian83 影视剧场轮播",
+        "latency_ms": 349,
+        "speed_kbps": 5671.2,
+        "speed_score": 60.94
+      },
+      {
+        "rank": 2,
+        "url": "http://173.208.234.146/live/lbyongzhengwc.m3u8",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 94,
+        "speed_kbps": 1993.8,
+        "speed_score": 39.71
+      }
+    ]
+  },
+  {
+    "program": "三国演义",
+    "program_key": "三国演义",
+    "total_valid_mirrors": 3,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.ottiptv.cc/huya/11602081",
+        "source": "Guovin 精选剧场与动画",
+        "latency_ms": 361,
+        "speed_kbps": 5463.7,
+        "speed_score": 58.68
+      },
+      {
+        "rank": 2,
+        "url": "http://173.208.234.146/live/vlsgyy.m3u8",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 95,
+        "speed_kbps": 2008.9,
+        "speed_score": 39.64
+      }
+    ]
+  },
+  {
+    "program": "西游记",
+    "program_key": "西游记",
+    "total_valid_mirrors": 3,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/26355861",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 370,
+        "speed_kbps": 5515.0,
+        "speed_score": 59.06
+      },
+      {
+        "rank": 2,
+        "url": "http://173.208.234.146/live/vlxyj.m3u8",
+        "source": "Guovin 精选剧场与动画",
+        "latency_ms": 94,
+        "speed_kbps": 1998.2,
+        "speed_score": 39.76
       }
     ]
   },
   {
     "program": "湖南电视剧",
     "program_key": "湖南电视剧",
-    "tested_valid_mirrors": 4,
-    "selected_url": "http://173.208.212.130:8181/1080p/hndsj.m3u8",
-    "latency_ms": 170,
-    "speed_kbps": 687.5,
-    "speed_score": 17.14,
-    "backups": [
+    "total_valid_mirrors": 4,
+    "kept_top_mirrors": [
       {
+        "rank": 1,
         "url": "http://192.151.150.154/live/hndsja.m3u8",
         "source": "CCSH 综合电影与剧场",
-        "latency_ms": 170,
-        "speed_kbps": 687.0
+        "latency_ms": 95,
+        "speed_kbps": 1238.8,
+        "speed_score": 31.94
       },
       {
-        "url": "http://198.204.228.26/live/hndsja.m3u8",
+        "rank": 2,
+        "url": "http://173.208.212.130:8181/1080p/hndsj.m3u8",
         "source": "CCSH 综合电影与剧场",
-        "latency_ms": 170,
-        "speed_kbps": 672.5
-      },
-      {
-        "url": "http://107.150.60.122/live/hndsja.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 172,
-        "speed_kbps": 666.1
+        "latency_ms": 95,
+        "speed_kbps": 1220.7,
+        "speed_score": 31.76
       }
     ]
   },
   {
-    "program": "少年包青天",
-    "program_key": "少年包青天",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://74.91.26.218:82/live/vlsnbqt.m3u8",
-    "latency_ms": 170,
-    "speed_kbps": 680.7,
-    "speed_score": 17.07,
-    "backups": []
-  },
-  {
     "program": "湖南电影",
     "program_key": "湖南电影",
-    "tested_valid_mirrors": 5,
-    "selected_url": "http://173.208.212.130:8181/720p/hndy.m3u8",
-    "latency_ms": 171,
-    "speed_kbps": 680.5,
-    "speed_score": 17.0,
-    "backups": [
+    "total_valid_mirrors": 5,
+    "kept_top_mirrors": [
       {
-        "url": "http://204.12.221.218:8181/3m1080p/hndy.m3u8",
+        "rank": 1,
+        "url": "http://173.208.212.130:8181/720p/hndy.m3u8",
         "source": "CCSH 综合电影与剧场",
-        "latency_ms": 171,
-        "speed_kbps": 680.8
+        "latency_ms": 95,
+        "speed_kbps": 1236.1,
+        "speed_score": 31.91
       },
       {
-        "url": "http://107.150.60.122/live/hndy.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 171,
-        "speed_kbps": 672.2
-      },
-      {
+        "rank": 2,
         "url": "http://192.187.124.34:81/live/hndya.m3u8",
         "source": "CCSH 综合电影与剧场",
-        "latency_ms": 226,
-        "speed_kbps": 669.9
+        "latency_ms": 128,
+        "speed_kbps": 1239.7,
+        "speed_score": 26.52
+      }
+    ]
+  },
+  {
+    "program": "福建电视剧",
+    "program_key": "福建电视剧",
+    "total_valid_mirrors": 6,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://192.151.150.154/live/fjds.m3u8",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 95,
+        "speed_kbps": 1205.8,
+        "speed_score": 31.61
       },
       {
-        "url": "http://sagrad.org:8181/3m1080p/hndya.m3u8",
+        "rank": 2,
+        "url": "http://38.75.136.137:98/gslb/dsdqbv/fjds.m3u8?auth=test20251009",
         "source": "CCSH 综合电影与剧场",
-        "latency_ms": 378,
-        "speed_kbps": 685.1
+        "latency_ms": 123,
+        "speed_kbps": 1110.9,
+        "speed_score": 25.87
       }
     ]
   },
   {
     "program": "福建少儿",
     "program_key": "福建少儿",
-    "tested_valid_mirrors": 3,
-    "selected_url": "http://173.208.212.130:8181/720p/fjse.m3u8",
-    "latency_ms": 171,
-    "speed_kbps": 675.3,
-    "speed_score": 16.95,
-    "backups": [
+    "total_valid_mirrors": 3,
+    "kept_top_mirrors": [
       {
+        "rank": 1,
+        "url": "http://173.208.212.130:8181/720p/fjse.m3u8",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 96,
+        "speed_kbps": 1252.4,
+        "speed_score": 31.86
+      },
+      {
+        "rank": 2,
         "url": "http://107.150.60.122/live/fjse.m3u8",
         "source": "CCSH 综合电影与剧场",
-        "latency_ms": 171,
-        "speed_kbps": 666.9
-      },
-      {
-        "url": "http://sagrad.org:8181/3m1080p/fjse.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 237,
-        "speed_kbps": 666.0
-      }
-    ]
-  },
-  {
-    "program": "江西少儿家庭",
-    "program_key": "江西少儿家庭",
-    "tested_valid_mirrors": 3,
-    "selected_url": "http://192.151.150.154/live/jxtv6.m3u8",
-    "latency_ms": 173,
-    "speed_kbps": 614.2,
-    "speed_score": 16.2,
-    "backups": [
-      {
-        "url": "http://198.204.228.26/live/jxtv6.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 173,
-        "speed_kbps": 608.9
-      },
-      {
-        "url": "http://107.150.60.122/live/jxtv6.m3u8",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 176,
-        "speed_kbps": 615.6
-      }
-    ]
-  },
-  {
-    "program": "1987年春晚",
-    "program_key": "1987年春晚",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://txmov2.a.kwimgs.com/bs3/video-hls/5195746663405928031_hlsb.m3u8",
-    "latency_ms": 728,
-    "speed_kbps": 1247.3,
-    "speed_score": 15.22,
-    "backups": []
-  },
-  {
-    "program": "电影喜剧专场",
-    "program_key": "喜剧",
-    "tested_valid_mirrors": 2,
-    "selected_url": "https://lbds.us.ci/11602044",
-    "latency_ms": 742,
-    "speed_kbps": 1347.0,
-    "speed_score": 14.67,
-    "backups": [
-      {
-        "url": "http://live.metshop.top/huya/11602044?cdn=alicdn",
-        "source": "vbskycn 影视与纪录轮播",
-        "latency_ms": 1529,
-        "speed_kbps": 455.3
-      }
-    ]
-  },
-  {
-    "program": "罪犯电影",
-    "program_key": "罪犯",
-    "tested_valid_mirrors": 2,
-    "selected_url": "https://lbds.us.ci/11352962",
-    "latency_ms": 756,
-    "speed_kbps": 1341.1,
-    "speed_score": 14.56,
-    "backups": [
-      {
-        "url": "https://live.metshop.top/huya/11352962",
-        "source": "vbskycn 影视与纪录轮播",
-        "latency_ms": 1086,
-        "speed_kbps": 1337.2
+        "latency_ms": 605,
+        "speed_kbps": 1240.2,
+        "speed_score": 11.21
       }
     ]
   },
   {
     "program": "康熙微服私访记",
     "program_key": "康熙微服私访记",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/11342418",
-    "latency_ms": 761,
-    "speed_kbps": 1331.2,
-    "speed_score": 14.44,
-    "backups": []
-  },
-  {
-    "program": "玄幻电影",
-    "program_key": "玄幻",
-    "tested_valid_mirrors": 2,
-    "selected_url": "https://live.metshop.top/huya/11342414",
-    "latency_ms": 733,
-    "speed_kbps": 1319.3,
-    "speed_score": 14.42,
-    "backups": [
+    "total_valid_mirrors": 2,
+    "kept_top_mirrors": [
       {
-        "url": "https://lbds.us.ci/11342414",
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/11342418",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 948,
+        "speed_kbps": 5837.9,
+        "speed_score": 58.99
+      },
+      {
+        "rank": 2,
+        "url": "http://live.ottiptv.cc/yy/1352811698",
         "source": "CCSH 综合电影与剧场",
-        "latency_ms": 1200,
-        "speed_kbps": 1338.7
+        "latency_ms": 1197,
+        "speed_kbps": 362.3,
+        "speed_score": 2.29
       }
     ]
   },
   {
-    "program": "电影_搞笑恐怖",
-    "program_key": "搞笑恐怖",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://lbds.us.ci/11601960",
-    "latency_ms": 743,
-    "speed_kbps": 1321.7,
-    "speed_score": 14.41,
-    "backups": []
-  },
-  {
-    "program": "电影_推荐",
-    "program_key": "推荐",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://lbds.us.ci/11602041",
-    "latency_ms": 827,
-    "speed_kbps": 1348.3,
-    "speed_score": 14.4,
-    "backups": []
-  },
-  {
-    "program": "甄子丹电影",
-    "program_key": "甄子丹",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/11352935",
-    "latency_ms": 821,
-    "speed_kbps": 1335.4,
-    "speed_score": 14.29,
-    "backups": []
-  },
-  {
-    "program": "喜羊羊与灰太狼",
-    "program_key": "喜羊羊与灰太狼",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/23865080",
-    "latency_ms": 896,
-    "speed_kbps": 1348.0,
-    "speed_score": 14.21,
-    "backups": []
-  },
-  {
-    "program": "士兵突击",
-    "program_key": "士兵突击",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/11342430",
-    "latency_ms": 846,
-    "speed_kbps": 1334.7,
-    "speed_score": 14.21,
-    "backups": []
-  },
-  {
-    "program": "西游记2",
-    "program_key": "西游记2",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/29465859",
-    "latency_ms": 788,
-    "speed_kbps": 1313.0,
-    "speed_score": 14.17,
-    "backups": []
-  },
-  {
-    "program": "神雕侠侣",
-    "program_key": "神雕侠侣",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/11352964",
-    "latency_ms": 962,
-    "speed_kbps": 1355.5,
-    "speed_score": 14.13,
-    "backups": []
-  },
-  {
-    "program": "王晶电影",
-    "program_key": "王晶",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/11602058",
-    "latency_ms": 857,
-    "speed_kbps": 1316.7,
-    "speed_score": 14.0,
-    "backups": []
-  },
-  {
-    "program": "流水迢迢",
-    "program_key": "流水迢迢",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/23865036",
-    "latency_ms": 923,
-    "speed_kbps": 1330.8,
-    "speed_score": 13.97,
-    "backups": []
-  },
-  {
-    "program": "柳舟计",
-    "program_key": "柳舟计",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/23860039",
-    "latency_ms": 1030,
-    "speed_kbps": 1346.4,
-    "speed_score": 13.91,
-    "backups": []
-  },
-  {
-    "program": "法政先锋",
-    "program_key": "法政先锋",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/23863804",
-    "latency_ms": 1004,
-    "speed_kbps": 1341.0,
-    "speed_score": 13.9,
-    "backups": []
-  },
-  {
-    "program": "中华小当家",
-    "program_key": "中华小当家",
-    "tested_valid_mirrors": 2,
-    "selected_url": "https://live.metshop.top/huya/11342413",
-    "latency_ms": 1054,
-    "speed_kbps": 1348.8,
-    "speed_score": 13.89,
-    "backups": [
+    "program": "春晚1987",
+    "program_key": "春晚1987",
+    "total_valid_mirrors": 2,
+    "kept_top_mirrors": [
       {
-        "url": "https://live.ottiptv.cc/huya/11342413",
-        "source": "Guovin 精选剧场与动画",
-        "latency_ms": 930,
-        "speed_kbps": 1322.8
+        "rank": 1,
+        "url": "https://alimov2.a.kwimgs.com/upic/2022/01/31/16/BMjAyMjAxMzExNjAwMDhfNDAzMDAxOTlfNjYyNzMyNjMyMDNfMF8z_b_B570493ed8f7200d4013a66b2d21b2de9.mp4",
+        "source": "Kimentanm 历年春晚与4K",
+        "latency_ms": 424,
+        "speed_kbps": 10400.0,
+        "speed_score": 84.72
+      },
+      {
+        "rank": 2,
+        "url": "https://txmov2.a.kwimgs.com/bs3/video-hls/5195746663405928031_hlsb.m3u8",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 518,
+        "speed_kbps": 501.7,
+        "speed_score": 8.88
       }
     ]
   },
   {
-    "program": "永夜星河",
-    "program_key": "永夜星河",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/23734169",
-    "latency_ms": 954,
-    "speed_kbps": 1324.9,
-    "speed_score": 13.85,
-    "backups": []
-  },
-  {
-    "program": "哆啦A梦",
-    "program_key": "哆啦a梦",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/11601963",
-    "latency_ms": 921,
-    "speed_kbps": 1310.6,
-    "speed_score": 13.78,
-    "backups": []
-  },
-  {
-    "program": "武侠电影",
-    "program_key": "武侠",
-    "tested_valid_mirrors": 2,
-    "selected_url": "https://live.metshop.top/huya/11342427",
-    "latency_ms": 1075,
-    "speed_kbps": 1338.0,
-    "speed_score": 13.74,
-    "backups": [
+    "program": "春晚1988",
+    "program_key": "春晚1988",
+    "total_valid_mirrors": 2,
+    "kept_top_mirrors": [
       {
-        "url": "https://lbds.us.ci/11342427",
+        "rank": 1,
+        "url": "https://alimov2.a.kwimgs.com/upic/2022/01/31/16/BMjAyMjAxMzExNjAwMTJfNDAzMDAxOTlfNjYyNzMyNjkxNjBfMF8z_b_B8c835b83a92d25bde81ba22c5cd9521e.mp4",
+        "source": "Kimentanm 历年春晚与4K",
+        "latency_ms": 327,
+        "speed_kbps": 10400.0,
+        "speed_score": 86.12
+      },
+      {
+        "rank": 2,
+        "url": "https://txmov2.a.kwimgs.com/bs3/video-hls/5216575810935394655_hlsb.m3u8",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 438,
+        "speed_kbps": 10400.0,
+        "speed_score": 84.57
+      }
+    ]
+  },
+  {
+    "program": "春晚1989",
+    "program_key": "春晚1989",
+    "total_valid_mirrors": 2,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://alimov2.a.kwimgs.com/upic/2022/01/31/16/BMjAyMjAxMzExNjAwMTVfNDAzMDAxOTlfNjYyNzMyNzQ2OTlfMF8z_b_Be477b27b9ce655d2372df56a5a3d96ef.mp4",
+        "source": "Kimentanm 历年春晚与4K",
+        "latency_ms": 256,
+        "speed_kbps": 10400.0,
+        "speed_score": 87.81
+      },
+      {
+        "rank": 2,
+        "url": "https://txmov2.a.kwimgs.com/bs3/video-hls/5194620763762726260_hlsb.m3u8",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 183,
+        "speed_kbps": 544.1,
+        "speed_score": 16.37
+      }
+    ]
+  },
+  {
+    "program": "喜剧影院",
+    "program_key": "喜剧影院",
+    "total_valid_mirrors": 2,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://173.208.234.146/live/vlxjyy.m3u8",
         "source": "CCSH 综合电影与剧场",
-        "latency_ms": 1770,
-        "speed_kbps": 1309.7
-      }
-    ]
-  },
-  {
-    "program": "新三国",
-    "program_key": "新三国",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/11352944",
-    "latency_ms": 1003,
-    "speed_kbps": 1324.3,
-    "speed_score": 13.74,
-    "backups": []
-  },
-  {
-    "program": "铁齿铜牙纪晓岚",
-    "program_key": "铁齿铜牙纪晓岚",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/11342396",
-    "latency_ms": 1025,
-    "speed_kbps": 1328.6,
-    "speed_score": 13.74,
-    "backups": []
-  },
-  {
-    "program": "鬼吹灯之怒晴湘西",
-    "program_key": "鬼吹灯之怒晴湘西",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/11602075",
-    "latency_ms": 1123,
-    "speed_kbps": 1344.5,
-    "speed_score": 13.73,
-    "backups": []
-  },
-  {
-    "program": "乌龙闯情关",
-    "program_key": "乌龙闯情关",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/26355767",
-    "latency_ms": 1140,
-    "speed_kbps": 1345.3,
-    "speed_score": 13.71,
-    "backups": []
-  },
-  {
-    "program": "李连杰电影",
-    "program_key": "李连杰",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/11342390",
-    "latency_ms": 1235,
-    "speed_kbps": 1355.1,
-    "speed_score": 13.67,
-    "backups": []
-  },
-  {
-    "program": "金庸武侠",
-    "program_key": "金庸武侠",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/11342435",
-    "latency_ms": 1142,
-    "speed_kbps": 1340.7,
-    "speed_score": 13.66,
-    "backups": []
-  },
-  {
-    "program": "鹿鼎记",
-    "program_key": "鹿鼎记",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/23650774",
-    "latency_ms": 1164,
-    "speed_kbps": 1341.9,
-    "speed_score": 13.64,
-    "backups": []
-  },
-  {
-    "program": "笑看风云",
-    "program_key": "笑看风云",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/29465858",
-    "latency_ms": 868,
-    "speed_kbps": 1282.5,
-    "speed_score": 13.63,
-    "backups": []
-  },
-  {
-    "program": "鉴证实录",
-    "program_key": "鉴证实录",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/23903183",
-    "latency_ms": 1170,
-    "speed_kbps": 1338.3,
-    "speed_score": 13.59,
-    "backups": []
-  },
-  {
-    "program": "黄渤电影",
-    "program_key": "黄渤",
-    "tested_valid_mirrors": 2,
-    "selected_url": "https://live.metshop.top/huya/11352876",
-    "latency_ms": 887,
-    "speed_kbps": 1283.5,
-    "speed_score": 13.59,
-    "backups": [
+        "latency_ms": 94,
+        "speed_kbps": 2053.1,
+        "speed_score": 40.31
+      },
       {
-        "url": "https://lbds.us.ci/11352876",
+        "rank": 2,
+        "url": "http://74.91.26.218:82/live/vlxjyy.m3u8",
         "source": "CCSH 综合电影与剧场",
-        "latency_ms": 1322,
-        "speed_kbps": 1079.2
+        "latency_ms": 96,
+        "speed_kbps": 1214.2,
+        "speed_score": 31.48
       }
     ]
   },
   {
-    "program": "雪豹",
-    "program_key": "雪豹",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/29580970",
-    "latency_ms": 1092,
-    "speed_kbps": 1324.2,
-    "speed_score": 13.57,
-    "backups": []
+    "program": "深圳少儿",
+    "program_key": "深圳少儿",
+    "total_valid_mirrors": 6,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://107.150.60.122/live/gdszse.m3u8",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 94,
+        "speed_kbps": 1251.3,
+        "speed_score": 32.29
+      },
+      {
+        "rank": 2,
+        "url": "http://38.75.136.137:98/gslb/dsdqbv/gdszse.m3u8?auth=test20251009",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 122,
+        "speed_kbps": 1260.8,
+        "speed_score": 27.5
+      }
+    ]
   },
   {
-    "program": "电影贺岁",
-    "program_key": "贺岁",
-    "tested_valid_mirrors": 2,
-    "selected_url": "https://live.metshop.top/huya/11601986",
-    "latency_ms": 850,
-    "speed_kbps": 1265.0,
-    "speed_score": 13.5,
-    "backups": [
+    "program": "倚天屠龙记",
+    "program_key": "倚天屠龙记",
+    "total_valid_mirrors": 2,
+    "kept_top_mirrors": [
       {
-        "url": "http://live.metshop.top/huya/11601971?cdn=alicdn",
+        "rank": 1,
+        "url": "https://lbds.us.ci/23734246",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 1911,
+        "speed_kbps": 5137.7,
+        "speed_score": 50.92
+      }
+    ]
+  },
+  {
+    "program": "刑事侦缉档案",
+    "program_key": "刑事侦缉档案",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/29465856",
         "source": "vbskycn 影视与纪录轮播",
-        "latency_ms": 751,
-        "speed_kbps": 1345.8
+        "latency_ms": 2017,
+        "speed_kbps": 5497.7,
+        "speed_score": 54.47
       }
     ]
   },
   {
-    "program": "金枝欲孽",
-    "program_key": "金枝欲孽",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/29465847",
-    "latency_ms": 934,
-    "speed_kbps": 1282.1,
-    "speed_score": 13.46,
-    "backups": []
-  },
-  {
-    "program": "电影战争片",
-    "program_key": "战争片",
-    "tested_valid_mirrors": 2,
-    "selected_url": "http://live.metshop.top/huya/21059574?cdn=alicdn",
-    "latency_ms": 681,
-    "speed_kbps": 1345.7,
-    "speed_score": 13.39,
-    "backups": [
+    "program": "功夫电影",
+    "program_key": "功夫",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
       {
-        "url": "https://lbds.us.ci/21059574",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 939,
-        "speed_kbps": 956.8
-      }
-    ]
-  },
-  {
-    "program": "鬼吹灯之龙岭迷窟",
-    "program_key": "鬼吹灯之龙岭迷窟",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/29465863",
-    "latency_ms": 1139,
-    "speed_kbps": 1311.4,
-    "speed_score": 13.37,
-    "backups": []
-  },
-  {
-    "program": "扫黄先锋",
-    "program_key": "扫黄先锋",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/29465855",
-    "latency_ms": 1416,
-    "speed_kbps": 1344.9,
-    "speed_score": 13.36,
-    "backups": []
-  },
-  {
-    "program": "庆余年",
-    "program_key": "庆余年",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/11352960",
-    "latency_ms": 1202,
-    "speed_kbps": 1319.2,
-    "speed_score": 13.36,
-    "backups": []
-  },
-  {
-    "program": "新水浒传",
-    "program_key": "新水浒传",
-    "tested_valid_mirrors": 2,
-    "selected_url": "https://live.metshop.top/huya/11342384",
-    "latency_ms": 955,
-    "speed_kbps": 1275.9,
-    "speed_score": 13.35,
-    "backups": [
-      {
-        "url": "http://live.ottiptv.cc/huya/11342384",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 907,
-        "speed_kbps": 1279.2
-      }
-    ]
-  },
-  {
-    "program": "鬼吹灯之云南虫谷",
-    "program_key": "鬼吹灯之云南虫谷",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/11352898",
-    "latency_ms": 1046,
-    "speed_kbps": 1293.8,
-    "speed_score": 13.35,
-    "backups": []
-  },
-  {
-    "program": "洗冤录",
-    "program_key": "洗冤录",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/29465851",
-    "latency_ms": 1143,
-    "speed_kbps": 1306.4,
-    "speed_score": 13.31,
-    "backups": []
-  },
-  {
-    "program": "楚汉骄雄",
-    "program_key": "楚汉骄雄",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/29465854",
-    "latency_ms": 1230,
-    "speed_kbps": 1313.3,
-    "speed_score": 13.26,
-    "backups": []
-  },
-  {
-    "program": "陈情令",
-    "program_key": "陈情令",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/29465862",
-    "latency_ms": 1331,
-    "speed_kbps": 1324.4,
-    "speed_score": 13.25,
-    "backups": []
-  },
-  {
-    "program": "狄仁杰电影",
-    "program_key": "狄仁杰",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/30080229",
-    "latency_ms": 1051,
-    "speed_kbps": 1283.6,
-    "speed_score": 13.24,
-    "backups": []
-  },
-  {
-    "program": "野蛮亲家",
-    "program_key": "野蛮亲家",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/23863796",
-    "latency_ms": 909,
-    "speed_kbps": 1254.3,
-    "speed_score": 13.24,
-    "backups": []
-  },
-  {
-    "program": "电影八点档",
-    "program_key": "八点档",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://live.metshop.top/huya/880261?cdn=alicdn",
-    "latency_ms": 682,
-    "speed_kbps": 1327.4,
-    "speed_score": 13.21,
-    "backups": []
-  },
-  {
-    "program": "战争电影",
-    "program_key": "战争",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/21059574",
-    "latency_ms": 1427,
-    "speed_kbps": 1321.5,
-    "speed_score": 13.12,
-    "backups": []
-  },
-  {
-    "program": "电影谍战",
-    "program_key": "谍战",
-    "tested_valid_mirrors": 2,
-    "selected_url": "https://live.metshop.top/huya/21059585",
-    "latency_ms": 882,
-    "speed_kbps": 1233.0,
-    "speed_score": 13.1,
-    "backups": [
-      {
-        "url": "http://live.metshop.top/huya/21059585?cdn=alicdn",
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/11352941",
         "source": "vbskycn 影视与纪录轮播",
-        "latency_ms": 895,
-        "speed_kbps": 1254.4
+        "latency_ms": 1504,
+        "speed_kbps": 5609.9,
+        "speed_score": 55.93
       }
     ]
   },
   {
-    "program": "唐诡之西行",
-    "program_key": "唐诡之西行",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/26355763",
-    "latency_ms": 1403,
-    "speed_kbps": 1315.5,
-    "speed_score": 13.08,
-    "backups": []
+    "program": "古天乐电影",
+    "program_key": "古天乐",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/29982675",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 1968,
+        "speed_kbps": 1583.3,
+        "speed_score": 15.35
+      }
+    ]
+  },
+  {
+    "program": "大唐双龙传",
+    "program_key": "大唐双龙传",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/29465850",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 1520,
+        "speed_kbps": 4476.0,
+        "speed_score": 44.58
+      }
+    ]
   },
   {
     "program": "大时代",
     "program_key": "大时代",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/23865161",
-    "latency_ms": 1858,
-    "speed_kbps": 1348.8,
-    "speed_score": 13.06,
-    "backups": []
-  },
-  {
-    "program": "上虞文化影院",
-    "program_key": "上虞文化影院",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://l.cztvcloud.com/channels/lantian/SXshangyu2/720p.m3u8",
-    "latency_ms": 188,
-    "speed_kbps": 235.8,
-    "speed_score": 13.0,
-    "backups": []
-  },
-  {
-    "program": "枪战电影",
-    "program_key": "枪战",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/21059579",
-    "latency_ms": 1930,
-    "speed_kbps": 1344.8,
-    "speed_score": 12.98,
-    "backups": []
-  },
-  {
-    "program": "怪兽电影",
-    "program_key": "怪兽",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/21059577",
-    "latency_ms": 1579,
-    "speed_kbps": 1320.5,
-    "speed_score": 12.97,
-    "backups": []
-  },
-  {
-    "program": "陀枪师姐",
-    "program_key": "陀枪师姐",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/29465857",
-    "latency_ms": 990,
-    "speed_kbps": 1241.0,
-    "speed_score": 12.93,
-    "backups": []
-  },
-  {
-    "program": "射雕英雄传",
-    "program_key": "射雕英雄传",
-    "tested_valid_mirrors": 2,
-    "selected_url": "https://live.metshop.top/huya/23824164",
-    "latency_ms": 2076,
-    "speed_kbps": 1345.8,
-    "speed_score": 12.92,
-    "backups": [
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
       {
-        "url": "https://live.ottiptv.cc/huya/23824164",
-        "source": "Guovin 精选剧场与动画",
-        "latency_ms": 1817,
-        "speed_kbps": 1327.5
-      }
-    ]
-  },
-  {
-    "program": "大秦赋",
-    "program_key": "大秦赋",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/23903130",
-    "latency_ms": 1612,
-    "speed_kbps": 1315.2,
-    "speed_score": 12.89,
-    "backups": []
-  },
-  {
-    "program": "与凤行",
-    "program_key": "与凤行",
-    "tested_valid_mirrors": 2,
-    "selected_url": "https://live.metshop.top/huya/26355866",
-    "latency_ms": 1071,
-    "speed_kbps": 1245.8,
-    "speed_score": 12.83,
-    "backups": [
-      {
-        "url": "http://live.ottiptv.cc/huya/26355866",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 1055,
-        "speed_kbps": 1236.1
-      }
-    ]
-  },
-  {
-    "program": "强森电影",
-    "program_key": "强森",
-    "tested_valid_mirrors": 2,
-    "selected_url": "https://live.metshop.top/huya/21059581",
-    "latency_ms": 1357,
-    "speed_kbps": 1282.6,
-    "speed_score": 12.8,
-    "backups": [
-      {
-        "url": "https://lbds.us.ci/21059581",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 2180,
-        "speed_kbps": 995.7
-      }
-    ]
-  },
-  {
-    "program": "延禧攻略",
-    "program_key": "延禧攻略",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/26355864",
-    "latency_ms": 1400,
-    "speed_kbps": 1284.0,
-    "speed_score": 12.77,
-    "backups": []
-  },
-  {
-    "program": "梦中的那片海",
-    "program_key": "梦中的那片海",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/26355765",
-    "latency_ms": 1137,
-    "speed_kbps": 1249.1,
-    "speed_score": 12.75,
-    "backups": []
-  },
-  {
-    "program": "寻秦记",
-    "program_key": "寻秦记",
-    "tested_valid_mirrors": 2,
-    "selected_url": "https://live.metshop.top/huya/30080146",
-    "latency_ms": 1948,
-    "speed_kbps": 1317.3,
-    "speed_score": 12.7,
-    "backups": [
-      {
-        "url": "http://live.ottiptv.cc/huya/30080146",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 1924,
-        "speed_kbps": 1260.7
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/23865161",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 1504,
+        "speed_kbps": 5817.9,
+        "speed_score": 58.01
       }
     ]
   },
   {
     "program": "妙手仁心",
     "program_key": "妙手仁心",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/29465853",
-    "latency_ms": 1928,
-    "speed_kbps": 1310.6,
-    "speed_score": 12.64,
-    "backups": []
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/29465853",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 1512,
+        "speed_kbps": 6231.6,
+        "speed_score": 62.14
+      }
+    ]
   },
   {
-    "program": "无心法师",
-    "program_key": "无心法师",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/30080233",
-    "latency_ms": 1538,
-    "speed_kbps": 1283.3,
-    "speed_score": 12.63,
-    "backups": []
+    "program": "宇宙科幻合集",
+    "program_key": "宇宙科幻",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/11342428",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 1511,
+        "speed_kbps": 5298.2,
+        "speed_score": 52.81
+      }
+    ]
   },
   {
-    "program": "电影动作电影",
-    "program_key": "动作",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://live.metshop.top/huya/11602077?cdn=alicdn",
-    "latency_ms": 816,
-    "speed_kbps": 1314.7,
-    "speed_score": 12.6,
-    "backups": []
-  },
-  {
-    "program": "如懿传",
-    "program_key": "如懿传",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/29465868",
-    "latency_ms": 1841,
-    "speed_kbps": 1275.8,
-    "speed_score": 12.34,
-    "backups": []
+    "program": "寻秦记",
+    "program_key": "寻秦记",
+    "total_valid_mirrors": 2,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://live.ottiptv.cc/huya/30080146",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 1445,
+        "speed_kbps": 5636.7,
+        "speed_score": 54.75
+      }
+    ]
   },
   {
     "program": "封神榜",
     "program_key": "封神榜",
-    "tested_valid_mirrors": 2,
-    "selected_url": "https://live.ottiptv.cc/huya/29465849",
-    "latency_ms": 1959,
-    "speed_kbps": 1279.1,
-    "speed_score": 12.31,
-    "backups": [
+    "total_valid_mirrors": 2,
+    "kept_top_mirrors": [
       {
+        "rank": 1,
         "url": "https://live.metshop.top/huya/29465849",
         "source": "vbskycn 影视与纪录轮播",
-        "latency_ms": 1960,
-        "speed_kbps": 1265.7
+        "latency_ms": 1457,
+        "speed_kbps": 6024.0,
+        "speed_score": 60.11
+      }
+    ]
+  },
+  {
+    "program": "射雕英雄传",
+    "program_key": "射雕英雄传",
+    "total_valid_mirrors": 2,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/23824164",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 1433,
+        "speed_kbps": 5627.8,
+        "speed_score": 56.17
+      }
+    ]
+  },
+  {
+    "program": "强森电影",
+    "program_key": "强森",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/21059581",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 1277,
+        "speed_kbps": 5672.5,
+        "speed_score": 56.79
+      }
+    ]
+  },
+  {
+    "program": "怪兽电影",
+    "program_key": "怪兽",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/21059577",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 1219,
+        "speed_kbps": 5991.1,
+        "speed_score": 60.05
+      }
+    ]
+  },
+  {
+    "program": "战争电影",
+    "program_key": "战争",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/21059574",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 1153,
+        "speed_kbps": 5388.3,
+        "speed_score": 54.12
+      }
+    ]
+  },
+  {
+    "program": "扫黄先锋",
+    "program_key": "扫黄先锋",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/29465855",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 1113,
+        "speed_kbps": 5964.4,
+        "speed_score": 59.94
+      }
+    ]
+  },
+  {
+    "program": "无心法师",
+    "program_key": "无心法师",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/30080233",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 1110,
+        "speed_kbps": 5592.2,
+        "speed_score": 56.22
+      }
+    ]
+  },
+  {
+    "program": "末日电影合集",
+    "program_key": "末日",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/yy/1354889019",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 2008,
+        "speed_kbps": 341.7,
+        "speed_score": 2.91
+      }
+    ]
+  },
+  {
+    "program": "李连杰电影",
+    "program_key": "李连杰",
+    "total_valid_mirrors": 2,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://lbds.us.ci/11342390",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 1316,
+        "speed_kbps": 5357.5,
+        "speed_score": 53.59
+      }
+    ]
+  },
+  {
+    "program": "枪战电影",
+    "program_key": "枪战",
+    "total_valid_mirrors": 2,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/21059579",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 782,
+        "speed_kbps": 5940.4,
+        "speed_score": 60.46
+      }
+    ]
+  },
+  {
+    "program": "楚汉骄雄",
+    "program_key": "楚汉骄雄",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/29465854",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 766,
+        "speed_kbps": 5024.0,
+        "speed_score": 51.35
+      }
+    ]
+  },
+  {
+    "program": "武侠电影",
+    "program_key": "武侠",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/11342427",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 750,
+        "speed_kbps": 5432.3,
+        "speed_score": 55.49
+      }
+    ]
+  },
+  {
+    "program": "法政先锋",
+    "program_key": "法政先锋",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/23863804",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 756,
+        "speed_kbps": 5883.0,
+        "speed_score": 59.98
+      }
+    ]
+  },
+  {
+    "program": "洗冤录",
+    "program_key": "洗冤录",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/29465851",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 747,
+        "speed_kbps": 5310.6,
+        "speed_score": 54.28
+      }
+    ]
+  },
+  {
+    "program": "浙江教科影视",
+    "program_key": "浙江教科",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://ali-m-l.cztv.com/channels/lantian/channel004/1080p.m3u8",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 1466,
+        "speed_kbps": 262.8,
+        "speed_score": 3.99
+      }
+    ]
+  },
+  {
+    "program": "狄仁杰电影",
+    "program_key": "狄仁杰",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/30080229",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 716,
+        "speed_kbps": 5484.3,
+        "speed_score": 56.14
+      }
+    ]
+  },
+  {
+    "program": "玄幻电影",
+    "program_key": "玄幻",
+    "total_valid_mirrors": 2,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://lbds.us.ci/11342414",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 934,
+        "speed_kbps": 5886.4,
+        "speed_score": 59.51
+      }
+    ]
+  },
+  {
+    "program": "王晶电影",
+    "program_key": "王晶",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/11602058",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 577,
+        "speed_kbps": 5397.6,
+        "speed_score": 55.94
+      }
+    ]
+  },
+  {
+    "program": "电影丧尸片",
+    "program_key": "丧尸片",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://live.metshop.top/huya/21059578?cdn=alicdn",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 454,
+        "speed_kbps": 5681.0,
+        "speed_score": 58.22
+      }
+    ]
+  },
+  {
+    "program": "电影八点档",
+    "program_key": "八点档",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://live.metshop.top/huya/880261?cdn=alicdn",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 419,
+        "speed_kbps": 6140.7,
+        "speed_score": 63.18
+      }
+    ]
+  },
+  {
+    "program": "电影功夫片",
+    "program_key": "功夫片",
+    "total_valid_mirrors": 2,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://live.metshop.top/huya/11352941?cdn=alicdn",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 397,
+        "speed_kbps": 6132.2,
+        "speed_score": 63.36
+      }
+    ]
+  },
+  {
+    "program": "电影动作电影",
+    "program_key": "动作",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://live.metshop.top/huya/11602077?cdn=alicdn",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 373,
+        "speed_kbps": 5220.6,
+        "speed_score": 54.57
+      }
+    ]
+  },
+  {
+    "program": "电影嫣然影厅",
+    "program_key": "嫣然影厅",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://live.metshop.top/huya/11601977?cdn=alicdn",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 388,
+        "speed_kbps": 5488.3,
+        "speed_score": 57.04
+      }
+    ]
+  },
+  {
+    "program": "电影战争片",
+    "program_key": "战争片",
+    "total_valid_mirrors": 2,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://lbds.us.ci/21059574",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 398,
+        "speed_kbps": 5748.1,
+        "speed_score": 61.01
+      }
+    ]
+  },
+  {
+    "program": "电影搞笑喜剧",
+    "program_key": "搞笑喜剧",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://live.metshop.top/huya/11342423?cdn=alicdn",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 385,
+        "speed_kbps": 5718.3,
+        "speed_score": 59.38
+      }
+    ]
+  },
+  {
+    "program": "电影梁家辉",
+    "program_key": "梁家辉",
+    "total_valid_mirrors": 2,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://live.metshop.top/huya/11342429?cdn=alicdn",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 572,
+        "speed_kbps": 5901.4,
+        "speed_score": 59.51
+      }
+    ]
+  },
+  {
+    "program": "电影犯罪片",
+    "program_key": "犯罪片",
+    "total_valid_mirrors": 2,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://live.metshop.top/huya/11352974?cdn=alicdn",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 381,
+        "speed_kbps": 5458.8,
+        "speed_score": 56.84
+      }
+    ]
+  },
+  {
+    "program": "电影蜘蛛侠",
+    "program_key": "蜘蛛侠",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://live.metshop.top/huya/21059599?cdn=alicdn",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 390,
+        "speed_kbps": 5510.9,
+        "speed_score": 57.24
+      }
+    ]
+  },
+  {
+    "program": "电影谍战",
+    "program_key": "谍战",
+    "total_valid_mirrors": 3,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/21059585",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 347,
+        "speed_kbps": 5401.7,
+        "speed_score": 58.28
       }
     ]
   },
   {
     "program": "电影谍战片",
     "program_key": "谍战片",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://live.metshop.top/huya/21059587?cdn=alicdn",
-    "latency_ms": 1081,
-    "speed_kbps": 1346.2,
-    "speed_score": 12.31,
-    "backups": []
-  },
-  {
-    "program": "宇宙科幻合集",
-    "program_key": "宇宙科幻",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/11342428",
-    "latency_ms": 1972,
-    "speed_kbps": 1272.5,
-    "speed_score": 12.24,
-    "backups": []
-  },
-  {
-    "program": "电影丧尸片",
-    "program_key": "丧尸片",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://live.metshop.top/huya/21059578?cdn=alicdn",
-    "latency_ms": 1012,
-    "speed_kbps": 1325.4,
-    "speed_score": 12.23,
-    "backups": []
-  },
-  {
-    "program": "电影梁家辉",
-    "program_key": "梁家辉",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://live.metshop.top/huya/11342429?cdn=alicdn",
-    "latency_ms": 1050,
-    "speed_kbps": 1323.3,
-    "speed_score": 12.14,
-    "backups": []
-  },
-  {
-    "program": "创世纪",
-    "program_key": "创世纪",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/29465852",
-    "latency_ms": 1924,
-    "speed_kbps": 1232.9,
-    "speed_score": 11.87,
-    "backups": []
-  },
-  {
-    "program": "电影功夫片",
-    "program_key": "功夫片",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://live.metshop.top/huya/11352941?cdn=alicdn",
-    "latency_ms": 1178,
-    "speed_kbps": 1316.0,
-    "speed_score": 11.86,
-    "backups": []
-  },
-  {
-    "program": "电影嫣然影厅",
-    "program_key": "嫣然影厅",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://live.metshop.top/huya/11601977?cdn=alicdn",
-    "latency_ms": 1148,
-    "speed_kbps": 1300.1,
-    "speed_score": 11.74,
-    "backups": []
-  },
-  {
-    "program": "电影搞笑喜剧",
-    "program_key": "搞笑喜剧",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://live.metshop.top/huya/11342423?cdn=alicdn",
-    "latency_ms": 1717,
-    "speed_kbps": 1348.9,
-    "speed_score": 11.65,
-    "backups": []
-  },
-  {
-    "program": "电影蜘蛛侠",
-    "program_key": "蜘蛛侠",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://live.metshop.top/huya/21059599?cdn=alicdn",
-    "latency_ms": 1163,
-    "speed_kbps": 1292.1,
-    "speed_score": 11.64,
-    "backups": []
-  },
-  {
-    "program": "古天乐电影",
-    "program_key": "古天乐",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/huya/29982675",
-    "latency_ms": 1800,
-    "speed_kbps": 1199.5,
-    "speed_score": 11.61,
-    "backups": []
-  },
-  {
-    "program": "你是我的荣耀",
-    "program_key": "你是我的荣耀",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://live.ottiptv.cc/huya/11352920",
-    "latency_ms": 1169,
-    "speed_kbps": 1279.9,
-    "speed_score": 11.51,
-    "backups": []
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://live.metshop.top/huya/21059587?cdn=alicdn",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 584,
+        "speed_kbps": 5330.6,
+        "speed_score": 53.73
+      }
+    ]
   },
   {
     "program": "电影高分动作",
     "program_key": "高分动作",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://live.metshop.top/huya/11352884?cdn=alicdn",
-    "latency_ms": 1445,
-    "speed_kbps": 1306.8,
-    "speed_score": 11.45,
-    "backups": []
-  },
-  {
-    "program": "电影犯罪片",
-    "program_key": "犯罪片",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://live.metshop.top/huya/11352974?cdn=alicdn",
-    "latency_ms": 1157,
-    "speed_kbps": 1249.0,
-    "speed_score": 11.22,
-    "backups": []
-  },
-  {
-    "program": "春晚2025",
-    "program_key": "春晚2025",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://res.cctvnews.cctv.com/video/3005/record/cctv/merge1/133396667284143308839013005/8fbd6180bdef4da19f6155cf6b4652e1-4.m3u8",
-    "latency_ms": 464,
-    "speed_kbps": 633.4,
-    "speed_score": 10.64,
-    "backups": []
-  },
-  {
-    "program": "2025年春晚 4K",
-    "program_key": "2025年春晚",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://svip.high24-playback.com/20250129/17159_7bca93c4/2000k/hls/mixed.m3u8",
-    "latency_ms": 1550,
-    "speed_kbps": 876.4,
-    "speed_score": 10.05,
-    "backups": []
-  },
-  {
-    "program": "电影_许氏三杰",
-    "program_key": "许氏三杰",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://lbds.us.ci/11602033",
-    "latency_ms": 1407,
-    "speed_kbps": 905.3,
-    "speed_score": 8.97,
-    "backups": []
-  },
-  {
-    "program": "动漫秀场",
-    "program_key": "动漫秀场",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://124.112.189.42:4022/rtp/238.1.78.154:7104",
-    "latency_ms": 413,
-    "speed_kbps": 280.6,
-    "speed_score": 7.65,
-    "backups": []
-  },
-  {
-    "program": "辉南新闻",
-    "program_key": "辉南新闻",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://stream5.jlntv.cn/hn/sd/live.m3u8?zjild",
-    "latency_ms": 428,
-    "speed_kbps": 290.9,
-    "speed_score": 7.58,
-    "backups": []
-  },
-  {
-    "program": "靖宇",
-    "program_key": "靖宇",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://stream8.jlntv.cn/jytv/sd/live.m3u8?zjild",
-    "latency_ms": 445,
-    "speed_kbps": 282.7,
-    "speed_score": 7.32,
-    "backups": []
-  },
-  {
-    "program": "内蒙少儿",
-    "program_key": "内蒙少儿",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://play1-qk.nmtv.cn/live/1769652083789030.m3u8",
-    "latency_ms": 485,
-    "speed_kbps": 313.5,
-    "speed_score": 7.26,
-    "backups": []
-  },
-  {
-    "program": "甘肃少儿",
-    "program_key": "甘肃少儿",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://8.138.7.223/so/tool/live/20261205082215_00003.m3u8",
-    "latency_ms": 426,
-    "speed_kbps": 251.5,
-    "speed_score": 7.21,
-    "backups": []
-  },
-  {
-    "program": "珲春新闻",
-    "program_key": "珲春新闻",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://stream8.jlntv.cn/hctv/sd/live.m3u8?zjild",
-    "latency_ms": 552,
-    "speed_kbps": 288.8,
-    "speed_score": 6.51,
-    "backups": []
-  },
-  {
-    "program": "1988年春晚",
-    "program_key": "1988年春晚",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://txmov2.a.kwimgs.com/bs3/video-hls/5216575810935394655_hlsb.m3u8",
-    "latency_ms": 712,
-    "speed_kbps": 356.5,
-    "speed_score": 6.37,
-    "backups": []
-  },
-  {
-    "program": "1989年春晚",
-    "program_key": "1989年春晚",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://txmov2.a.kwimgs.com/bs3/video-hls/5194620763762726260_hlsb.m3u8",
-    "latency_ms": 684,
-    "speed_kbps": 343.7,
-    "speed_score": 6.36,
-    "backups": []
-  },
-  {
-    "program": "桦甸",
-    "program_key": "桦甸",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://stream10.jlntv.cn/huadian/sd/live.m3u8?zjild",
-    "latency_ms": 571,
-    "speed_kbps": 274.1,
-    "speed_score": 6.24,
-    "backups": []
-  },
-  {
-    "program": "白山公共",
-    "program_key": "白山公共",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://stream8.jlntv.cn/baishan2/playlist.m3u8?zjild",
-    "latency_ms": 559,
-    "speed_kbps": 261.1,
-    "speed_score": 6.19,
-    "backups": []
-  },
-  {
-    "program": "韩国EBS少儿",
-    "program_key": "韩国ebs少儿",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://ebsonairios.ebs.co.kr/ebsutablet500k/tablet500k/playlist.m3u8",
-    "latency_ms": 694,
-    "speed_kbps": 313.0,
-    "speed_score": 6.01,
-    "backups": []
-  },
-  {
-    "program": "东丰",
-    "program_key": "东丰",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://stream5.jlntv.cn/df/sd/live.m3u8?zjild",
-    "latency_ms": 656,
-    "speed_kbps": 256.1,
-    "speed_score": 5.61,
-    "backups": []
-  },
-  {
-    "program": "之江纪录",
-    "program_key": "之江纪录",
-    "tested_valid_mirrors": 2,
-    "selected_url": "https://ali-m-l.cztv.com/channels/lantian/channel012/1080p.m3u8",
-    "latency_ms": 635,
-    "speed_kbps": 235.5,
-    "speed_score": 5.5,
-    "backups": [
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
       {
-        "url": "https://ali-m-l.cztv.com/channels/lantian/channel12/720p.m3u8",
-        "source": "Guovin 精选剧场与动画",
-        "latency_ms": 653,
-        "speed_kbps": 230.1
+        "rank": 1,
+        "url": "http://live.metshop.top/huya/11352884?cdn=alicdn",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 590,
+        "speed_kbps": 5719.9,
+        "speed_score": 57.59
+      }
+    ]
+  },
+  {
+    "program": "罪犯电影",
+    "program_key": "罪犯",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/11352962",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 785,
+        "speed_kbps": 5253.4,
+        "speed_score": 53.58
+      }
+    ]
+  },
+  {
+    "program": "西游记2",
+    "program_key": "西游记2",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/29465859",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 378,
+        "speed_kbps": 5158.0,
+        "speed_score": 55.37
+      }
+    ]
+  },
+  {
+    "program": "野蛮亲家",
+    "program_key": "野蛮亲家",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/23863796",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 377,
+        "speed_kbps": 5453.6,
+        "speed_score": 58.34
+      }
+    ]
+  },
+  {
+    "program": "金庸武侠",
+    "program_key": "金庸武侠",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/11342435",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 548,
+        "speed_kbps": 5529.5,
+        "speed_score": 57.44
+      }
+    ]
+  },
+  {
+    "program": "金枝欲孽",
+    "program_key": "金枝欲孽",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/29465847",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 352,
+        "speed_kbps": 5598.8,
+        "speed_score": 60.17
+      }
+    ]
+  },
+  {
+    "program": "鉴证实录",
+    "program_key": "鉴证实录",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/23903183",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 583,
+        "speed_kbps": 5685.4,
+        "speed_score": 58.78
+      }
+    ]
+  },
+  {
+    "program": "陀枪师姐",
+    "program_key": "陀枪师姐",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/29465857",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 383,
+        "speed_kbps": 5701.2,
+        "speed_score": 60.73
+      }
+    ]
+  },
+  {
+    "program": "鹿鼎记",
+    "program_key": "鹿鼎记",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/23650774",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 344,
+        "speed_kbps": 5376.6,
+        "speed_score": 58.08
+      }
+    ]
+  },
+  {
+    "program": "黄渤电影",
+    "program_key": "黄渤",
+    "total_valid_mirrors": 2,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://lbds.us.ci/11352876",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 411,
+        "speed_kbps": 5247.4,
+        "speed_score": 55.84
       }
     ]
   },
   {
     "program": "浙江少儿",
     "program_key": "浙江少儿",
-    "tested_valid_mirrors": 2,
-    "selected_url": "https://ali-m-l.cztv.com/channels/lantian/channel008/1080p.m3u8",
-    "latency_ms": 705,
-    "speed_kbps": 233.3,
-    "speed_score": 5.17,
-    "backups": [
+    "total_valid_mirrors": 2,
+    "kept_top_mirrors": [
       {
+        "rank": 1,
         "url": "https://ali-m-l.cztv.com/channels/lantian/channel008/1080p.m3u8?",
         "source": "Guovin 精选剧场与动画",
-        "latency_ms": 757,
-        "speed_kbps": 242.6
+        "latency_ms": 651,
+        "speed_kbps": 246.3,
+        "speed_score": 5.54
       }
     ]
   },
   {
-    "program": "福州少儿",
-    "program_key": "福州少儿",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://live.zohi.tv/video/s10001-fztv-4/index.m3u8",
-    "latency_ms": 861,
-    "speed_kbps": 284.0,
-    "speed_score": 5.16,
-    "backups": []
-  },
-  {
-    "program": "柳河",
-    "program_key": "柳河",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://stream5.jlntv.cn/lh/sd/live.m3u8?zjild",
-    "latency_ms": 1518,
-    "speed_kbps": 373.5,
-    "speed_score": 5.05,
-    "backups": []
-  },
-  {
-    "program": "航拍中国第二季",
-    "program_key": "航拍中国第二季",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://newcntv.qcloudcdn.com/asp/hls/4000/0303000a/3/default/2bdfdad540b342f592f9817cb7f3b79a/4000.m3u8",
-    "latency_ms": 879,
-    "speed_kbps": 242.7,
-    "speed_score": 4.7,
-    "backups": []
-  },
-  {
-    "program": "苏州电影娱乐",
-    "program_key": "苏州电影娱乐",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live-auth.51kandianshi.com/szgd/csztv4.m3u8",
-    "latency_ms": 1229,
-    "speed_kbps": 305.6,
-    "speed_score": 4.68,
-    "backups": []
-  },
-  {
-    "program": "河北少儿科教",
-    "program_key": "河北少儿科教",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://tv.pull.hebtv.com/jishi/shaoerkejiao.m3u8?t=1893427200&k=d4a455b288ebbc0f53903f4750372b0f",
-    "latency_ms": 2060,
-    "speed_kbps": 352.6,
-    "speed_score": 4.5,
-    "backups": []
-  },
-  {
-    "program": "龙门飞甲",
-    "program_key": "龙门飞甲",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://jsmov2.a.yximgs.com/bs3/video-hls/5203346449046555193_hlsb.m3u8",
-    "latency_ms": 889,
-    "speed_kbps": 223.1,
-    "speed_score": 4.48,
-    "backups": []
-  },
-  {
-    "program": "仙剑奇侠传",
-    "program_key": "仙剑奇侠传",
-    "tested_valid_mirrors": 2,
-    "selected_url": "https://live.ottiptv.cc/yy/1382749903",
-    "latency_ms": 1255,
-    "speed_kbps": 417.0,
-    "speed_score": 4.26,
-    "backups": [
+    "program": "中华小当家",
+    "program_key": "中华小当家",
+    "total_valid_mirrors": 2,
+    "kept_top_mirrors": [
       {
-        "url": "https://live.metshop.top/yy/1382749903",
-        "source": "suxuang 影视剧场频道",
-        "latency_ms": 1269,
-        "speed_kbps": 388.3
+        "rank": 1,
+        "url": "https://live.ottiptv.cc/huya/11342413",
+        "source": "Guovin 精选剧场与动画",
+        "latency_ms": 364,
+        "speed_kbps": 5470.7,
+        "speed_score": 58.7
       }
     ]
   },
   {
-    "program": "动物世界",
-    "program_key": "动物世界",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/71d7dce230b74c1b9e35b41e837ffc5f/1200.m3u8",
-    "latency_ms": 1442,
-    "speed_kbps": 252.3,
-    "speed_score": 3.91,
-    "backups": []
+    "program": "哆啦A梦",
+    "program_key": "哆啦a梦",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/11601963",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 350,
+        "speed_kbps": 5361.2,
+        "speed_score": 57.83
+      }
+    ]
   },
   {
-    "program": "港片动作",
-    "program_key": "港片动作",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/yy/1355480591",
-    "latency_ms": 2018,
-    "speed_kbps": 410.0,
-    "speed_score": 3.59,
-    "backups": []
+    "program": "喜羊羊与灰太狼",
+    "program_key": "喜羊羊与灰太狼",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/23865080",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 553,
+        "speed_kbps": 5542.8,
+        "speed_score": 57.54
+      }
+    ]
   },
   {
-    "program": "红楼梦",
-    "program_key": "红楼梦",
-    "tested_valid_mirrors": 1,
-    "selected_url": "https://live.metshop.top/yy/1382745084",
-    "latency_ms": 2154,
-    "speed_kbps": 399.3,
-    "speed_score": 3.42,
-    "backups": []
+    "program": "韩国EBS少儿",
+    "program_key": "韩国ebs少儿",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://ebsonairios.ebs.co.kr/ebsutablet500k/tablet500k/playlist.m3u8",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 1468,
+        "speed_kbps": 263.5,
+        "speed_score": 4.0
+      }
+    ]
+  },
+  {
+    "program": "笑看风云",
+    "program_key": "笑看风云",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/29465858",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 348,
+        "speed_kbps": 5650.9,
+        "speed_score": 60.76
+      }
+    ]
+  },
+  {
+    "program": "1993年春晚",
+    "program_key": "春晚1993",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/22/BMjAyMzAxMTMyMjEwMDNfNDAzMDAxOTlfOTM1MTIzMzYwODJfMF8z_b_B647d10e431b4cc5e48e6c77347d69021.mp4",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 1414,
+        "speed_kbps": 10400.0,
+        "speed_score": 81.41
+      }
+    ]
+  },
+  {
+    "program": "1994年春晚",
+    "program_key": "春晚1994",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/22/BMjAyMzAxMTMyMjEwMDNfNDAzMDAxOTlfOTM1MTIzMzYxMjNfMF8z_b_B3dde97f36273f04403d4dc5eec611a35.mp4",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 1402,
+        "speed_kbps": 10400.0,
+        "speed_score": 81.43
+      }
+    ]
+  },
+  {
+    "program": "1995年春晚",
+    "program_key": "春晚1995",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/20/BMjAyMzAxMTMyMDA5MjJfNDAzMDAxOTlfOTM0OTkwNDQwNzVfMF8z_b_B811c0dec6b9a3d3074a18522c185010a.mp4",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 1269,
+        "speed_kbps": 10400.0,
+        "speed_score": 81.58
+      }
+    ]
+  },
+  {
+    "program": "1996年春晚",
+    "program_key": "春晚1996",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/22/BMjAyMzAxMTMyMjEwMDNfNDAzMDAxOTlfOTM1MTIzMzYxNTJfMF8z_b_Bd841eae10ab1c9955ef55fbedfae6c45.mp4",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 1245,
+        "speed_kbps": 10400.0,
+        "speed_score": 81.61
+      }
+    ]
+  },
+  {
+    "program": "2000年春晚",
+    "program_key": "春晚2000",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/21/BMjAyMzAxMTMyMTE4MzRfNDAzMDAxOTlfOTM1MDY4ODIxMTNfMF8z_b_Bdddf4e7ef0ff6cfd477857bb40e78419.mp4",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 1225,
+        "speed_kbps": 10400.0,
+        "speed_score": 81.63
+      }
+    ]
+  },
+  {
+    "program": "2001年春晚",
+    "program_key": "春晚2001",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/20/BMjAyMzAxMTMyMDA5MjJfNDAzMDAxOTlfOTM0OTkwNDQyMDFfMF8z_b_B70592cb7c4054e9cabb675e849bbf4bd.mp4",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 1183,
+        "speed_kbps": 9600.0,
+        "speed_score": 81.69
+      }
+    ]
+  },
+  {
+    "program": "2002年春晚",
+    "program_key": "春晚2002",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/21/BMjAyMzAxMTMyMTE4MzRfNDAzMDAxOTlfOTM1MDY4ODIxNDdfMF8z_b_Ba6271d10b7e6cfae83759033a091f257.mp4",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 1136,
+        "speed_kbps": 10400.0,
+        "speed_score": 81.76
+      }
+    ]
+  },
+  {
+    "program": "2003年春晚",
+    "program_key": "春晚2003",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://alimov2.a.kwimgs.com/upic/2023/01/14/23/BMjAyMzAxMTQyMzQxNDdfNDAzMDAxOTlfOTM2MTU0MTk1NDFfMF8z_b_B182749d2cd2ea9323639254af385f24b.mp4",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 1123,
+        "speed_kbps": 10400.0,
+        "speed_score": 81.78
+      }
+    ]
+  },
+  {
+    "program": "2004年春晚",
+    "program_key": "春晚2004",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/21/BMjAyMzAxMTMyMTE4MzRfNDAzMDAxOTlfOTM1MDY4ODIxOTVfMF8z_b_B86c4430b82ff5a7f4e8132f6ee558536.mp4",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 1116,
+        "speed_kbps": 10400.0,
+        "speed_score": 81.79
+      }
+    ]
+  },
+  {
+    "program": "2005年春晚",
+    "program_key": "春晚2005",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/20/BMjAyMzAxMTMyMDA5MjJfNDAzMDAxOTlfOTM0OTkwNDQyMzhfMF8z_b_B35ad7cc86aec8fc9e5ddfb31fc7bed63.mp4",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 1053,
+        "speed_kbps": 9600.0,
+        "speed_score": 81.9
+      }
+    ]
+  },
+  {
+    "program": "2006年春晚",
+    "program_key": "春晚2006",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/20/BMjAyMzAxMTMyMDA5MjJfNDAzMDAxOTlfOTM0OTkwNDQyNzlfMF8z_b_Bbc3703fc331dc994c50859c19aad28ff.mp4",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 967,
+        "speed_kbps": 10400.0,
+        "speed_score": 82.07
+      }
+    ]
+  },
+  {
+    "program": "2007年春晚",
+    "program_key": "春晚2007",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/20/BMjAyMzAxMTMyMDA5MjJfNDAzMDAxOTlfOTM0OTkwNDQzMjNfMF8z_b_B00b069c7899976459ceeaa99353dfefe.mp4",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 921,
+        "speed_kbps": 10400.0,
+        "speed_score": 82.17
+      }
+    ]
+  },
+  {
+    "program": "2009年春晚",
+    "program_key": "春晚2009",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/20/BMjAyMzAxMTMyMDA5MjJfNDAzMDAxOTlfOTM0OTkwNDQzOTBfMF8z_b_B29a36a85e0277f6c2a1f033ef7c10708.mp4",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 910,
+        "speed_kbps": 10400.0,
+        "speed_score": 82.2
+      }
+    ]
+  },
+  {
+    "program": "2010年春晚",
+    "program_key": "春晚2010",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/20/BMjAyMzAxMTMyMDA5MjJfNDAzMDAxOTlfOTM0OTkwNDQ0MjlfMF8z_b_B8818807a00eed329a69fb494f405bd43.mp4",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 867,
+        "speed_kbps": 10400.0,
+        "speed_score": 82.31
+      }
+    ]
+  },
+  {
+    "program": "2013年春晚",
+    "program_key": "春晚2013",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/20/BMjAyMzAxMTMyMDA5MjJfNDAzMDAxOTlfOTM0OTkwNDQ1NjNfMF8z_b_B4fea55408dca4471a68a963ae096be59.mp4",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 880,
+        "speed_kbps": 10400.0,
+        "speed_score": 82.27
+      }
+    ]
+  },
+  {
+    "program": "2014年春晚",
+    "program_key": "春晚2014",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://alimov2.a.kwimgs.com/upic/2023/01/06/16/BMjAyMzAxMDYxNjMxMTNfNDAzMDAxOTlfOTI4OTY2ODAzNjlfMF8z_b_Bdee65c77f9e7b2120a185c919dad81d2.mp4",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 866,
+        "speed_kbps": 10400.0,
+        "speed_score": 82.31
+      }
+    ]
+  },
+  {
+    "program": "2018年春晚",
+    "program_key": "春晚2018",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://alimov2.a.kwimgs.com/upic/2023/01/06/16/BMjAyMzAxMDYxNjMxMTRfNDAzMDAxOTlfOTI4OTY2ODE2MTBfMF8z_b_B11a778e34390a21de42d407e94f45b91.mp4",
+        "source": "vbskycn 影视与纪录轮播",
+        "latency_ms": 861,
+        "speed_kbps": 10400.0,
+        "speed_score": 82.32
+      }
+    ]
+  },
+  {
+    "program": "电影_许氏三杰",
+    "program_key": "许氏三杰",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://lbds.us.ci/11602033",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 505,
+        "speed_kbps": 5529.5,
+        "speed_score": 57.76
+      }
+    ]
+  },
+  {
+    "program": "电影_赛车",
+    "program_key": "赛车",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://lbds.us.ci/11279247",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 427,
+        "speed_kbps": 5458.9,
+        "speed_score": 57.77
+      }
+    ]
+  },
+  {
+    "program": "电影_盗墓",
+    "program_key": "盗墓",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://lbds.us.ci/21059552",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 408,
+        "speed_kbps": 5914.4,
+        "speed_score": 62.55
+      }
+    ]
+  },
+  {
+    "program": "电影_不挤影院",
+    "program_key": "不挤影院",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://lbds.us.ci/11352897",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 914,
+        "speed_kbps": 5629.5,
+        "speed_score": 56.98
+      }
+    ]
+  },
+  {
+    "program": "电影_古墓系列",
+    "program_key": "古墓系列",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://lbds.us.ci/11352913",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 536,
+        "speed_kbps": 5594.1,
+        "speed_score": 58.17
+      }
+    ]
+  },
+  {
+    "program": "电影_搞笑恐怖",
+    "program_key": "搞笑恐怖",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://lbds.us.ci/11601960",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 441,
+        "speed_kbps": 5203.2,
+        "speed_score": 55.07
+      }
+    ]
+  },
+  {
+    "program": "电影_死神来了",
+    "program_key": "死神来了",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://lbds.us.ci/11352903",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 434,
+        "speed_kbps": 5587.9,
+        "speed_score": 58.99
+      }
+    ]
+  },
+  {
+    "program": "庆余年",
+    "program_key": "庆余年",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/11352960",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 335,
+        "speed_kbps": 5563.5,
+        "speed_score": 60.11
+      }
+    ]
+  },
+  {
+    "program": "邵氏影院",
+    "program_key": "邵氏影院",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://www.goodiptv.club/douyu/4246519",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 1964,
+        "speed_kbps": 480.9,
+        "speed_score": 2.83
+      }
+    ]
+  },
+  {
+    "program": "纪晓岚",
+    "program_key": "纪晓岚",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/yy/1382781415",
+        "source": "xiongjian83 影视剧场轮播",
+        "latency_ms": 1041,
+        "speed_kbps": 367.3,
+        "speed_score": 4.09
+      }
+    ]
+  },
+  {
+    "program": "新白娘子传奇",
+    "program_key": "新白娘子传奇",
+    "total_valid_mirrors": 2,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.ottiptv.cc/yy/1354490667",
+        "source": "Guovin 精选剧场与动画",
+        "latency_ms": 1046,
+        "speed_kbps": 383.5,
+        "speed_score": 4.25
+      }
+    ]
   },
   {
     "program": "隋唐英雄传",
     "program_key": "隋唐英雄传",
-    "tested_valid_mirrors": 2,
-    "selected_url": "https://live.metshop.top/yy/1352475619",
-    "latency_ms": 2067,
-    "speed_kbps": 393.5,
-    "speed_score": 3.4,
-    "backups": [
+    "total_valid_mirrors": 2,
+    "kept_top_mirrors": [
       {
-        "url": "http://live.ottiptv.cc/yy/1352475619",
-        "source": "CCSH 综合电影与剧场",
-        "latency_ms": 2112,
-        "speed_kbps": 356.8
+        "rank": 1,
+        "url": "https://live.metshop.top/yy/1352475619",
+        "source": "xiongjian83 影视剧场轮播",
+        "latency_ms": 1238,
+        "speed_kbps": 347.1,
+        "speed_score": 3.59
       }
     ]
   },
   {
-    "program": "南宁影视娱乐",
-    "program_key": "南宁影视娱乐",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://hls.nntv.cn/nnlive/YSYL_244.m3u8",
-    "latency_ms": 2074,
-    "speed_kbps": 242.1,
-    "speed_score": 3.39,
-    "backups": []
+    "program": "鹊刀门",
+    "program_key": "鹊刀门",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/yy/1355344777",
+        "source": "xiongjian83 影视剧场轮播",
+        "latency_ms": 1072,
+        "speed_kbps": 379.9,
+        "speed_score": 4.16
+      }
+    ]
+  },
+  {
+    "program": "正阳门下",
+    "program_key": "正阳门下",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/yy/1354931580",
+        "source": "xiongjian83 影视剧场轮播",
+        "latency_ms": 1257,
+        "speed_kbps": 343.1,
+        "speed_score": 3.52
+      }
+    ]
+  },
+  {
+    "program": "红楼梦",
+    "program_key": "红楼梦",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/yy/1382745084",
+        "source": "xiongjian83 影视剧场轮播",
+        "latency_ms": 1038,
+        "speed_kbps": 358.5,
+        "speed_score": 4.01
+      }
+    ]
+  },
+  {
+    "program": "港片动作",
+    "program_key": "港片动作",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/yy/1355480591",
+        "source": "xiongjian83 影视剧场轮播",
+        "latency_ms": 1263,
+        "speed_kbps": 344.1,
+        "speed_score": 3.52
+      }
+    ]
+  },
+  {
+    "program": "士兵突击",
+    "program_key": "士兵突击",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/11342430",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 352,
+        "speed_kbps": 5931.7,
+        "speed_score": 63.5
+      }
+    ]
+  },
+  {
+    "program": "动漫秀场",
+    "program_key": "动漫秀场",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://124.112.189.42:4022/rtp/238.1.78.154:7104",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 571,
+        "speed_kbps": 240.3,
+        "speed_score": 5.91
+      }
+    ]
+  },
+  {
+    "program": "欢笑剧场",
+    "program_key": "欢笑剧场",
+    "total_valid_mirrors": 2,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://204.12.221.218:8181/3m1080p/hxjchd.m3u8",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 97,
+        "speed_kbps": 1218.4,
+        "speed_score": 31.3
+      }
+    ]
+  },
+  {
+    "program": "都市剧场",
+    "program_key": "都市剧场",
+    "total_valid_mirrors": 3,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://107.150.60.122/live/dsjchd.m3u8",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 95,
+        "speed_kbps": 1218.5,
+        "speed_score": 31.74
+      }
+    ]
+  },
+  {
+    "program": "CHC家庭影院",
+    "program_key": "chc家庭影院",
+    "total_valid_mirrors": 4,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://192.151.150.154/live/chcjt.m3u8",
+        "source": "Guovin 精选剧场与动画",
+        "latency_ms": 97,
+        "speed_kbps": 657.6,
+        "speed_score": 25.69
+      }
+    ]
+  },
+  {
+    "program": "CHC动作电影",
+    "program_key": "chc动作电影",
+    "total_valid_mirrors": 3,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://107.150.60.122/live/chcdz.m3u8",
+        "source": "Guovin 精选剧场与动画",
+        "latency_ms": 98,
+        "speed_kbps": 648.4,
+        "speed_score": 25.39
+      }
+    ]
+  },
+  {
+    "program": "淘电影",
+    "program_key": "淘电影",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://114.254.36.150:8888/rtp/239.3.1.250:8001",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 592,
+        "speed_kbps": 257.9,
+        "speed_score": 5.96
+      }
+    ]
+  },
+  {
+    "program": "河北少儿科教",
+    "program_key": "河北少儿科教",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://tv.pull.hebtv.com/jishi/shaoerkejiao.m3u8?t=1893427200&k=d4a455b288ebbc0f53903f4750372b0f",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 1918,
+        "speed_kbps": 239.0,
+        "speed_score": 3.43
+      }
+    ]
+  },
+  {
+    "program": "仙剑奇侠传",
+    "program_key": "仙剑奇侠传",
+    "total_valid_mirrors": 2,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/yy/1382749903",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 1047,
+        "speed_kbps": 377.6,
+        "speed_score": 4.19
+      }
+    ]
+  },
+  {
+    "program": "水浒传",
+    "program_key": "水浒传",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://173.208.234.146/live/vlshz.m3u8",
+        "source": "Guovin 精选剧场与动画",
+        "latency_ms": 94,
+        "speed_kbps": 2013.2,
+        "speed_score": 39.91
+      }
+    ]
+  },
+  {
+    "program": "闯关东",
+    "program_key": "闯关东",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://173.208.234.146/live/lbchuangguandong.m3u8",
+        "source": "Guovin 精选剧场与动画",
+        "latency_ms": 94,
+        "speed_kbps": 2054.3,
+        "speed_score": 40.32
+      }
+    ]
   },
   {
     "program": "重温经典",
     "program_key": "重温经典",
-    "tested_valid_mirrors": 1,
-    "selected_url": "http://8.138.7.223/tv/cwjd.php",
-    "latency_ms": 1180,
-    "speed_kbps": 251.3,
-    "speed_score": 2.71,
-    "backups": []
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://8.138.7.223/tv/cwjd.php",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 2112,
+        "speed_kbps": 293.4,
+        "speed_score": 2.38
+      }
+    ]
+  },
+  {
+    "program": "CHC影迷电影",
+    "program_key": "chc影迷电影",
+    "total_valid_mirrors": 2,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://107.150.60.122/live/chchd.m3u8",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 102,
+        "speed_kbps": 595.3,
+        "speed_score": 24.06
+      }
+    ]
+  },
+  {
+    "program": "橙记港剧",
+    "program_key": "橙记港剧",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://www.goodiptv.club/douyu/4549169",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 1262,
+        "speed_kbps": 574.1,
+        "speed_score": 4.33
+      }
+    ]
+  },
+  {
+    "program": "热门港剧",
+    "program_key": "热门港剧",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://www.goodiptv.club/douyu/5522351",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 2120,
+        "speed_kbps": 309.6,
+        "speed_score": 1.04
+      }
+    ]
+  },
+  {
+    "program": "延禧攻略",
+    "program_key": "延禧攻略",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/26355864",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 1042,
+        "speed_kbps": 5534.1,
+        "speed_score": 55.76
+      }
+    ]
+  },
+  {
+    "program": "新三国",
+    "program_key": "新三国",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/11352944",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 627,
+        "speed_kbps": 5484.8,
+        "speed_score": 56.54
+      }
+    ]
+  },
+  {
+    "program": "新水浒传",
+    "program_key": "新水浒传",
+    "total_valid_mirrors": 2,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/11342384",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 1131,
+        "speed_kbps": 5429.4,
+        "speed_score": 54.56
+      }
+    ]
+  },
+  {
+    "program": "少年包青天第一部",
+    "program_key": "少年包青天第一部",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/yy/1356043677",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 1034,
+        "speed_kbps": 353.4,
+        "speed_score": 3.97
+      }
+    ]
+  },
+  {
+    "program": "神探狄仁杰第一部",
+    "program_key": "神探狄仁杰第一部",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/yy/1354930934",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 1036,
+        "speed_kbps": 392.6,
+        "speed_score": 4.36
+      }
+    ]
+  },
+  {
+    "program": "雪豹",
+    "program_key": "雪豹",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/29580970",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 653,
+        "speed_kbps": 5671.0,
+        "speed_score": 58.27
+      }
+    ]
+  },
+  {
+    "program": "铁齿铜牙纪晓岚",
+    "program_key": "铁齿铜牙纪晓岚",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/11342396",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 645,
+        "speed_kbps": 5643.4,
+        "speed_score": 58.03
+      }
+    ]
+  },
+  {
+    "program": "陈情令",
+    "program_key": "陈情令",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/29465862",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 1693,
+        "speed_kbps": 5808.1,
+        "speed_score": 57.76
+      }
+    ]
+  },
+  {
+    "program": "鬼吹灯之精绝古城",
+    "program_key": "鬼吹灯之精绝古城",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/11352871",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 841,
+        "speed_kbps": 1548.6,
+        "speed_score": 16.36
+      }
+    ]
+  },
+  {
+    "program": "鬼吹灯之怒晴湘西",
+    "program_key": "鬼吹灯之怒晴湘西",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/11602075",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 1239,
+        "speed_kbps": 5448.7,
+        "speed_score": 54.6
+      }
+    ]
+  },
+  {
+    "program": "鬼吹灯之龙岭迷窟",
+    "program_key": "鬼吹灯之龙岭迷窟",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/29465863",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 1148,
+        "speed_kbps": 863.7,
+        "speed_score": 8.88
+      }
+    ]
+  },
+  {
+    "program": "鬼吹灯之云南虫谷",
+    "program_key": "鬼吹灯之云南虫谷",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/11352898",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 841,
+        "speed_kbps": 5418.1,
+        "speed_score": 55.06
+      }
+    ]
+  },
+  {
+    "program": "西游记后传",
+    "program_key": "西游记后传",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/yy/1353392400",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 1038,
+        "speed_kbps": 362.9,
+        "speed_score": 4.06
+      }
+    ]
+  },
+  {
+    "program": "乌龙闯情关",
+    "program_key": "乌龙闯情关",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/26355767",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 1010,
+        "speed_kbps": 5673.0,
+        "speed_score": 57.21
+      }
+    ]
+  },
+  {
+    "program": "柳舟计",
+    "program_key": "柳舟计",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/23860039",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 793,
+        "speed_kbps": 849.3,
+        "speed_score": 9.52
+      }
+    ]
+  },
+  {
+    "program": "与凤行",
+    "program_key": "与凤行",
+    "total_valid_mirrors": 2,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/26355866",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 877,
+        "speed_kbps": 5471.0,
+        "speed_score": 55.49
+      }
+    ]
+  },
+  {
+    "program": "大秦赋",
+    "program_key": "大秦赋",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/23903130",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 1046,
+        "speed_kbps": 5335.7,
+        "speed_score": 53.77
+      }
+    ]
+  },
+  {
+    "program": "永夜星河",
+    "program_key": "永夜星河",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/23734169",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 1344,
+        "speed_kbps": 5221.7,
+        "speed_score": 52.21
+      }
+    ]
+  },
+  {
+    "program": "流水迢迢",
+    "program_key": "流水迢迢",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/23865036",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 1088,
+        "speed_kbps": 3490.1,
+        "speed_score": 35.24
+      }
+    ]
+  },
+  {
+    "program": "唐诡之西行",
+    "program_key": "唐诡之西行",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/26355763",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 927,
+        "speed_kbps": 5548.3,
+        "speed_score": 56.14
+      }
+    ]
+  },
+  {
+    "program": "梦中的那片海",
+    "program_key": "梦中的那片海",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/26355765",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 808,
+        "speed_kbps": 5576.2,
+        "speed_score": 56.74
+      }
+    ]
+  },
+  {
+    "program": "父母爱情",
+    "program_key": "父母爱情",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://173.208.234.146/live/lbfumuaiqing.m3u8",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 94,
+        "speed_kbps": 2051.6,
+        "speed_score": 40.29
+      }
+    ]
+  },
+  {
+    "program": "如懿传",
+    "program_key": "如懿传",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/29465868",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 632,
+        "speed_kbps": 5610.5,
+        "speed_score": 57.77
+      }
+    ]
+  },
+  {
+    "program": "芈月传",
+    "program_key": "芈月传",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://live.metshop.top/huya/11352975",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 403,
+        "speed_kbps": 5613.7,
+        "speed_score": 59.6
+      }
+    ]
+  },
+  {
+    "program": "春晚1983",
+    "program_key": "春晚1983",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://alimov2.a.kwimgs.com/upic/2022/01/31/15/BMjAyMjAxMzExNTU5MTRfNDAzMDAxOTlfNjYyNzMxNjcwMjBfMF8z_b_Beb3bda599f76c60c463c433ca7460153.mp4",
+        "source": "Kimentanm 历年春晚与4K",
+        "latency_ms": 590,
+        "speed_kbps": 10400.0,
+        "speed_score": 83.39
+      }
+    ]
+  },
+  {
+    "program": "春晚1984",
+    "program_key": "春晚1984",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://alimov2.a.kwimgs.com/upic/2022/01/31/15/BMjAyMjAxMzExNTU5NTRfNDAzMDAxOTlfNjYyNzMyMzg3MTRfMF8z_b_B192356dadbc90d207ba16964d4c2914c.mp4",
+        "source": "Kimentanm 历年春晚与4K",
+        "latency_ms": 537,
+        "speed_kbps": 10400.0,
+        "speed_score": 83.72
+      }
+    ]
+  },
+  {
+    "program": "春晚1985",
+    "program_key": "春晚1985",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://alimov2.a.kwimgs.com/upic/2022/01/31/16/BMjAyMjAxMzExNjAwMDFfNDAzMDAxOTlfNjYyNzMyNTAwMzJfMF8z_b_Be73c5abcbc0eeb2ec9fce6842e1362a4.mp4",
+        "source": "Kimentanm 历年春晚与4K",
+        "latency_ms": 515,
+        "speed_kbps": 10400.0,
+        "speed_score": 83.88
+      }
+    ]
+  },
+  {
+    "program": "春晚1986",
+    "program_key": "春晚1986",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://alimov2.a.kwimgs.com/upic/2022/01/31/16/BMjAyMjAxMzExNjAwMDRfNDAzMDAxOTlfNjYyNzMyNTU0OTRfMF8z_b_B24f7d19f1132fa5d7f502f8377ad5567.mp4",
+        "source": "Kimentanm 历年春晚与4K",
+        "latency_ms": 425,
+        "speed_kbps": 10400.0,
+        "speed_score": 84.71
+      }
+    ]
+  },
+  {
+    "program": "春晚1999",
+    "program_key": "春晚1999",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/20/BMjAyMzAxMTMyMDA5MjJfNDAzMDAxOTlfOTM0OTkwNDQxNTRfMF8z_b_B0b5e52bc003285ef66ec0cbb2be08556.mp4",
+        "source": "Kimentanm 历年春晚与4K",
+        "latency_ms": 216,
+        "speed_kbps": 9600.0,
+        "speed_score": 89.26
+      }
+    ]
+  },
+  {
+    "program": "春晚2008",
+    "program_key": "春晚2008",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/20/BMjAyMzAxMTMyMDA5MjJfNDAzMDAxOTlfOTM0OTkwNDQzNTNfMF8z_b_Bd7346962e61bd7b84e11a1fa6e4616f9.mp4",
+        "source": "Kimentanm 历年春晚与4K",
+        "latency_ms": 155,
+        "speed_kbps": 10400.0,
+        "speed_score": 92.9
+      }
+    ]
+  },
+  {
+    "program": "春晚2011",
+    "program_key": "春晚2011",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://alimov2.a.kwimgs.com/upic/2023/01/16/11/BMjAyMzAxMTYxMTA3MjFfNDAzMDAxOTlfOTM3MjcyMjA3ODhfMF8z_b_B8214200efc869dc6fcf99dad619fa4c1.mp4",
+        "source": "Kimentanm 历年春晚与4K",
+        "latency_ms": 131,
+        "speed_kbps": 10400.0,
+        "speed_score": 95.27
+      }
+    ]
+  },
+  {
+    "program": "春晚2015",
+    "program_key": "春晚2015",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/20/BMjAyMzAxMTMyMDA5MjJfNDAzMDAxOTlfOTM0OTkwNDQ2MTZfMF8z_b_B4851f43f5a2bc2871a9b0ec87294a6e7.mp4",
+        "source": "Kimentanm 历年春晚与4K",
+        "latency_ms": 23,
+        "speed_kbps": 10400.0,
+        "speed_score": 105.0
+      }
+    ]
+  },
+  {
+    "program": "春晚2017",
+    "program_key": "春晚2017",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://alimov2.a.kwimgs.com/upic/2023/01/13/20/BMjAyMzAxMTMyMDA5MjJfNDAzMDAxOTlfOTM0OTkwNDQ2NDhfMF8z_b_B6527b0c2ce3dda1d9b3f34edd4fdb9aa.mp4",
+        "source": "Kimentanm 历年春晚与4K",
+        "latency_ms": 17,
+        "speed_kbps": 10400.0,
+        "speed_score": 105.0
+      }
+    ]
+  },
+  {
+    "program": "春晚2020",
+    "program_key": "春晚2020",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://alimov2.a.kwimgs.com/upic/2022/01/30/17/BMjAyMjAxMzAxNzA5NDdfNDAzMDAxOTlfNjYxNzQ2MDAyMTFfMF8z_b_B5d51d9564c5670dc66faeba20aa7af3f.mp4",
+        "source": "Kimentanm 历年春晚与4K",
+        "latency_ms": 19,
+        "speed_kbps": 9600.0,
+        "speed_score": 105.0
+      }
+    ]
+  },
+  {
+    "program": "春晚2021",
+    "program_key": "春晚2021",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://alimov2.a.kwimgs.com/upic/2022/01/30/17/BMjAyMjAxMzAxNzE4NTJfNDAzMDAxOTlfNjYxNzUzOTg3NjlfMF8z_b_Be41d9503181d7b0608a839ed401e02c2.mp4",
+        "source": "Kimentanm 历年春晚与4K",
+        "latency_ms": 16,
+        "speed_kbps": 9600.0,
+        "speed_score": 105.0
+      }
+    ]
+  },
+  {
+    "program": "春晚2022",
+    "program_key": "春晚2022",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://alimov2.a.kwimgs.com/upic/2022/02/01/11/BMjAyMjAyMDExMTEwMjNfNDAzMDAxOTlfNjYzNzA4MTk4NzNfMF8z_b_B898cc7ddd0025bf54ddb18ec1f723c84.mp4",
+        "source": "Kimentanm 历年春晚与4K",
+        "latency_ms": 19,
+        "speed_kbps": 9600.0,
+        "speed_score": 105.0
+      }
+    ]
+  },
+  {
+    "program": "春晚2025",
+    "program_key": "春晚2025",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://res.cctvnews.cctv.com/video/3005/record/cctv/merge1/133396667284143308839013005/8fbd6180bdef4da19f6155cf6b4652e1-4.m3u8",
+        "source": "Kimentanm 历年春晚与4K",
+        "latency_ms": 683,
+        "speed_kbps": 973.5,
+        "speed_score": 12.66
+      }
+    ]
+  },
+  {
+    "program": "RT Documentary（英语纪录）",
+    "program_key": "rtdocumentary（英语纪录）",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://rt-rtd.rttv.com/dvr/rtdoc/playlist_4500Kb.m3u8",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 1546,
+        "speed_kbps": 290.0,
+        "speed_score": 4.19
+      }
+    ]
+  },
+  {
+    "program": "RT Doc-Русский（俄语纪录）",
+    "program_key": "rtdocрусский（俄语纪录）",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://rt-doc.rttv.com/dvr/rtdru/rtdru1080.m3u8",
+        "source": "suxuang 影视剧场频道",
+        "latency_ms": 2013,
+        "speed_kbps": 296.3,
+        "speed_score": 3.96
+      }
+    ]
+  },
+  {
+    "program": "春晚1991",
+    "program_key": "春晚1991",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://alimov2.a.kwimgs.com/upic/2022/01/31/16/BMjAyMjAxMzExNjI2MTVfNDAzMDAxOTlfNjYyNzYwNjUxNjVfMF8z_b_B8feb7b85888678d71bf37a259c6850f6.mp4",
+        "source": "Kimentanm 历年春晚与4K",
+        "latency_ms": 13,
+        "speed_kbps": 10400.0,
+        "speed_score": 105.0
+      }
+    ]
+  },
+  {
+    "program": "中视经典",
+    "program_key": "中视经典",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://167.88.62.43:64008/0.ts",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 75,
+        "speed_kbps": 1580.2,
+        "speed_score": 40.8
+      }
+    ]
+  },
+  {
+    "program": "靖天电影台",
+    "program_key": "靖天电影台",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://4gtv.cnlive.club/channel/3fcf6ae8/index.m3u8?q=1782639885837",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 71,
+        "speed_kbps": 320.7,
+        "speed_score": 28.21
+      }
+    ]
+  },
+  {
+    "program": "欧美影院",
+    "program_key": "欧美影院",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://192.187.124.34:81/live/hsomyy.m3u8",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 95,
+        "speed_kbps": 2053.4,
+        "speed_score": 40.09
+      }
+    ]
+  },
+  {
+    "program": "你是我的荣耀",
+    "program_key": "你是我的荣耀",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://live.ottiptv.cc/huya/11352920",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 1016,
+        "speed_kbps": 2065.1,
+        "speed_score": 19.62
+      }
+    ]
+  },
+  {
+    "program": "少年包青天",
+    "program_key": "少年包青天",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://74.91.26.218:82/live/vlsnbqt.m3u8",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 96,
+        "speed_kbps": 1220.7,
+        "speed_score": 31.54
+      }
+    ]
+  },
+  {
+    "program": "武林外传",
+    "program_key": "武林外传",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://173.208.234.146/live/lbwlwz.m3u8",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 94,
+        "speed_kbps": 2029.8,
+        "speed_score": 40.07
+      }
+    ]
+  },
+  {
+    "program": "解说_涵哥评电影",
+    "program_key": "解说涵哥评",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://lbds.us.ci/16865726",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 920,
+        "speed_kbps": 5257.3,
+        "speed_score": 53.25
+      }
+    ]
+  },
+  {
+    "program": "解说_越哥说电影",
+    "program_key": "解说越哥说",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://lbds.us.ci/15894162",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 775,
+        "speed_kbps": 5522.6,
+        "speed_score": 56.31
+      }
+    ]
+  },
+  {
+    "program": "卡酷少儿",
+    "program_key": "卡酷少儿",
+    "total_valid_mirrors": 6,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://192.151.150.154/live/btvkk.m3u8",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 96,
+        "speed_kbps": 1265.5,
+        "speed_score": 31.99
+      }
+    ]
+  },
+  {
+    "program": "Discovery",
+    "program_key": "discovery",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/477713.m3u8",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 164,
+        "speed_kbps": 1265.5,
+        "speed_score": 24.85
+      }
+    ]
+  },
+  {
+    "program": "美食星球",
+    "program_key": "美食星球",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://167.88.62.43:64017/0.ts",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 70,
+        "speed_kbps": 1513.2,
+        "speed_score": 40.13
+      }
+    ]
+  },
+  {
+    "program": "陕西西部电影",
+    "program_key": "陕西西部",
+    "total_valid_mirrors": 7,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://198.204.228.26/live/sntv8.m3u8",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 96,
+        "speed_kbps": 1242.4,
+        "speed_score": 31.76
+      }
+    ]
+  },
+  {
+    "program": "江西少儿家庭",
+    "program_key": "江西少儿家庭",
+    "total_valid_mirrors": 3,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "http://198.204.228.26/live/jxtv6.m3u8",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 96,
+        "speed_kbps": 2015.4,
+        "speed_score": 39.49
+      }
+    ]
+  },
+  {
+    "program": "DJ13首《经典老歌》",
+    "program_key": "dj13首《经典老歌》",
+    "total_valid_mirrors": 1,
+    "kept_top_mirrors": [
+      {
+        "rank": 1,
+        "url": "https://vd4.bdstatic.com/mda-igbpw1bm4vdxitj0/logo/sc/mda-igbpw1bm4vdxitj0.mp4",
+        "source": "CCSH 综合电影与剧场",
+        "latency_ms": 100,
+        "speed_kbps": 3382.4,
+        "speed_score": 53.82
+      }
+    ]
   }
 ]

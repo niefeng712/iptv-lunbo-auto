@@ -1,75 +1,76 @@
 {
-  "updated_at_cst": "2026-12-14 12:55:23 CST",
-  "total_candidates": 7835,
+  "updated_at_cst": "2026-12-14 13:09:28 CST",
+  "total_candidates": 7837,
   "checked_count": 1822,
   "carousel_candidates": 1541,
-  "valid_carousel_count": 187,
-  "invalid_carousel_count": 1239,
-  "merged_duplicates_count": 115,
-  "valid_all_count": 254,
-  "invalid_all_count": 1414,
-  "avg_latency_ms": 710,
-  "avg_speed_kbps": 1321.2,
+  "unique_carousel_programs": 190,
+  "valid_carousel_count": 235,
+  "invalid_carousel_count": 1226,
+  "merged_duplicates_count": 80,
+  "valid_all_count": 285,
+  "invalid_all_count": 1457,
+  "avg_latency_ms": 634,
+  "avg_speed_kbps": 4058.2,
   "top_carousel_groups": [
     {
       "group": "电影频道",
-      "count": 47
+      "count": 53
     },
     {
       "group": "电视剧频道",
-      "count": 22
+      "count": 31
+    },
+    {
+      "group": "电影",
+      "count": 28
     },
     {
       "group": "春晚频道",
-      "count": 21
+      "count": 20
+    },
+    {
+      "group": "电视剧",
+      "count": 19
     },
     {
       "group": "历年春晚",
       "count": 17
     },
     {
-      "group": "电影",
-      "count": 15
+      "group": "电视剧轮播",
+      "count": 8
     },
     {
-      "group": "电视剧",
-      "count": 11
+      "group": "经典剧场",
+      "count": 7
     },
     {
       "group": "儿童频道",
-      "count": 9
+      "count": 6
     },
     {
-      "group": "纪录频道",
-      "count": 9
+      "group": "央视付费频道",
+      "count": 6
     },
     {
       "group": "纪录片",
       "count": 5
     },
     {
-      "group": "经典剧场",
-      "count": 5
-    },
-    {
-      "group": "央视付费频道",
-      "count": 3
-    },
-    {
-      "group": "电视剧轮播",
-      "count": 3
-    },
-    {
-      "group": "上海频道",
-      "count": 2
-    },
-    {
-      "group": "港澳台",
-      "count": 2
-    },
-    {
       "group": "湖南频道",
-      "count": 2
+      "count": 4
+    },
+    {
+      "group": "福建频道",
+      "count": 4
+    },
+    {
+      "group": "斗鱼影视",
+      "count": 3
+    },
+    {
+      "group": "浙江频道",
+      "count": 3
     }
   ],
   "links": {
