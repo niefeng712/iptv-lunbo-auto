@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# TEMPLATE_VERSION: 8
+# TEMPLATE_VERSION: 9
 """Daily IPTV & Carousel (轮播) scraper: dynamic GitHub high-star & recently-updated discovery, Douyu/Huya/Bilibili/Carousel full crawl, FLV H.264/HEVC CodecID=12 filter, 5.5s ffmpeg verification, scientific sorting, and top-3 fastest mirror selection."""
 
 import asyncio
@@ -685,8 +685,8 @@ async def check_stream(
                 else:
                     if "text/html" in ctype or "application/json" in ctype or "text/plain" in ctype:
                         return {**item, "valid": False, "reason": f"Non-media type: {ctype}"}
-                    if clen_raw and clen_raw.isdigit() and int(clen_raw) < 3_000_000 and ("mp4" in final_url.lower() or "video/mp4" in ctype):
-                        return {**item, "valid": False, "reason": "Static short MP4 placeholder"}
+                    if clen_raw and clen_raw.isdigit() and int(clen_raw) < 80_000_000 and ("mp4" in final_url.lower() or "video/mp4" in ctype):
+                        return {**item, "valid": False, "reason": "Short static MP4 clip (<80MB)"}
 
                     if not verify_binary_media_header(first_chunk):
                         return {**item, "valid": False, "reason": "Unrecognized media container"}
@@ -711,7 +711,7 @@ async def check_stream(
                     # Measure real steady-state download AFTER the initial GOP burst
                     steady_start = time.monotonic()
                     steady_bytes = 0
-                    while time.monotonic() - steady_start < 1.5 and steady_bytes < 524288:
+                    while time.monotonic() - steady_start < 2.0 and steady_bytes < 524288:
                         piece = await resp.content.read(32768)
                         if not piece:
                             break
@@ -719,7 +719,7 @@ async def check_stream(
 
                     steady_elapsed = max(0.05, time.monotonic() - steady_start)
                     steady_kbps = round((steady_bytes / 1024.0) / steady_elapsed, 1)
-                    if steady_bytes < 20480 or steady_kbps < min_speed_kbps:
+                    if steady_bytes < 28672 or steady_kbps < min_speed_kbps:
                         return {**item, "valid": False, "reason": f"Post-burst stall or slow steady rate ({int(steady_kbps)} KB/s)"}
 
                     dl_kbps = steady_kbps
@@ -741,7 +741,7 @@ async def verify_sustained_playback(
     semaphore: asyncio.Semaphore,
     item: dict[str, Any],
 ) -> dict[str, Any]:
-    """Decode 5.5s of live/VOD video with ffmpeg to eliminate streams that buffer at 0% after 1-2s or lack video, without -re startup penalty."""
+    """Decode 8.0s of live/VOD video with ffmpeg to catch delayed stalls/0% buffering, and rank HLS/reliable CDNs above unstable relays."""
     url = item["url"]
     ua = item.get("ua") or PLAYER_USER_AGENT
     async with semaphore:
@@ -753,20 +753,20 @@ async def verify_sustained_playback(
                 "-nostats",
                 "-progress", "pipe:1",
                 "-user_agent", ua,
-                "-rw_timeout", "5000000",
+                "-rw_timeout", "5500000",
                 "-i", url,
-                "-t", "5.5",
+                "-t", "8.0",
                 "-f", "null",
                 "-",
                 stdout=asyncio.subprocess.PIPE,
                 stderr=asyncio.subprocess.PIPE,
             )
             try:
-                stdout, _ = await asyncio.wait_for(proc.communicate(), timeout=12.5)
+                stdout, _ = await asyncio.wait_for(proc.communicate(), timeout=15.5)
             except asyncio.TimeoutError:
                 proc.kill()
                 await proc.wait()
-                return {**item, "valid": False, "reason": "Stalled during 5.5s continuous playback"}
+                return {**item, "valid": False, "reason": "Stalled during 8.0s continuous playback"}
 
             elapsed = max(0.1, time.monotonic() - started)
             if proc.returncode != 0:
@@ -788,23 +788,29 @@ async def verify_sustained_playback(
                         pass
 
             decoded_sec = out_us / 1_000_000.0
-            if decoded_sec < 3.5 or frames < 40:
+            if decoded_sec < 5.5 or frames < 70:
                 return {**item, "valid": False, "reason": f"Short/no-video playback ({decoded_sec:.1f}s, {frames} frames)"}
 
             play_ratio = decoded_sec / elapsed
-            if play_ratio < 0.45:
+            if play_ratio < 0.58:
                 return {**item, "valid": False, "reason": f"Playback stalled/buffering ({play_ratio:.2f}x)"}
 
             dl_kbps = float(item.get("speed_kbps") or 0.0)
             ttfb_ms = int(item.get("latency_ms") or 1000)
             redirects = int(item.get("redirects") or 0)
-            proxy_penalty = 4.0 if "ottiptv.cc" in url.lower() else 0.0
+            url_low = url.lower()
+            final_low = str(item.get("final_norm") or "").lower()
+            hls_bonus = 18.0 if (".m3u8" in url_low or ".m3u8" in final_low) else 0.0
+            relay_penalty = 16.0 if any(k in url_low for k in (":35455/", ":8181/", ":8686/", "ottiptv.cc")) else 0.0
+            us_vps_penalty = 14.0 if any(ip in url_low for ip in ("173.208.", "69.30.", "38.75.", "107.150.", "192.151.", "74.91.")) else 0.0
             speed_score = round(
                 (min(play_ratio, 2.5) * 20.0)
                 + (min(dl_kbps, 6000.0) / 100.0)
                 + (1500.0 / max(ttfb_ms, 80))
+                + hls_bonus
                 - (redirects * 1.5)
-                - proxy_penalty,
+                - relay_penalty
+                - us_vps_penalty,
                 2,
             )
             return {
