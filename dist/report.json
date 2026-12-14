@@ -1,17 +1,17 @@
 {
-  "updated_at_cst": "2026-12-14 12:29:35 CST",
+  "updated_at_cst": "2026-12-14 12:38:26 CST",
   "total_candidates": 16713,
   "checked_count": 2800,
   "carousel_candidates": 2800,
-  "valid_carousel_count": 67,
-  "invalid_carousel_count": 2733,
-  "valid_all_count": 67,
-  "invalid_all_count": 2733,
-  "avg_latency_ms": 2564,
+  "valid_carousel_count": 53,
+  "invalid_carousel_count": 2747,
+  "valid_all_count": 53,
+  "invalid_all_count": 2747,
+  "avg_latency_ms": 2626,
   "top_carousel_groups": [
     {
       "group": "综合频道",
-      "count": 67
+      "count": 53
     }
   ],
   "links": {
