@@ -1,58 +1,58 @@
 {
-  "updated_at_cst": "2026-12-14 18:17:42 CST",
-  "total_candidates": 21253,
-  "checked_count": 3532,
-  "carousel_candidates": 2810,
-  "unique_carousel_programs": 323,
-  "valid_carousel_count": 366,
-  "invalid_carousel_count": 2400,
-  "merged_duplicates_count": 44,
-  "valid_all_count": 623,
-  "invalid_all_count": 2856,
-  "avg_latency_ms": 1036,
-  "avg_speed_kbps": 2194.8,
+  "updated_at_cst": "2026-12-14 18:39:34 CST",
+  "total_candidates": 20397,
+  "checked_count": 2891,
+  "carousel_candidates": 2192,
+  "unique_carousel_programs": 148,
+  "valid_carousel_count": 156,
+  "invalid_carousel_count": 2034,
+  "merged_duplicates_count": 2,
+  "valid_all_count": 485,
+  "invalid_all_count": 2387,
+  "avg_latency_ms": 912,
+  "avg_speed_kbps": 1403.0,
   "top_carousel_groups": [
     {
       "group": "电影轮播",
-      "count": 16
+      "count": 21
     },
     {
       "group": "电视剧轮播",
-      "count": 11
+      "count": 9
     },
     {
       "group": "经典剧场",
-      "count": 10
+      "count": 6
     },
     {
       "group": "少儿动漫",
-      "count": 16
+      "count": 10
     },
     {
       "group": "历年春晚",
-      "count": 37
+      "count": 38
     },
     {
       "group": "斗鱼轮播",
-      "count": 12
+      "count": 33
     },
     {
-      "group": "虎牙轮播",
-      "count": 244
+      "group": "B站轮播",
+      "count": 4
     },
     {
       "group": "相声小品与音乐",
-      "count": 17
+      "count": 33
     },
     {
       "group": "综合轮播",
-      "count": 3
+      "count": 2
     }
   ],
   "discovered_github_repos": [
     {
       "repo": "vbskycn/iptv",
-      "stars": 11337,
+      "stars": 11338,
       "pushed_at": "2026-12-14",
       "files": [
         "tv/iptv4.txt",
@@ -79,6 +79,17 @@
         "HunanTV2.m3u8",
         "cnTV1_ALL.m3u8",
         "cnTV1_GuoJi.m3u8"
+      ]
+    },
+    {
+      "repo": "junguler/m3u-radio-music-playlists",
+      "stars": 778,
+      "pushed_at": "2026-12-14",
+      "files": [
+        "icecast/tv.m3u",
+        "icecast/all.m3u",
+        "icecast/bcn.m3u",
+        "laut.fm/All.m3u"
       ]
     },
     {
@@ -145,34 +156,23 @@
       ]
     },
     {
-      "repo": "KuchiSofts/vlc-redesign",
-      "stars": 165,
-      "pushed_at": "2026-12-14",
-      "files": [
-        "extras/juxtopposed/fixtures/iptv-playlist.m3u",
-        "extras/juxtopposed/fixtures/fuzz/xmltv-times.txt",
-        "extras/juxtopposed/fixtures/iptv-servers/tvheadend-playlist.m3u",
-        "extras/juxtopposed/installer/art/fonts/OFL.txt"
-      ]
-    },
-    {
-      "repo": "schumijo/iptv",
-      "stars": 107,
-      "pushed_at": "2026-12-14",
-      "files": [
-        "playlists/iptv/fr.m3u8",
-        "playlists/francetv/ina.m3u8",
-        "playlists/iptv/fr_plex.m3u8",
-        "playlists/francetv/arte.m3u8"
-      ]
-    },
-    {
       "repo": "xixogo5105/uiptv",
       "stars": 46,
       "pushed_at": "2026-12-14",
       "files": [
         "javafx-app/src/main/resources/fonts/roboto/OFL.txt",
         "core/src/main/resources/db/migrations/migrations.txt"
+      ]
+    },
+    {
+      "repo": "4yt1k/m3u-autoupdate",
+      "stars": 44,
+      "pushed_at": "2026-12-14",
+      "files": [
+        "output/result.m3u",
+        "output/result.txt",
+        "output/user_result.m3u",
+        "output/user_result.txt"
       ]
     }
   ],
