@@ -1,48 +1,44 @@
 {
-  "updated_at_cst": "2026-12-14 13:29:32 CST",
-  "total_candidates": 7834,
-  "checked_count": 1976,
-  "carousel_candidates": 1695,
-  "unique_carousel_programs": 216,
-  "valid_carousel_count": 260,
-  "invalid_carousel_count": 1360,
-  "merged_duplicates_count": 75,
-  "valid_all_count": 359,
-  "invalid_all_count": 1541,
-  "avg_latency_ms": 846,
-  "avg_speed_kbps": 1759.4,
+  "updated_at_cst": "2026-12-14 13:44:29 CST",
+  "total_candidates": 10100,
+  "checked_count": 2919,
+  "carousel_candidates": 1766,
+  "unique_carousel_programs": 75,
+  "valid_carousel_count": 87,
+  "invalid_carousel_count": 1663,
+  "merged_duplicates_count": 16,
+  "valid_all_count": 147,
+  "invalid_all_count": 2753,
+  "avg_latency_ms": 363,
+  "avg_speed_kbps": 3298.6,
   "top_carousel_groups": [
     {
       "group": "电影轮播",
-      "count": 74
+      "count": 24
     },
     {
       "group": "电视剧轮播",
-      "count": 74
+      "count": 23
     },
     {
       "group": "经典剧场",
-      "count": 15
+      "count": 7
     },
     {
       "group": "少儿动漫",
-      "count": 18
-    },
-    {
-      "group": "纪录片",
-      "count": 30
+      "count": 4
     },
     {
       "group": "历年春晚",
-      "count": 37
+      "count": 9
     },
     {
-      "group": "音乐与曲艺",
+      "group": "相声小品与音乐",
       "count": 2
     },
     {
       "group": "综合轮播",
-      "count": 10
+      "count": 18
     }
   ],
   "links": {
