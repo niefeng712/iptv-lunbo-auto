@@ -1,32 +1,32 @@
 {
-  "updated_at_cst": "2026-12-14 18:12:45 CST",
-  "total_candidates": 21160,
-  "checked_count": 4227,
-  "carousel_candidates": 2851,
-  "unique_carousel_programs": 485,
-  "valid_carousel_count": 543,
-  "invalid_carousel_count": 2243,
-  "merged_duplicates_count": 65,
-  "valid_all_count": 1012,
-  "invalid_all_count": 3129,
-  "avg_latency_ms": 711,
-  "avg_speed_kbps": 2742.0,
+  "updated_at_cst": "2026-12-14 18:17:42 CST",
+  "total_candidates": 21253,
+  "checked_count": 3532,
+  "carousel_candidates": 2810,
+  "unique_carousel_programs": 323,
+  "valid_carousel_count": 366,
+  "invalid_carousel_count": 2400,
+  "merged_duplicates_count": 44,
+  "valid_all_count": 623,
+  "invalid_all_count": 2856,
+  "avg_latency_ms": 1036,
+  "avg_speed_kbps": 2194.8,
   "top_carousel_groups": [
     {
       "group": "电影轮播",
-      "count": 25
-    },
-    {
-      "group": "电视剧轮播",
-      "count": 18
-    },
-    {
-      "group": "经典剧场",
       "count": 16
     },
     {
+      "group": "电视剧轮播",
+      "count": 11
+    },
+    {
+      "group": "经典剧场",
+      "count": 10
+    },
+    {
       "group": "少儿动漫",
-      "count": 18
+      "count": 16
     },
     {
       "group": "历年春晚",
@@ -34,30 +34,30 @@
     },
     {
       "group": "斗鱼轮播",
-      "count": 59
+      "count": 12
     },
     {
       "group": "虎牙轮播",
-      "count": 326
+      "count": 244
     },
     {
       "group": "相声小品与音乐",
-      "count": 39
+      "count": 17
     },
     {
       "group": "综合轮播",
-      "count": 5
+      "count": 3
     }
   ],
   "discovered_github_repos": [
     {
-      "repo": "fanmingming/live",
-      "stars": 29139,
+      "repo": "vbskycn/iptv",
+      "stars": 11337,
       "pushed_at": "2026-12-14",
       "files": [
-        "tv/m3u/itv.m3u",
-        "tv/m3u/demo.m3u",
-        "tv/m3u/index.m3u"
+        "tv/iptv4.txt",
+        "tv/iptv6.m3u",
+        "tv/iptv6.txt"
       ]
     },
     {
@@ -82,6 +82,17 @@
       ]
     },
     {
+      "repo": "LITUATUI/M3UPT",
+      "stars": 694,
+      "pushed_at": "2026-12-14",
+      "files": [
+        "M3U/TVI.m3u8",
+        "M3U/Vmais_TVI.m3u8",
+        "M3U/TVI_Ficcao.m3u8",
+        "M3U/TVI_Reality.m3u8"
+      ]
+    },
+    {
       "repo": "CCSH/IPTV",
       "stars": 614,
       "pushed_at": "2026-12-14",
@@ -100,17 +111,6 @@
         "直播源/live.txt",
         "js/fantaiyingfty/live.txt",
         "自用仓库.txt"
-      ]
-    },
-    {
-      "repo": "fxfall/ZWRT",
-      "stars": 350,
-      "pushed_at": "2026-12-14",
-      "files": [
-        "package/fxfall/luci-app-prism/root/etc/prism/cn_ipv4.txt",
-        "package/fxfall/luci-app-flowproxy/root/usr/share/flowproxy/chnroute.txt",
-        "scripts/spelling.txt",
-        "include/device_table.txt"
       ]
     },
     {
@@ -153,6 +153,26 @@
         "extras/juxtopposed/fixtures/fuzz/xmltv-times.txt",
         "extras/juxtopposed/fixtures/iptv-servers/tvheadend-playlist.m3u",
         "extras/juxtopposed/installer/art/fonts/OFL.txt"
+      ]
+    },
+    {
+      "repo": "schumijo/iptv",
+      "stars": 107,
+      "pushed_at": "2026-12-14",
+      "files": [
+        "playlists/iptv/fr.m3u8",
+        "playlists/francetv/ina.m3u8",
+        "playlists/iptv/fr_plex.m3u8",
+        "playlists/francetv/arte.m3u8"
+      ]
+    },
+    {
+      "repo": "xixogo5105/uiptv",
+      "stars": 46,
+      "pushed_at": "2026-12-14",
+      "files": [
+        "javafx-app/src/main/resources/fonts/roboto/OFL.txt",
+        "core/src/main/resources/db/migrations/migrations.txt"
       ]
     }
   ],
