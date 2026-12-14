@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Daily IPTV & Carousel (轮播) scraper, real-stream validator, and playlist generator."""
+"""Smart IPTV & Carousel (轮播) scraper: real-name parsing, anti-freeze benchmarking, fake-stream filtering, and fastest-mirror deduplication."""
 
 import asyncio
 import json
 import re
+import shutil
 import time
 from collections import Counter, defaultdict
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from typing import Any
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 
 import aiohttp
 
@@ -18,67 +19,169 @@ SOURCES_FILE = ROOT / "sources.json"
 DIST_DIR = ROOT / "dist"
 README_FILE = ROOT / "README.md"
 
-USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36"
+PLAYER_USER_AGENT = "Lavf/58.76.100"
+FETCH_USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36"
+
 EXTINF_ATTR_RE = re.compile(r'([a-zA-Z0-9_-]+)="([^"]*)"')
-HTML_MARKER_RE = re.compile(rb"<!doctype\s+html|<html|<head|<title>404|access denied", re.I)
+HTML_MARKER_RE = re.compile(rb"<!doctype\s+html|<html|<head|<title>404|access denied|not found|unauthorized", re.I)
+PURE_NUM_OR_DATE_RE = re.compile(r"^(?:[\d\s\-_.:/#+]+|\d{4}[-/.年]\d{1,2}[-/.月]\d{1,2}.*)$")
+EMOJI_RE = re.compile(r"[\U00010000-\U0010ffff\u2600-\u27bf\ufe0f]", flags=re.UNICODE)
+BRACKET_TAG_RE = re.compile(r"(\[[^\]]*\]|\([^\)]*\)|【[^】]*】|「[^」]*」|『[^』]*』)")
+
+FAKE_URL_MARKERS = (
+    "mursor.ottiptv.cc",
+    "feiyang666999",
+    "testvideo",
+    "error_unauthorized",
+    "status/error",
+    "playad",
+    "time.mp4",
+    "nosignal",
+    "no_signal",
+    "placeholder",
+    "offline",
+    "maintain",
+    "404.mp4",
+    "403.mp4",
+    "error.mp4",
+    "blocked.mp4",
+)
+
+# Preserve broadcaster/region roots when stripping generic "电影"/"片" suffixes
+KEEP_MOVIE_SUFFIX_ROOTS = {
+    "湖南", "龙华", "天映", "星空", "美亚", "东森", "凤凰", "纬来",
+    "chc动作", "chc家庭", "chc影迷", "cctv", "cctv6", "亚洲", "香港",
+}
+
+PROGRAM_ALIASES = {
+    "周星星": "周星驰",
+    "cgtn记录": "cgtn纪录",
+    "cctv6": "cctv6",
+    "cctv8": "cctv8",
+}
 
 
-def normalize_m3u_text(raw: str) -> list[str]:
-    text = raw.replace("\r\n", "\n").replace("\r", "\n")
-    # Handle concatenated single-line M3U files (#EXTM3U#EXTINF:-1 ...,Namehttp://...)
-    text = re.sub(r"(?<!\n)(#EXTINF:)", r"\n\1", text)
-    text = re.sub(r"([^\n\s])(https?://)", lambda m: m.group(1) + "\n" + m.group(2) if "," in m.string[max(0, m.start() - 120):m.start()] else m.group(0), text)
-    lines: list[str] = []
-    for line in text.splitlines():
-        s = line.strip()
-        if not s:
-            continue
-        # If #EXTINF line still ends directly with an http(s) URL after comma+name, split cleanly
-        if s.startswith("#EXTINF:") and ("http://" in s or "https://" in s):
-            comma_idx = s.find(",")
-            if comma_idx != -1:
-                tail = s[comma_idx + 1 :]
-                url_match = re.search(r"(https?://\S+)$", tail)
-                if url_match:
-                    name_part = tail[: url_match.start()].strip()
-                    lines.append(s[: comma_idx + 1] + name_part)
-                    lines.append(url_match.group(1).strip())
-                    continue
-        lines.append(s)
-    return lines
+def clean_display_name(raw_name: str) -> str:
+    s = EMOJI_RE.sub("", raw_name).strip()
+    s = re.sub(r"\s+", " ", s).strip(" -|•·_")
+    return s
+
+
+def is_bad_name(name: str) -> bool:
+    if not name or len(name) < 2:
+        return True
+    if PURE_NUM_OR_DATE_RE.match(name):
+        return True
+    return False
+
+
+def canonical_program_key(name: str) -> str:
+    s = EMOJI_RE.sub("", name).lower().strip()
+    s = BRACKET_TAG_RE.sub("", s)
+    s = re.sub(r"^(?:cctv-?(?=[^\d])|newtv-?|ihot-?|cibn-?|咪咕-?)", "", s)
+    for _ in range(2):
+        s = re.sub(
+            r"(?:超清|高清|蓝光|标清|4k|8k|1080p|720p|fhd|uhd|hevc|h265|h264|hdr|hd|sd|备用\d*|备\d*|线路\d*|频道|轮播|影视|合集|专场|剧场版)$",
+            "",
+            s,
+        )
+    if s.startswith("电影") and len(s) > 3:
+        s = re.sub(r"^电影[\s_·•-]*", "", s)
+    if (s.endswith("电影") or s.endswith("片")) and len(s) > 3:
+        stem = re.sub(r"(?:电影|片)$", "", s).strip(" -_·•")
+        if stem and stem not in KEEP_MOVIE_SUFFIX_ROOTS:
+            s = stem
+    s = re.sub(r"[\s\-_·•/\\|:：,，.。!！?？]+", "", s)
+    s = PROGRAM_ALIASES.get(s, s)
+    return s or name.lower()
+
+
+def pick_best_display_name(items: list[dict[str, Any]]) -> str:
+    def name_rank(n: str) -> tuple[int, int, str]:
+        has_noise = 1 if any(t in n for t in ("[", "(", "线路", "备用", "_")) else 0
+        return (has_noise, len(n), n)
+
+    return min((it["name"] for it in items), key=name_rank)
+
+
+def normalize_final_url(url: str) -> str:
+    parsed = urlparse(url)
+    return f"{parsed.scheme}://{parsed.netloc}{parsed.path}".lower()
+
+
+def has_fake_marker(url: str) -> bool:
+    low = url.lower()
+    return any(marker in low for marker in FAKE_URL_MARKERS)
 
 
 def parse_m3u(raw: str, source_name: str) -> list[dict[str, str]]:
     items: list[dict[str, str]] = []
-    current_meta: dict[str, str] | None = None
-    for line in normalize_m3u_text(raw):
-        if line.startswith("#EXTINF:"):
-            attrs = dict(EXTINF_ATTR_RE.findall(line))
-            comma_idx = line.rfind(",")
-            title = line[comma_idx + 1 :].strip() if comma_idx != -1 else ""
-            name = title or attrs.get("tvg-name") or "未命名频道"
-            group = attrs.get("group-title") or "综合频道"
-            logo = attrs.get("tvg-logo") or ""
-            current_meta = {
-                "name": name.strip(),
-                "group": group.strip() or "综合频道",
-                "logo": logo.strip(),
-                "source": source_name,
-            }
-        elif line.startswith("#"):
+    chunks = raw.split("#EXTINF:")
+    if len(chunks) <= 1:
+        return items
+
+    for chunk in chunks[1:]:
+        lines = [ln.strip() for ln in chunk.replace("\r\n", "\n").replace("\r", "\n").splitlines() if ln.strip()]
+        if not lines:
             continue
-        elif line.startswith("http://") or line.startswith("https://"):
-            if current_meta:
-                items.append({**current_meta, "url": line})
-                current_meta = None
-            else:
-                items.append({
-                    "name": line.rsplit("/", 1)[-1][:40] or "未命名频道",
-                    "group": "综合频道",
-                    "logo": "",
-                    "source": source_name,
-                    "url": line,
-                })
+
+        header_line = lines[0]
+        stream_url = ""
+        for ln in lines[1:]:
+            if ln.startswith("#"):
+                continue
+            if ln.startswith("http://") or ln.startswith("https://"):
+                stream_url = ln.split()[0].split("$", 1)[0].strip()
+                break
+
+        if not stream_url:
+            last_quote = header_line.rfind('"')
+            search_start = last_quote + 1 if last_quote != -1 else 0
+            comma_idx = header_line.find(",", search_start)
+            if comma_idx == -1:
+                comma_idx = header_line.rfind(",")
+            if comma_idx != -1:
+                tail = header_line[comma_idx + 1 :]
+                url_match = re.search(r"(https?://[^\s#<>\'$]+?)\s*$", tail)
+                if url_match:
+                    stream_url = url_match.group(1).strip()
+                    header_line = header_line[: comma_idx + 1] + tail[: url_match.start()].strip()
+
+        if not stream_url:
+            continue
+
+        last_quote = header_line.rfind('"')
+        search_start = last_quote + 1 if last_quote != -1 else 0
+        comma_idx = header_line.find(",", search_start)
+        if comma_idx == -1:
+            comma_idx = header_line.rfind(",")
+
+        attr_part = header_line[:comma_idx] if comma_idx != -1 else header_line
+        title = header_line[comma_idx + 1 :].strip() if comma_idx != -1 else ""
+        attrs = dict(EXTINF_ATTR_RE.findall(attr_part))
+
+        name = ""
+        for cand in (title, attrs.get("tvg-name", ""), attrs.get("tvg-id", "")):
+            cleaned = clean_display_name(cand)
+            if not is_bad_name(cleaned):
+                name = cleaned
+                break
+        if not name:
+            continue
+
+        group = clean_display_name(attrs.get("group-title") or "综合频道") or "综合频道"
+        logo = (attrs.get("tvg-logo") or "").strip()
+        ua = (attrs.get("http-user-agent") or "").strip()
+
+        items.append({
+            "name": name,
+            "group": group,
+            "logo": logo,
+            "source": source_name,
+            "url": stream_url,
+            "ua": ua,
+        })
+
     return items
 
 
@@ -90,24 +193,31 @@ def parse_txt(raw: str, source_name: str) -> list[dict[str, str]]:
         if not line or line.startswith("#"):
             continue
         if ",#genre#" in line:
-            current_group = line.split(",#genre#", 1)[0].strip() or "综合频道"
+            current_group = clean_display_name(line.split(",#genre#", 1)[0]) or "综合频道"
             continue
         if "," in line:
-            name, url = line.split(",", 1)
-            url = url.strip()
-            if url.startswith("http://") or url.startswith("https://"):
-                items.append({
-                    "name": name.strip() or "未命名频道",
-                    "group": current_group,
-                    "logo": "",
-                    "source": source_name,
-                    "url": url,
-                })
+            raw_name, raw_urls = line.split(",", 1)
+            name = clean_display_name(raw_name)
+            if is_bad_name(name):
+                continue
+            for part in raw_urls.split("#"):
+                url = part.split("$", 1)[0].strip()
+                if url.startswith("http://") or url.startswith("https://"):
+                    items.append({
+                        "name": name,
+                        "group": current_group,
+                        "logo": "",
+                        "source": source_name,
+                        "url": url,
+                        "ua": "",
+                    })
     return items
 
 
 def is_excluded(item: dict[str, str], exclude_keywords: list[str]) -> bool:
     haystack = f"{item['group']} {item['name']} {item['url']}".lower()
+    if has_fake_marker(item["url"]):
+        return True
     return any(kw.lower() in haystack for kw in exclude_keywords)
 
 
@@ -116,52 +226,133 @@ def is_carousel_item(item: dict[str, str], carousel_keywords: list[str]) -> bool
     if any(kw.lower() in haystack for kw in carousel_keywords):
         return True
     url_lower = item["url"].lower()
-    return any(p in url_lower for p in ("bilibili", "huya", "douyu", "lunbo", "movie", "cinema"))
+    return any(p in url_lower for p in ("huya", "douyu", "lunbo", "movie", "cinema", "juchang"))
+
+
+def verify_binary_media_header(chunk: bytes) -> bool:
+    if len(chunk) < 512:
+        return False
+    # FLV stream with video bit (flags & 0x01)
+    if chunk.startswith(b"FLV\x01"):
+        return (chunk[4] & 0x01) != 0
+    # MPEG-TS stream: sync byte 0x47 every 188 bytes
+    if chunk[0] == 0x47 and len(chunk) >= 377 and chunk[188] == 0x47 and chunk[376] == 0x47:
+        return True
+    # MP4 / fragmented MP4 boxes
+    if len(chunk) >= 12 and (chunk[4:8] in (b"ftyp", b"styp", b"moof", b"sidx")):
+        return True
+    # Fallback binary check: ensure it is not plain text/HTML/JSON
+    printable_sample = chunk[:256]
+    if HTML_MARKER_RE.search(printable_sample):
+        return False
+    non_ascii = sum(1 for b in printable_sample if b < 9 or b > 126)
+    return non_ascii >= 16
 
 
 async def fetch_source_text(session: aiohttp.ClientSession, source: dict[str, str]) -> list[dict[str, str]]:
     url = source["url"]
     name = source.get("name", url)
     try:
-        async with session.get(url, timeout=aiohttp.ClientTimeout(total=20)) as resp:
+        async with session.get(
+            url,
+            headers={"User-Agent": FETCH_USER_AGENT},
+            timeout=aiohttp.ClientTimeout(total=20),
+        ) as resp:
             if resp.status != 200:
                 print(f"[WARN] Source HTTP {resp.status}: {url}")
                 return []
             text = await resp.text(errors="ignore")
             if "#EXTM3U" in text or "#EXTINF:" in text:
-                return parse_m3u(text, name)
+                parsed = parse_m3u(text, name)
+                if parsed:
+                    return parsed
             return parse_txt(text, name)
     except Exception as exc:
         print(f"[WARN] Failed to fetch source {url}: {exc}")
         return []
 
 
-async def probe_hls_segment(session: aiohttp.ClientSession, base_url: str, playlist_text: str) -> bool:
-    candidate_line = ""
-    for line in playlist_text.splitlines():
-        s = line.strip()
-        if not s or s.startswith("#"):
-            continue
-        candidate_line = s
-        break
+async def probe_hls_playlist_and_segment(
+    session: aiohttp.ClientSession,
+    base_url: str,
+    playlist_text: str,
+    user_agent: str,
+    probe_bytes: int,
+    depth: int = 0,
+) -> tuple[bool, str, float, str]:
+    lines = [ln.strip() for ln in playlist_text.splitlines() if ln.strip()]
+    media_lines = [ln for ln in lines if not ln.startswith("#")]
+    if not media_lines:
+        return False, "Empty M3U8 playlist", 0.0, base_url
 
-    if not candidate_line:
-        return False
+    # Reject short static VOD error loops (e.g. ENDLIST with <= 3 segments)
+    if "#EXT-X-ENDLIST" in playlist_text and len(media_lines) <= 3:
+        return False, "Short static VOD/error loop", 0.0, base_url
 
-    target_url = urljoin(base_url, candidate_line)
+    first_entry_url = urljoin(base_url, media_lines[0])
+    if has_fake_marker(first_entry_url):
+        return False, "Fake placeholder segment URL", 0.0, first_entry_url
+
+    # Follow nested master -> variant playlist once
+    if ("#EXT-X-STREAM-INF" in playlist_text or ".m3u8" in first_entry_url.lower()) and depth == 0:
+        try:
+            async with session.get(
+                first_entry_url,
+                headers={"User-Agent": user_agent},
+                timeout=aiohttp.ClientTimeout(total=4.5, sock_connect=2.5, sock_read=3.0),
+                allow_redirects=True,
+            ) as sub_resp:
+                if sub_resp.status not in (200, 206):
+                    return False, f"Variant HTTP {sub_resp.status}", 0.0, str(sub_resp.url)
+                sub_url = str(sub_resp.url)
+                if has_fake_marker(sub_url):
+                    return False, "Fake placeholder variant URL", 0.0, sub_url
+                sub_text = (await sub_resp.content.read(65536)).decode("utf-8", errors="ignore")
+                if "#EXTM3U" not in sub_text:
+                    return False, "Invalid variant M3U8", 0.0, sub_url
+                return await probe_hls_playlist_and_segment(
+                    session, sub_url, sub_text, user_agent, probe_bytes, depth=1
+                )
+        except Exception as exc:
+            return False, f"Variant error: {type(exc).__name__}", 0.0, first_entry_url
+
+    if len(media_lines) < 2 and "#EXT-X-ENDLIST" in playlist_text:
+        return False, "Single-segment static playlist", 0.0, first_entry_url
+
+    # Benchmark actual first segment throughput to catch freezing streams
     try:
-        async with session.get(target_url, timeout=aiohttp.ClientTimeout(total=4.5)) as sub_resp:
-            if sub_resp.status not in (200, 206):
-                return False
-            chunk = await sub_resp.content.read(1024)
-            if not chunk or HTML_MARKER_RE.search(chunk[:256]):
-                return False
-            # If variant master playlist, ensure nested playlist also looks like M3U8
-            if ".m3u8" in target_url.lower() and b"#EXTM3U" not in chunk:
-                return False
-            return True
-    except Exception:
-        return False
+        seg_start = time.monotonic()
+        async with session.get(
+            first_entry_url,
+            headers={"User-Agent": user_agent},
+            timeout=aiohttp.ClientTimeout(total=4.5, sock_connect=2.5, sock_read=3.0),
+            allow_redirects=True,
+        ) as seg_resp:
+            if seg_resp.status not in (200, 206):
+                return False, f"Segment HTTP {seg_resp.status}", 0.0, str(seg_resp.url)
+            final_seg_url = str(seg_resp.url)
+            if has_fake_marker(final_seg_url):
+                return False, "Fake segment redirect", 0.0, final_seg_url
+
+            collected = bytearray()
+            while len(collected) < probe_bytes:
+                piece = await seg_resp.content.read(32768)
+                if not piece:
+                    break
+                collected.extend(piece)
+                if time.monotonic() - seg_start > 2.5:
+                    break
+
+            dl_elapsed = max(0.02, time.monotonic() - seg_start)
+            if len(collected) < 8192:
+                return False, "Segment too small", 0.0, final_seg_url
+            if HTML_MARKER_RE.search(bytes(collected[:512])):
+                return False, "HTML segment response", 0.0, final_seg_url
+
+            speed_kbps = (len(collected) / 1024.0) / dl_elapsed
+            return True, "ok", speed_kbps, base_url
+    except Exception as exc:
+        return False, f"Segment {type(exc).__name__}", 0.0, first_entry_url
 
 
 async def check_stream(
@@ -169,38 +360,144 @@ async def check_stream(
     semaphore: asyncio.Semaphore,
     item: dict[str, Any],
     timeout_sec: float,
+    max_ttfb_ms: int,
+    min_speed_kbps: float,
+    probe_bytes: int,
 ) -> dict[str, Any]:
     url = item["url"]
+    ua = item.get("ua") or PLAYER_USER_AGENT
+    if has_fake_marker(url):
+        return {**item, "valid": False, "reason": "Blacklisted URL marker"}
+
     async with semaphore:
         started = time.monotonic()
         try:
-            timeout = aiohttp.ClientTimeout(total=timeout_sec, sock_connect=3.5, sock_read=4.0)
-            async with session.get(url, timeout=timeout, allow_redirects=True) as resp:
+            timeout = aiohttp.ClientTimeout(total=timeout_sec, sock_connect=2.5, sock_read=3.0)
+            async with session.get(
+                url,
+                headers={"User-Agent": ua, "Accept": "*/*"},
+                timeout=timeout,
+                allow_redirects=True,
+            ) as resp:
+                final_url = str(resp.url)
+                if has_fake_marker(final_url):
+                    return {**item, "valid": False, "reason": "Fake redirect target"}
                 if resp.status not in (200, 206):
                     return {**item, "valid": False, "reason": f"HTTP {resp.status}"}
 
                 ctype = (resp.headers.get("Content-Type") or "").lower()
-                raw_chunk = await resp.content.read(16384)
-                if not raw_chunk:
+                clen_raw = resp.headers.get("Content-Length")
+                redirects = len(resp.history)
+
+                first_chunk = await resp.content.read(32768)
+                ttfb_ms = int((time.monotonic() - started) * 1000)
+
+                if not first_chunk:
                     return {**item, "valid": False, "reason": "Empty body"}
+                if HTML_MARKER_RE.search(first_chunk[:512]):
+                    return {**item, "valid": False, "reason": "HTML or error text"}
+                if ttfb_ms > max_ttfb_ms:
+                    return {**item, "valid": False, "reason": f"Slow TTFB ({ttfb_ms} ms)"}
 
-                if HTML_MARKER_RE.search(raw_chunk[:512]) and "text/html" in ctype:
-                    return {**item, "valid": False, "reason": "HTML error page"}
-
-                text_head = raw_chunk.decode("utf-8", errors="ignore")
+                text_head = first_chunk.decode("utf-8", errors="ignore")
                 if "#EXTM3U" in text_head:
-                    if not ("#EXTINF" in text_head or "#EXT-X-STREAM-INF" in text_head or ".ts" in text_head or ".m3u8" in text_head):
-                        return {**item, "valid": False, "reason": "Empty M3U8 playlist"}
-                    seg_ok = await probe_hls_segment(session, str(resp.url), text_head)
+                    rest = await resp.content.read(65536)
+                    playlist_text = text_head + rest.decode("utf-8", errors="ignore")
+                    seg_ok, seg_reason, seg_kbps, resolved_m3u = await probe_hls_playlist_and_segment(
+                        session, final_url, playlist_text, ua, probe_bytes
+                    )
                     if not seg_ok:
-                        return {**item, "valid": False, "reason": "Dead HLS segment"}
-                elif len(raw_chunk) < 256 and ("text/plain" in ctype or "text/html" in ctype):
-                    return {**item, "valid": False, "reason": "Non-media short text"}
+                        return {**item, "valid": False, "reason": seg_reason}
+                    if seg_kbps < min_speed_kbps:
+                        return {**item, "valid": False, "reason": f"Slow HLS segment ({int(seg_kbps)} KB/s)"}
+                    dl_kbps = round(seg_kbps, 1)
+                    final_norm = normalize_final_url(resolved_m3u)
+                else:
+                    if "text/html" in ctype or "application/json" in ctype or "text/plain" in ctype:
+                        return {**item, "valid": False, "reason": f"Non-media type: {ctype}"}
+                    # Reject tiny static MP4 error files
+                    if clen_raw and clen_raw.isdigit() and int(clen_raw) < 3_000_000 and ("mp4" in final_url.lower() or "video/mp4" in ctype):
+                        return {**item, "valid": False, "reason": "Static short MP4 placeholder"}
 
-                latency_ms = int((time.monotonic() - started) * 1000)
-                return {**item, "valid": True, "latency_ms": latency_ms}
+                    if not verify_binary_media_header(first_chunk):
+                        return {**item, "valid": False, "reason": "Unrecognized media container"}
+
+                    # Read up to probe_bytes to test real sustained throughput & catch startup freeze
+                    dl_start = time.monotonic()
+                    total_bytes = len(first_chunk)
+                    while total_bytes < probe_bytes:
+                        piece = await resp.content.read(32768)
+                        if not piece:
+                            break
+                        total_bytes += len(piece)
+                        if time.monotonic() - dl_start > 2.2:
+                            break
+
+                    dl_elapsed = max(0.02, time.monotonic() - dl_start)
+                    if total_bytes < 49152:
+                        return {**item, "valid": False, "reason": "Stalled after initial header"}
+
+                    dl_kbps = round((total_bytes / 1024.0) / dl_elapsed, 1)
+                    if dl_kbps < min_speed_kbps:
+                        return {**item, "valid": False, "reason": f"Slow stream ({int(dl_kbps)} KB/s)"}
+                    final_norm = normalize_final_url(final_url)
+
+                speed_score = round((min(dl_kbps, 8000.0) / 100.0) + (2000.0 / max(ttfb_ms, 80)) - (redirects * 1.5), 2)
+                return {
+                    **item,
+                    "valid": True,
+                    "latency_ms": ttfb_ms,
+                    "speed_kbps": dl_kbps,
+                    "speed_score": speed_score,
+                    "redirects": redirects,
+                    "final_norm": final_norm,
+                }
         except Exception as exc:
             return {**item, "valid": False, "reason": type(exc).__name__}
+
+
+async def verify_with_ffprobe(
+    semaphore: asyncio.Semaphore,
+    item: dict[str, Any],
+) -> dict[str, Any]:
+    url = item["url"]
+    ua = item.get("ua") or PLAYER_USER_AGENT
+    async with semaphore:
+        try:
+            proc = await asyncio.create_subprocess_exec(
+                "ffprobe",
+                "-v", "error",
+                "-user_agent", ua,
+                "-analyzeduration", "2500000",
+                "-probesize", "1000000",
+                "-show_entries", "stream=codec_type,codec_name,width,height",
+                "-of", "json",
+                url,
+                stdout=asyncio.subprocess.PIPE,
+                stderr=asyncio.subprocess.PIPE,
+            )
+            try:
+                stdout, _ = await asyncio.wait_for(proc.communicate(), timeout=5.5)
+            except asyncio.TimeoutError:
+                proc.kill()
+                await proc.wait()
+                return {**item, "valid": False, "reason": "ffprobe timeout"}
+
+            if proc.returncode != 0:
+                return {**item, "valid": False, "reason": "ffprobe failed"}
+
+            info = json.loads(stdout.decode("utf-8", errors="ignore") or "{}")
+            streams = info.get("streams") or []
+            video_streams = [
+                s for s in streams
+                if s.get("codec_type") == "video" and int(s.get("width") or 0) >= 320 and int(s.get("height") or 0) >= 240
+            ]
+            if not video_streams:
+                return {**item, "valid": False, "reason": "No valid video stream"}
+
+            return item
+        except Exception as exc:
+            return {**item, "valid": False, "reason": f"ffprobe {type(exc).__name__}"}
 
 
 def write_m3u(path: Path, items: list[dict[str, Any]]) -> None:
@@ -244,11 +541,11 @@ def build_readme(config: dict[str, Any], report: dict[str, Any]) -> str:
         f"| {g['group']} | {g['count']} |" for g in report.get("top_carousel_groups", [])[:12]
     ) or "| 暂无分类 | 0 |"
 
-    return f"""# {repo} · 每日轮播节目与有效直播源自动抓取
+    return f"""# {repo} · 智能测速与多源去重轮播订阅
 
-自动聚合多份公开 IPTV / 轮播节目单，**先逐条检测播放流真实有效性（剔除 404、HTML 错误页、死链与失效切片），再生成可用订阅列表**。
+自动聚合多份公开影视/剧场/轮播源：**自动剔除纯数字无意义房间号、错误占位视频与卡顿慢流；同一节目全网多线路后台并发测速，仅保留最快的一条流输出到订阅列表**。
 
-## 中国大陆加速订阅链接（基于 {accel}）
+## 中国大陆加速订阅链接（基于 {accel}，PotPlayer / TVBox 请使用此处链接）
 
 - **轮播节目 M3U（PotPlayer / VLC / TiviMate / APTV）**
   `{accel_base}/dist/lunbo.m3u`
@@ -266,18 +563,19 @@ def build_readme(config: dict[str, Any], report: dict[str, Any]) -> str:
 - 全频道 M3U：`{raw_base}/dist/all.m3u`
 - 全频道 TXT：`{raw_base}/dist/all.txt`
 - 每日检测报告 JSON：`{raw_base}/dist/report.json`
+- 多线路测速详情 JSON：`{raw_base}/dist/mirrors.json`
 
-## 最新每日有效性检测统计
+## 最新智能测速与有效性统计
 
 - **最近更新时间（北京时间）**：{report['updated_at_cst']}
-- **抓取候选流总数（去重后）**：{report['total_candidates']}
-- **轮播候选检测数**：{report['carousel_candidates']}
-- **有效轮播节目数**：{report['valid_carousel_count']}（已剔除无效 {report['invalid_carousel_count']} 条）
-- **全部有效频道数**：{report['valid_all_count']}（平均响应延迟 {report['avg_latency_ms']} ms）
+- **抓取候选线路总数**：{report['total_candidates']}
+- **本次实际测速数**：{report['checked_count']}（轮播候选线路 {report['carousel_candidates']}）
+- **去重后有效轮播节目数**：{report['valid_carousel_count']}（已剔除无效/慢流 {report['invalid_carousel_count']} 条，同名合并 {report.get('merged_duplicates_count', 0)} 条）
+- **全部有效节目数**：{report['valid_all_count']}（平均响应延迟 {report['avg_latency_ms']} ms · 平均下载速度 {report.get('avg_speed_kbps', 0)} KB/s）
 
 ### 有效轮播分类分布
 
-| 分类 | 有效频道数 |
+| 分类 | 有效节目数 |
 | :--- | ---: |
 {top_groups_md}
 """
@@ -287,60 +585,161 @@ async def main() -> None:
     config = json.loads(SOURCES_FILE.read_text(encoding="utf-8"))
     DIST_DIR.mkdir(parents=True, exist_ok=True)
 
-    headers = {"User-Agent": USER_AGENT, "Accept": "*/*"}
-    connector = aiohttp.TCPConnector(limit=100, ssl=False)
+    connector = aiohttp.TCPConnector(limit=120, ssl=False)
 
-    async with aiohttp.ClientSession(headers=headers, connector=connector) as session:
+    async with aiohttp.ClientSession(connector=connector) as session:
         fetched_lists = await asyncio.gather(
             *(fetch_source_text(session, src) for src in config["sources"])
         )
 
         exclude_kws = config.get("exclude_keywords", [])
         carousel_kws = config.get("carousel_keywords", [])
+        max_mirrors = int(config.get("max_mirrors_per_program", 8))
+        max_other_programs = int(config.get("max_other_programs", 120))
+        max_total = int(config.get("max_check_channels", 3600))
 
         seen_urls: set[str] = set()
-        carousel_candidates: list[dict[str, Any]] = []
-        other_candidates: list[dict[str, Any]] = []
+        carousel_by_key: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        other_by_key: dict[str, list[dict[str, Any]]] = defaultdict(list)
 
-        for lst in fetched_lists:
+        for src, lst in zip(config["sources"], fetched_lists):
+            print(f"[INFO] Source '{src.get('name')}' parsed {len(lst)} named entries")
             for item in lst:
                 url = item["url"].strip()
                 if url in seen_urls or is_excluded(item, exclude_kws):
                     continue
                 seen_urls.add(url)
-                is_carousel = is_carousel_item(item, carousel_kws)
-                entry = {**item, "is_carousel": is_carousel}
-                if is_carousel:
-                    carousel_candidates.append(entry)
-                else:
-                    other_candidates.append(entry)
 
-        max_total = int(config.get("max_check_channels", 2800))
-        # Prioritize carousel programs first so we maximize valid carousel channels
+                prog_key = canonical_program_key(item["name"])
+                is_carousel = is_carousel_item(item, carousel_kws)
+                bucket = carousel_by_key if is_carousel else other_by_key
+                existing = bucket[prog_key]
+
+                # Prefer diverse hosts across mirrors for the same program
+                existing_hosts = {urlparse(x["url"]).netloc for x in existing}
+                new_host = urlparse(url).netloc
+                if len(existing) < max_mirrors:
+                    if new_host not in existing_hosts or len(existing) < 4:
+                        bucket[prog_key].append({
+                            **item,
+                            "program_key": prog_key,
+                            "is_carousel": is_carousel,
+                        })
+
+        # Flatten carousel mirrors first so every program's mirrors get benchmarked
+        carousel_candidates = [m for mirrors in carousel_by_key.values() for m in mirrors]
+        other_keys = list(other_by_key.keys())[:max_other_programs]
+        other_candidates = [m for k in other_keys for m in other_by_key[k][:3]]
+
         candidates = (carousel_candidates + other_candidates)[:max_total]
         print(
-            f"[INFO] Unique candidates: {len(seen_urls)}, carousel={len(carousel_candidates)}, checking={len(candidates)}"
+            f"[INFO] Distinct carousel programs={len(carousel_by_key)}, total mirror checks={len(candidates)}"
         )
 
         semaphore = asyncio.Semaphore(int(config.get("concurrency", 75)))
-        timeout_sec = float(config.get("timeout_seconds", 5.5))
+        timeout_sec = float(config.get("timeout_seconds", 5.0))
+        max_ttfb_ms = int(config.get("max_ttfb_ms", 2200))
+        min_speed_kbps = float(config.get("min_speed_kbps", 220))
+        probe_bytes = int(config.get("probe_bytes", 196608))
 
         results = await asyncio.gather(
-            *(check_stream(session, semaphore, item, timeout_sec) for item in candidates)
+            *(
+                check_stream(
+                    session, semaphore, item, timeout_sec, max_ttfb_ms, min_speed_kbps, probe_bytes
+                )
+                for item in candidates
+            )
         )
 
-    valid_carousel = sorted(
-        [r for r in results if r["valid"] and r["is_carousel"]],
-        key=lambda x: (x["group"], x.get("latency_ms", 9999), x["name"]),
-    )
-    valid_other = sorted(
-        [r for r in results if r["valid"] and not r["is_carousel"]],
-        key=lambda x: (x["group"], x.get("latency_ms", 9999), x["name"]),
-    )
+    # Automatic shared-fallback clustering detector:
+    # If >= 3 distinct programs redirect to the exact same final media URL, it's an offline/error placeholder loop.
+    target_programs: dict[str, set[str]] = defaultdict(set)
+    for r in results:
+        if r.get("valid") and r.get("final_norm"):
+            target_programs[r["final_norm"]].add(r["program_key"])
+
+    shared_fallback_urls = {
+        norm_url for norm_url, pkeys in target_programs.items() if len(pkeys) >= 3
+    }
+    if shared_fallback_urls:
+        print(f"[INFO] Detected {len(shared_fallback_urls)} shared fallback placeholder URLs: {list(shared_fallback_urls)[:5]}")
+        for r in results:
+            if r.get("valid") and r.get("final_norm") in shared_fallback_urls:
+                r["valid"] = False
+                r["reason"] = "Shared offline/error fallback video"
+
+    # Deep media decoder verification with ffprobe when available
+    ffprobe_path = shutil.which("ffprobe")
+    surviving = [r for r in results if r.get("valid")]
+    if ffprobe_path and surviving:
+        print(f"[INFO] Running ffprobe codec & frame verification on {len(surviving)} surviving mirrors...")
+        ff_sem = asyncio.Semaphore(int(config.get("ffprobe_concurrency", 20)))
+        verified = await asyncio.gather(*(verify_with_ffprobe(ff_sem, r) for r in surviving))
+        verified_by_url = {v["url"]: v for v in verified}
+        results = [verified_by_url.get(r["url"], r) for r in results]
+
+    # Smart deduplication: for each canonical program_key, pick ONLY the single fastest mirror
+    valid_carousel_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    valid_other_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
+
+    for r in results:
+        if not r.get("valid"):
+            continue
+        if r["is_carousel"]:
+            valid_carousel_groups[r["program_key"]].append(r)
+        else:
+            valid_other_groups[r["program_key"]].append(r)
+
+    valid_carousel: list[dict[str, Any]] = []
+    mirrors_summary: list[dict[str, Any]] = []
+
+    for pkey, mirrors in valid_carousel_groups.items():
+        ranked = sorted(
+            mirrors,
+            key=lambda m: (-m.get("speed_score", 0.0), m.get("latency_ms", 9999)),
+        )
+        winner = dict(ranked[0])
+        winner["name"] = pick_best_display_name(ranked)
+        valid_carousel.append(winner)
+        mirrors_summary.append({
+            "program": winner["name"],
+            "program_key": pkey,
+            "tested_valid_mirrors": len(ranked),
+            "selected_url": winner["url"],
+            "latency_ms": winner["latency_ms"],
+            "speed_kbps": winner["speed_kbps"],
+            "speed_score": winner["speed_score"],
+            "backups": [
+                {
+                    "url": m["url"],
+                    "source": m["source"],
+                    "latency_ms": m["latency_ms"],
+                    "speed_kbps": m["speed_kbps"],
+                }
+                for m in ranked[1:5]
+            ],
+        })
+
+    valid_carousel.sort(key=lambda x: (x["group"], -x.get("speed_score", 0.0), x["name"]))
+
+    valid_other: list[dict[str, Any]] = []
+    for pkey, mirrors in valid_other_groups.items():
+        if pkey in valid_carousel_groups:
+            continue
+        ranked = sorted(
+            mirrors,
+            key=lambda m: (-m.get("speed_score", 0.0), m.get("latency_ms", 9999)),
+        )
+        winner = dict(ranked[0])
+        winner["name"] = pick_best_display_name(ranked)
+        valid_other.append(winner)
+
+    valid_other.sort(key=lambda x: (x["group"], -x.get("speed_score", 0.0), x["name"]))
     valid_all = valid_carousel + valid_other
 
-    invalid_carousel = [r for r in results if not r["valid"] and r["is_carousel"]]
-    invalid_all = [r for r in results if not r["valid"]]
+    invalid_carousel = [r for r in results if not r.get("valid") and r["is_carousel"]]
+    invalid_all = [r for r in results if not r.get("valid")]
+    merged_duplicates_count = sum(max(0, len(ms) - 1) for ms in valid_carousel_groups.values())
 
     write_m3u(DIST_DIR / "lunbo.m3u", valid_carousel)
     write_txt(DIST_DIR / "lunbo.txt", valid_carousel)
@@ -351,6 +750,11 @@ async def main() -> None:
         int(sum(r.get("latency_ms", 0) for r in valid_all) / len(valid_all))
         if valid_all
         else 0
+    )
+    avg_speed_kbps = (
+        round(sum(r.get("speed_kbps", 0.0) for r in valid_all) / len(valid_all), 1)
+        if valid_all
+        else 0.0
     )
     group_counts = Counter(r["group"] for r in valid_carousel)
     top_carousel_groups = [
@@ -373,9 +777,11 @@ async def main() -> None:
         "carousel_candidates": len([r for r in results if r["is_carousel"]]),
         "valid_carousel_count": len(valid_carousel),
         "invalid_carousel_count": len(invalid_carousel),
+        "merged_duplicates_count": merged_duplicates_count,
         "valid_all_count": len(valid_all),
         "invalid_all_count": len(invalid_all),
         "avg_latency_ms": avg_latency,
+        "avg_speed_kbps": avg_speed_kbps,
         "top_carousel_groups": top_carousel_groups,
         "links": {
             "accelerated_lunbo_m3u": f"{accel_base}/dist/lunbo.m3u",
@@ -391,10 +797,18 @@ async def main() -> None:
         json.dumps(report, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+    (DIST_DIR / "mirrors.json").write_text(
+        json.dumps(
+            sorted(mirrors_summary, key=lambda x: -x["speed_score"]),
+            ensure_ascii=False,
+            indent=2,
+        ) + "\n",
+        encoding="utf-8",
+    )
     README_FILE.write_text(build_readme(config, report), encoding="utf-8")
 
     print(
-        f"[DONE] Valid carousel={len(valid_carousel)} (invalid={len(invalid_carousel)}), total valid={len(valid_all)}"
+        f"[DONE] Valid carousel programs={len(valid_carousel)} (merged duplicates={merged_duplicates_count}, invalid/slow={len(invalid_carousel)}), avg_ttfb={avg_latency}ms, avg_speed={avg_speed_kbps}KB/s"
     )
 
 

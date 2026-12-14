@@ -2,9 +2,15 @@
   "accelerator_base": "https://github.niefeng.eu.org",
   "repo_owner": "niefeng712",
   "repo_name": "iptv-lunbo-auto",
-  "max_check_channels": 2800,
-  "timeout_seconds": 5.5,
+  "max_check_channels": 3600,
+  "max_mirrors_per_program": 8,
+  "max_other_programs": 120,
+  "timeout_seconds": 5,
+  "max_ttfb_ms": 2200,
+  "min_speed_kbps": 220,
+  "probe_bytes": 196608,
   "concurrency": 75,
+  "ffprobe_concurrency": 20,
   "carousel_keywords": [
     "轮播",
     "电影",
@@ -24,65 +30,100 @@
     "相声",
     "小品",
     "解说",
-    "音乐",
     "埋堆堆",
     "NewTV",
     "iHOT",
     "CIBN",
     "求索",
     "欢笑",
-    "虎牙",
-    "斗鱼",
-    "B站",
-    "YY",
-    "一起看",
     "动作",
     "喜剧",
     "科幻",
     "悬疑",
-    "剧情"
+    "战争",
+    "枪战",
+    "怪兽",
+    "武侠",
+    "周星驰",
+    "刘德华",
+    "古天乐",
+    "成龙",
+    "林正英",
+    "李连杰",
+    "甄子丹",
+    "周润发",
+    "吴孟达",
+    "沈腾",
+    "洪金宝",
+    "梁家辉",
+    "王晶",
+    "黄渤",
+    "五福星",
+    "功夫",
+    "倚天",
+    "创世纪",
+    "大时代",
+    "寻秦记",
+    "金庸",
+    "封神",
+    "射雕",
+    "狄仁杰",
+    "鹿鼎记",
+    "陀枪师姐",
+    "鉴证实录",
+    "金枝欲孽",
+    "法政先锋",
+    "洗冤录",
+    "妙手仁心",
+    "大唐双龙传",
+    "哆啦A梦",
+    "七龙珠",
+    "漫威"
   ],
   "exclude_keywords": [
     "更新时间",
-    "列表更新时间",
+    "更新日期",
+    "列表更新",
     "公告",
+    "测试频道",
     "测试视频",
+    "购物",
     "time.mp4"
   ],
   "sources": [
     {
-      "name": "YanG-Gather 影视轮播",
-      "url": "https://raw.githubusercontent.com/YanG-1989/m3u/main/Gather.m3u",
-      "type": "m3u"
-    },
-    {
-      "name": "CCSH 平台轮播源",
-      "url": "https://raw.githubusercontent.com/CCSH/IPTV/main/live_platforms.m3u",
-      "type": "m3u"
-    },
-    {
-      "name": "CCSH 综合直播与电影",
-      "url": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
-      "type": "m3u"
-    },
-    {
-      "name": "Guovin IPTV 精选",
-      "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u",
-      "type": "m3u"
-    },
-    {
-      "name": "suxuang 影视与轮播",
-      "url": "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u",
-      "type": "m3u"
-    },
-    {
-      "name": "vbskycn 电影纪录源",
+      "name": "vbskycn 影视与纪录轮播",
       "url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u",
       "type": "m3u"
     },
     {
-      "name": "YueChan Live 直播与轮播",
-      "url": "https://raw.githubusercontent.com/YueChan/Live/main/IPTV.m3u",
+      "name": "xiongjian83 影视剧场轮播",
+      "url": "https://raw.githubusercontent.com/xiongjian83/TvBox/main/live.txt",
+      "type": "txt"
+    },
+    {
+      "name": "YanG 影视解说轮播",
+      "url": "https://raw.githubusercontent.com/YanG-1989/m3u/main/Gather.m3u",
+      "type": "m3u"
+    },
+    {
+      "name": "Guovin 精选剧场与动画",
+      "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u",
+      "type": "m3u"
+    },
+    {
+      "name": "suxuang 影视剧场频道",
+      "url": "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u",
+      "type": "m3u"
+    },
+    {
+      "name": "Kimentanm 历年春晚与4K",
+      "url": "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
+      "type": "m3u"
+    },
+    {
+      "name": "CCSH 综合电影与剧场",
+      "url": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
       "type": "m3u"
     },
     {
