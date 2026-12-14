@@ -1,0 +1,94 @@
+{
+  "accelerator_base": "https://github.niefeng.eu.org",
+  "repo_owner": "niefeng712",
+  "repo_name": "iptv-lunbo-auto",
+  "max_check_channels": 2800,
+  "timeout_seconds": 5.5,
+  "concurrency": 75,
+  "carousel_keywords": [
+    "轮播",
+    "电影",
+    "影院",
+    "剧场",
+    "电视剧",
+    "剧集",
+    "经典",
+    "大片",
+    "港片",
+    "怀旧",
+    "纪录",
+    "少儿",
+    "动画",
+    "动漫",
+    "春晚",
+    "相声",
+    "小品",
+    "解说",
+    "音乐",
+    "埋堆堆",
+    "NewTV",
+    "iHOT",
+    "CIBN",
+    "求索",
+    "欢笑",
+    "虎牙",
+    "斗鱼",
+    "B站",
+    "YY",
+    "一起看",
+    "动作",
+    "喜剧",
+    "科幻",
+    "悬疑",
+    "剧情"
+  ],
+  "exclude_keywords": [
+    "更新时间",
+    "列表更新时间",
+    "公告",
+    "测试视频",
+    "time.mp4"
+  ],
+  "sources": [
+    {
+      "name": "YanG-Gather 影视轮播",
+      "url": "https://raw.githubusercontent.com/YanG-1989/m3u/main/Gather.m3u",
+      "type": "m3u"
+    },
+    {
+      "name": "CCSH 平台轮播源",
+      "url": "https://raw.githubusercontent.com/CCSH/IPTV/main/live_platforms.m3u",
+      "type": "m3u"
+    },
+    {
+      "name": "CCSH 综合直播与电影",
+      "url": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+      "type": "m3u"
+    },
+    {
+      "name": "Guovin IPTV 精选",
+      "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u",
+      "type": "m3u"
+    },
+    {
+      "name": "suxuang 影视与轮播",
+      "url": "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u",
+      "type": "m3u"
+    },
+    {
+      "name": "vbskycn 电影纪录源",
+      "url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u",
+      "type": "m3u"
+    },
+    {
+      "name": "YueChan Live 直播与轮播",
+      "url": "https://raw.githubusercontent.com/YueChan/Live/main/IPTV.m3u",
+      "type": "m3u"
+    },
+    {
+      "name": "hujingguang ChinaIPTV",
+      "url": "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8",
+      "type": "m3u"
+    }
+  ]
+}
