@@ -1,17 +1,19 @@
 {
-  "accelerator_base": "https://github.niefeng.eu.org",
+  "accelerator_base": "",
   "repo_owner": "niefeng712",
   "repo_name": "iptv-lunbo-auto",
-  "max_check_channels": 4500,
+  "enable_github_discovery": true,
+  "max_discovered_repos": 14,
+  "max_check_channels": 6500,
   "max_mirrors_per_program": 10,
   "max_keep_per_program": 3,
-  "max_other_programs": 400,
+  "max_other_programs": 450,
   "timeout_seconds": 6.5,
   "max_ttfb_ms": 2800,
   "min_speed_kbps": 30,
   "probe_bytes": 262144,
-  "concurrency": 75,
-  "ffmpeg_concurrency": 32,
+  "concurrency": 90,
+  "ffmpeg_concurrency": 36,
   "carousel_keywords": [
     "轮播",
     "点播",
@@ -161,16 +163,47 @@
       "type": "m3u"
     },
     {
-      "name": "MultiLive 斗鱼一起看与天使点播",
-      "url": "https://raw.githubusercontent.com/pan8664716/MultiLive/main/output/douyu_live.m3u",
-      "type": "m3u",
-      "filter_mode": "multilive_carousel"
+      "name": "alantang1977 实时直播源",
+      "url": "https://raw.githubusercontent.com/alantang1977/iptv_api/main/output/live_ipv4.m3u",
+      "type": "m3u"
     },
     {
-      "name": "MultiLive 虎牙一起看与互动点播",
+      "name": "zhaozhaozha 虎牙与轮播源",
+      "url": "https://raw.githubusercontent.com/zhaozhaozha/iptv-sources/main/vbsky-huya.m3u",
+      "type": "m3u"
+    },
+    {
+      "name": "best-fan 中国电视源",
+      "url": "https://raw.githubusercontent.com/best-fan/iptv-sources/main/cn_all.m3u8",
+      "type": "m3u"
+    },
+    {
+      "name": "MultiLive 斗鱼实时轮播与一起看",
+      "url": "https://raw.githubusercontent.com/pan8664716/MultiLive/main/output/douyu_live.m3u",
+      "type": "m3u",
+      "filter_mode": "multilive_platform",
+      "platform_tag": "斗鱼"
+    },
+    {
+      "name": "MultiLive 虎牙实时轮播与点播",
       "url": "https://raw.githubusercontent.com/pan8664716/MultiLive/main/output/huya_live.m3u",
       "type": "m3u",
-      "filter_mode": "multilive_carousel"
+      "filter_mode": "multilive_platform",
+      "platform_tag": "虎牙"
+    },
+    {
+      "name": "MultiLive B站实时直播与轮播",
+      "url": "https://raw.githubusercontent.com/pan8664716/MultiLive/main/output/bilibili_live.m3u",
+      "type": "m3u",
+      "filter_mode": "multilive_platform",
+      "platform_tag": "B站"
+    },
+    {
+      "name": "MultiLive YY实时轮播",
+      "url": "https://raw.githubusercontent.com/pan8664716/MultiLive/main/output/yy_live.m3u",
+      "type": "m3u",
+      "filter_mode": "multilive_platform",
+      "platform_tag": "YY"
     },
     {
       "name": "hujingguang ChinaIPTV",

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-# TEMPLATE_VERSION: 6
-"""Daily IPTV & Carousel (轮播) scraper: MultiLive Douyu/Huya (including 天使点播), FLV H.264/HEVC CodecID=12 filter, 5.5s continuous ffmpeg verification, strict TV-vs-Carousel separation, and top-3 fastest mirror selection."""
+# TEMPLATE_VERSION: 7
+"""Daily IPTV & Carousel (轮播) scraper: dynamic GitHub high-star & recently-updated discovery, Douyu/Huya/Bilibili/Carousel full crawl, FLV H.264/HEVC CodecID=12 filter, 5.5s ffmpeg verification, scientific sorting, and top-3 fastest mirror selection."""
 
 import asyncio
 import html
 import json
+import os
 import re
 import shutil
 import time
@@ -12,7 +13,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from typing import Any
-from urllib.parse import parse_qs, urljoin, urlparse
+from urllib.parse import parse_qs, quote, urljoin, urlparse
 
 import aiohttp
 
@@ -68,8 +69,11 @@ GROUP_ORDER = {
     "经典剧场": 3,
     "少儿动漫": 4,
     "历年春晚": 5,
-    "相声小品与音乐": 6,
-    "综合轮播": 7,
+    "斗鱼轮播": 6,
+    "虎牙轮播": 7,
+    "B站轮播": 8,
+    "相声小品与音乐": 9,
+    "综合轮播": 10,
 }
 
 TV_GROUP_ORDER = {
@@ -80,13 +84,15 @@ TV_GROUP_ORDER = {
     "地方台频道": 5,
 }
 
-MULTILIVE_CAROUSEL_GROUPS = {"一起看", "互动点播"}
-MULTILIVE_EXTRA_GROUPS = {"原创", "原创ip", "人文社科"}
+MULTILIVE_CAROUSEL_GROUPS = {
+    "一起看", "互动点播", "主机一起看", "二次元",
+    "才艺", "唱见", "舞见", "团播", "影音", "放映", "音乐", "怀旧游戏",
+}
+MULTILIVE_EXTRA_GROUPS = {"原创", "原创ip", "人文社科", "星秀", "户外", "美食"}
 MULTILIVE_NOISE_KEYWORDS = (
     "王者荣耀", "和平精英", "英雄联盟", "第五人格", "三角洲", "绝地求生",
     "穿越火线", "魔兽世界", "炉石传说", "原神", "无畏契约", "陪玩",
-    "交友", "颜值", "星秀", "连麦", "上分", "代练", "排位", "带粉", "吃鸡",
-    "助眠", "钓鱼", "房车", "车祸", "车圈", "女团", "kpop", "粤语学习",
+    "上分", "代练", "排位", "带粉", "吃鸡", "助眠", "钓鱼", "车祸", "车圈",
 )
 
 CAROUSEL_PLATFORM_HINTS = (
@@ -192,14 +198,21 @@ def normalize_tv_group(name: str, raw_group: str) -> str:
     return "地方台频道"
 
 
-def normalize_carousel_group(name: str, raw_group: str) -> str:
+def normalize_carousel_group(name: str, raw_group: str, url: str = "") -> str:
     n = name.lower()
     g = raw_group.lower()
+    u = url.lower()
     if "春晚" in n or "春晚" in g:
         return "历年春晚"
+    if "douyu" in u or "斗鱼" in n or "斗鱼" in g:
+        return "斗鱼轮播"
+    if "huya" in u or "虎牙" in n or "虎牙" in g:
+        return "虎牙轮播"
+    if "bilibili" in u or "b站" in n or "哔哩" in n or "b站" in g:
+        return "B站轮播"
     if any(k in n or k in g for k in ("少儿", "儿童", "动画", "动漫", "二次元", "哆啦", "喜羊羊", "小当家", "灌篮高手", "猫和老鼠", "圣斗士", "七龙珠", "蜡笔小新", "柯南", "海贼", "火影")):
         return "少儿动漫"
-    if any(k in n or k in g for k in ("音乐", "mtv", "mv", "老歌", "点歌", "相声", "小品", "戏剧", "戏曲", "曲艺", "梨园")):
+    if any(k in n or k in g for k in ("音乐", "mtv", "mv", "老歌", "点歌", "唱见", "相声", "小品", "戏剧", "戏曲", "曲艺", "梨园")):
         return "相声小品与音乐"
     if any(k in n or k in g for k in ("剧场", "重温经典", "newtv", "ihot", "cibn")):
         return "经典剧场"
@@ -216,7 +229,7 @@ def normalize_carousel_group(name: str, raw_group: str) -> str:
         "电影", "影院", "大片", "解说", "点播", "天使", "八点档", "周星驰", "刘德华",
         "成龙", "林正英", "李连杰", "甄子丹", "周润发", "吴孟达", "沈腾", "洪金宝",
         "梁家辉", "古天乐", "王晶", "黄渤", "功夫", "科幻", "动作", "喜剧", "战争",
-        "谍战", "枪战", "怪兽", "武侠", "强森", "漫威", "丧尸", "倩女幽魂",
+        "谍战", "枪战", "怪兽", "武侠", "强森", "漫威", "丧尸", "倩女幽魂", "放映",
     )):
         return "电影轮播"
     return "综合轮播"
@@ -817,54 +830,176 @@ def write_txt(path: Path, items: list[dict[str, Any]]) -> None:
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
+async def discover_github_sources(
+    session: aiohttp.ClientSession,
+    own_full_name: str,
+    existing_urls: set[str],
+    max_repos: int = 14,
+) -> tuple[list[dict[str, str]], list[dict[str, Any]]]:
+    """Discover high-star, recently-updated GitHub IPTV/carousel repos sorted by pushed_at & stars."""
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    headers = {
+        "User-Agent": FETCH_USER_AGENT,
+        "Accept": "application/vnd.github+json",
+    }
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+
+    cutoff_45d = (datetime.now(timezone.utc) - timedelta(days=45)).strftime("%Y-%m-%d")
+    cutoff_90d = (datetime.now(timezone.utc) - timedelta(days=90)).strftime("%Y-%m-%d")
+    queries = [
+        f"iptv 直播源 m3u pushed:>={cutoff_45d} stars:>=20",
+        f"轮播 OR 斗鱼 OR 虎牙 OR bilibili m3u pushed:>={cutoff_90d} stars:>=5",
+        f"iptv m3u pushed:>={cutoff_45d} stars:>=80",
+    ]
+
+    candidates_by_repo: dict[str, dict[str, Any]] = {}
+    for q in queries:
+        api_url = f"https://api.github.com/search/repositories?q={quote(q)}&sort=updated&order=desc&per_page=15"
+        try:
+            async with session.get(api_url, headers=headers, timeout=aiohttp.ClientTimeout(total=10)) as resp:
+                if resp.status != 200:
+                    print(f"[WARN] GitHub discovery query HTTP {resp.status} for '{q}'")
+                    continue
+                data = await resp.json(content_type=None)
+                for repo in data.get("items") or []:
+                    full_name = str(repo.get("full_name") or "")
+                    if not full_name or full_name.lower() == own_full_name.lower():
+                        continue
+                    prev = candidates_by_repo.get(full_name)
+                    if not prev or repo.get("stargazers_count", 0) > prev.get("stars", 0):
+                        candidates_by_repo[full_name] = {
+                            "full_name": full_name,
+                            "stars": int(repo.get("stargazers_count") or 0),
+                            "pushed_at": str(repo.get("pushed_at") or ""),
+                            "default_branch": str(repo.get("default_branch") or "main"),
+                        }
+        except Exception as exc:
+            print(f"[WARN] GitHub search failed: {exc}")
+
+    sorted_repos = sorted(
+        candidates_by_repo.values(),
+        key=lambda r: (r["pushed_at"][:10], r["stars"]),
+        reverse=True,
+    )[:max_repos]
+
+    discovered_sources: list[dict[str, str]] = []
+    repo_summaries: list[dict[str, Any]] = []
+    skip_name_tokens = (
+        "readme", "blacklist", "whitelist", "invalid", "ipv6", "radio",
+        "log.txt", "requirements", "license", "status", "corrections",
+        "template", "epg", "test.txt", "urls.txt",
+    )
+    prefer_tokens = ("lunbo", "轮播", "douyu", "huya", "bili", "gather", "result", "live", "iptv", "all", "tv", "cn")
+
+    for repo_info in sorted_repos:
+        full_name = repo_info["full_name"]
+        branch = repo_info["default_branch"]
+        tree_url = f"https://api.github.com/repos/{full_name}/git/trees/{branch}?recursive=1"
+        try:
+            async with session.get(tree_url, headers=headers, timeout=aiohttp.ClientTimeout(total=10)) as resp:
+                if resp.status != 200:
+                    continue
+                tree_data = await resp.json(content_type=None)
+                playlist_paths = [
+                    str(item.get("path") or "")
+                    for item in (tree_data.get("tree") or [])
+                    if item.get("type") == "blob"
+                    and str(item.get("path") or "").lower().endswith((".m3u", ".m3u8", ".txt"))
+                    and not any(tok in str(item.get("path") or "").lower() for tok in skip_name_tokens)
+                ]
+                playlist_paths.sort(
+                    key=lambda p: (
+                        0 if any(pt in p.lower() for pt in prefer_tokens) else 1,
+                        p.count("/"),
+                        len(p),
+                    )
+                )
+                added_files: list[str] = []
+                for p in playlist_paths[:3]:
+                    raw_url = f"https://raw.githubusercontent.com/{full_name}/{branch}/{p}"
+                    if raw_url in existing_urls:
+                        continue
+                    existing_urls.add(raw_url)
+                    discovered_sources.append({
+                        "name": f"GitHub动态:{full_name}({repo_info['stars']}★)",
+                        "url": raw_url,
+                        "type": "txt" if p.lower().endswith(".txt") else "m3u",
+                    })
+                    added_files.append(p)
+                if added_files:
+                    repo_summaries.append({
+                        "repo": full_name,
+                        "stars": repo_info["stars"],
+                        "pushed_at": repo_info["pushed_at"][:10],
+                        "files": added_files,
+                    })
+        except Exception:
+            continue
+
+    print(
+        f"[INFO] GitHub dynamic discovery found {len(discovered_sources)} playlist files across {len(repo_summaries)} active repos"
+    )
+    return discovered_sources, repo_summaries
+
+
 def build_readme(config: dict[str, Any], report: dict[str, Any]) -> str:
     owner = config["repo_owner"]
     repo = config["repo_name"]
-    accel = config["accelerator_base"].rstrip("/")
+    accel = (config.get("accelerator_base") or "").strip().rstrip("/")
     raw_base = f"https://raw.githubusercontent.com/{owner}/{repo}/main"
-    accel_base = f"{accel}/{raw_base}"
+    accel_base = f"{accel}/{raw_base}" if accel else ""
 
     top_groups_md = "\n".join(
-        f"| {g['group']} | {g['count']} |" for g in report.get("top_carousel_groups", [])[:12]
+        f"| {g['group']} | {g['count']} |" for g in report.get("top_carousel_groups", [])[:14]
     ) or "| 暂无分类 | 0 |"
 
-    return f"""# {repo} · 每日轮播节目连续播放实测与 Top 3 极速选优
+    discovered_md = "\n".join(
+        f"- `{d['repo']}`（⭐ {d['stars']} · 最近推送 {d['pushed_at']}）"
+        for d in report.get("discovered_github_repos", [])[:12]
+    ) or "- 暂无额外动态发现仓库"
 
-每天定时抓取多份公开影视/剧场/斗鱼/虎牙轮播源：**剔除仅声音无画面（非标 FLV-HEVC）与播几秒即缓冲的伪快流（ffmpeg `-re` 4.5 秒实时连续解码 + 突发缓存后稳态测速），严格分离电视台与轮播并按类型规范排序（历年春晚按年份升序），每个节目保留最稳最快的 3 条线路**。
+    accel_section = ""
+    if accel_base:
+        accel_section = f"""## 自定义加速订阅链接（基于 {accel}）
 
-## 中国大陆加速订阅链接（基于 {accel}，PotPlayer / TVBox 请使用此处链接）
+- **轮播节目 M3U**：`{accel_base}/dist/lunbo.m3u`
+- **轮播节目 TXT**：`{accel_base}/dist/lunbo.txt`
+- **全频道有效源 M3U**：`{accel_base}/dist/all.m3u`
+- **全频道有效源 TXT**：`{accel_base}/dist/all.txt`
 
-- **轮播节目 M3U（PotPlayer / VLC / TiviMate / APTV）**
-  `{accel_base}/dist/lunbo.m3u`
-- **轮播节目 TXT（TVBox / DIYP / 电视家）**
-  `{accel_base}/dist/lunbo.txt`
-- **全频道有效源 M3U（含轮播 + 央视/卫视等）**
-  `{accel_base}/dist/all.m3u`
-- **全频道有效源 TXT**
-  `{accel_base}/dist/all.txt`
+"""
 
-## GitHub 直连订阅链接（海外或直连环境）
+    return f"""# {repo} · 每日高 Star 轮播源动态抓取与 Top 3 实测选优
 
-- 轮播 M3U：`{raw_base}/dist/lunbo.m3u`
-- 轮播 TXT：`{raw_base}/dist/lunbo.txt`
-- 全频道 M3U：`{raw_base}/dist/all.m3u`
-- 全频道 TXT：`{raw_base}/dist/all.txt`
-- 每日检测报告 JSON：`{raw_base}/dist/report.json`
-- 多线路测速详情 JSON：`{raw_base}/dist/mirrors.json`
+每天定时自动抓取内置源 + **GitHub 高 Star 最近更新仓库（按最近推送时间与 Star 排序）**，全量收录**斗鱼、虎牙、B站、影视轮播与历年春晚**；剔除无效流与无画面非标流，科学分类排序，每个节目保留最稳最快的 3 条线路。
 
-## 最新每日连续播放实测统计
+{accel_section}## GitHub 原始订阅直链（可配合自己的 Cloudflare Workers 域名反代）
+
+- **轮播节目 M3U（PotPlayer / VLC / TiviMate / APTV）**：`{raw_base}/dist/lunbo.m3u`
+- **轮播节目 TXT（TVBox / DIYP / 电视家）**：`{raw_base}/dist/lunbo.txt`
+- **全频道有效源 M3U（电视台在前 + 轮播在后）**：`{raw_base}/dist/all.m3u`
+- **全频道有效源 TXT**：`{raw_base}/dist/all.txt`
+- **每日检测报告 JSON**：`{raw_base}/dist/report.json`
+- **多线路测速详情 JSON**：`{raw_base}/dist/mirrors.json`
+
+## 最新每日实测统计
 
 - **最近更新时间（北京时间）**：{report['updated_at_cst']}
 - **抓取候选线路总数**：{report['total_candidates']}
 - **本次实际测速数**：{report['checked_count']}（轮播候选线路 {report['carousel_candidates']}）
-- **有效轮播条数（每节目保留稳播最快前 3 条）**：{report['valid_carousel_count']}（共 {report.get('unique_carousel_programs', 0)} 个不同节目，已剔除卡顿/失效 {report['invalid_carousel_count']} 条，折叠多余重复 {report.get('merged_duplicates_count', 0)} 条）
+- **有效轮播条数（每节目保留最快前 3 条）**：{report['valid_carousel_count']}（共 {report.get('unique_carousel_programs', 0)} 个不同节目，已剔除失效/卡顿 {report['invalid_carousel_count']} 条，折叠多余重复 {report.get('merged_duplicates_count', 0)} 条）
 - **全部有效条数**：{report['valid_all_count']}（平均响应延迟 {report['avg_latency_ms']} ms · 平均下载速度 {report.get('avg_speed_kbps', 0)} KB/s）
 
-### 有效轮播规范分类分布
+### 有效轮播分类分布
 
 | 分类 | 有效线路数 |
 | :--- | ---: |
 {top_groups_md}
+
+### 本次动态发现的 GitHub 活跃源仓库
+
+{discovered_md}
 """
 
 
@@ -872,11 +1007,24 @@ async def main() -> None:
     config = json.loads(SOURCES_FILE.read_text(encoding="utf-8"))
     DIST_DIR.mkdir(parents=True, exist_ok=True)
 
-    connector = aiohttp.TCPConnector(limit=120, ssl=False)
+    connector = aiohttp.TCPConnector(limit=140, ssl=False)
 
     async with aiohttp.ClientSession(connector=connector) as session:
+        all_sources = list(config["sources"])
+        discovered_repos_summary: list[dict[str, Any]] = []
+        if config.get("enable_github_discovery", True):
+            existing_src_urls = {s["url"] for s in all_sources}
+            own_repo = f"{config['repo_owner']}/{config['repo_name']}"
+            extra_srcs, discovered_repos_summary = await discover_github_sources(
+                session,
+                own_repo,
+                existing_src_urls,
+                max_repos=int(config.get("max_discovered_repos", 14)),
+            )
+            all_sources.extend(extra_srcs)
+
         fetched_lists = await asyncio.gather(
-            *(fetch_source_text(session, src) for src in config["sources"])
+            *(fetch_source_text(session, src) for src in all_sources)
         )
 
         room_name_map: dict[tuple[str, str], str] = {}
@@ -889,18 +1037,19 @@ async def main() -> None:
 
         exclude_kws = config.get("exclude_keywords", [])
         carousel_kws = config.get("carousel_keywords", [])
-        max_mirrors = int(config.get("max_mirrors_per_program", 8))
+        max_mirrors = int(config.get("max_mirrors_per_program", 10))
         max_keep_per_program = int(config.get("max_keep_per_program", 3))
-        max_other_programs = int(config.get("max_other_programs", 120))
-        max_total = int(config.get("max_check_channels", 3800))
+        max_other_programs = int(config.get("max_other_programs", 450))
+        max_total = int(config.get("max_check_channels", 6500))
 
         seen_urls: set[str] = set()
         carousel_by_key: dict[str, list[dict[str, Any]]] = defaultdict(list)
         other_by_key: dict[str, list[dict[str, Any]]] = defaultdict(list)
 
-        for src, lst in zip(config["sources"], fetched_lists):
+        for src, lst in zip(all_sources, fetched_lists):
             print(f"[INFO] Source '{src.get('name')}' parsed {len(lst)} entries")
-            is_multilive_carousel = src.get("filter_mode") == "multilive_carousel"
+            filter_mode = src.get("filter_mode", "")
+            is_multilive_platform = filter_mode in ("multilive_platform", "multilive_carousel")
             for item in lst:
                 url = item["url"].strip()
                 if url in seen_urls or is_excluded(item, exclude_kws):
@@ -913,7 +1062,7 @@ async def main() -> None:
                     if plat and plat in room_name_map:
                         display_name = room_name_map[plat]
 
-                if is_multilive_carousel:
+                if is_multilive_platform:
                     g_low = item["group"].lower()
                     n_low = display_name.lower()
                     if any(nk in n_low for nk in MULTILIVE_NOISE_KEYWORDS):
@@ -925,14 +1074,15 @@ async def main() -> None:
                             "一起看", "点播", "天使", "电影", "影视", "剧场", "剧集",
                             "电视剧", "动漫", "动画", "怀旧", "经典", "港剧", "武侠",
                             "科幻", "纪录", "春晚", "相声", "小品", "点歌", "mv",
+                            "放映", "轮播", "解说", "唱", "歌",
                         )
                     )
-                    if not (in_primary_group or (g_low in MULTILIVE_EXTRA_GROUPS and has_carousel_hint)):
+                    if not (in_primary_group or (g_low in MULTILIVE_EXTRA_GROUPS and has_carousel_hint) or has_carousel_hint):
                         continue
 
                 is_carousel = is_carousel_item({**item, "name": display_name}, carousel_kws)
                 norm_group = (
-                    normalize_carousel_group(display_name, item["group"])
+                    normalize_carousel_group(display_name, item["group"], url)
                     if is_carousel
                     else normalize_tv_group(display_name, item["group"])
                 )
@@ -1002,7 +1152,7 @@ async def main() -> None:
                         r["name"] = real_title
                         r["program_key"] = canonical_program_key(real_title)
                         if r["is_carousel"]:
-                            r["group"] = normalize_carousel_group(real_title, r["group"])
+                            r["group"] = normalize_carousel_group(real_title, r["group"], r["url"])
 
     # Sustained 3.5-second real video decode verification via ffmpeg:
     # Playability first! Eliminates streams that show 1 frame or stall after 2-3 seconds.
@@ -1055,7 +1205,7 @@ async def main() -> None:
 
         folded_extra_count += max(0, len(ranked) - len(chosen))
         base_display_name = pick_best_display_name(ranked)
-        unified_group = normalize_carousel_group(base_display_name, ranked[0]["group"])
+        unified_group = normalize_carousel_group(base_display_name, ranked[0]["group"], ranked[0]["url"])
 
         for idx, item in enumerate(chosen):
             entry = dict(item)
@@ -1137,9 +1287,9 @@ async def main() -> None:
 
     owner = config["repo_owner"]
     repo = config["repo_name"]
-    accel = config["accelerator_base"].rstrip("/")
+    accel = (config.get("accelerator_base") or "").strip().rstrip("/")
     raw_base = f"https://raw.githubusercontent.com/{owner}/{repo}/main"
-    accel_base = f"{accel}/{raw_base}"
+    accel_base = f"{accel}/{raw_base}" if accel else ""
 
     report = {
         "updated_at_cst": now_cst,
@@ -1155,13 +1305,16 @@ async def main() -> None:
         "avg_latency_ms": avg_latency,
         "avg_speed_kbps": avg_speed_kbps,
         "top_carousel_groups": top_carousel_groups,
+        "discovered_github_repos": discovered_repos_summary,
         "links": {
-            "accelerated_lunbo_m3u": f"{accel_base}/dist/lunbo.m3u",
-            "accelerated_lunbo_txt": f"{accel_base}/dist/lunbo.txt",
-            "accelerated_all_m3u": f"{accel_base}/dist/all.m3u",
-            "accelerated_all_txt": f"{accel_base}/dist/all.txt",
+            "accelerated_lunbo_m3u": f"{accel_base}/dist/lunbo.m3u" if accel_base else "",
+            "accelerated_lunbo_txt": f"{accel_base}/dist/lunbo.txt" if accel_base else "",
+            "accelerated_all_m3u": f"{accel_base}/dist/all.m3u" if accel_base else "",
+            "accelerated_all_txt": f"{accel_base}/dist/all.txt" if accel_base else "",
             "raw_lunbo_m3u": f"{raw_base}/dist/lunbo.m3u",
             "raw_lunbo_txt": f"{raw_base}/dist/lunbo.txt",
+            "raw_all_m3u": f"{raw_base}/dist/all.m3u",
+            "raw_all_txt": f"{raw_base}/dist/all.txt",
         },
     }
 

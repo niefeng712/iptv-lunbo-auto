@@ -26,7 +26,9 @@ jobs:
           sudo apt-get install -y -qq --no-install-recommends ffmpeg
           pip install -q aiohttp
 
-      - name: Fetch, verify real-time 4.5s H.264 playback, separate TV vs Carousel, and keep top 3 streams
+      - name: Discover active GitHub IPTV repos, crawl Douyu/Huya/Bilibili & Carousel, verify playback, and keep top 3 streams
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/fetch_and_check.py
 
       - name: Commit updated playlists and report
