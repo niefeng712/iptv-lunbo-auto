@@ -3,7 +3,7 @@
   "repo_owner": "niefeng712",
   "repo_name": "iptv-lunbo-auto",
   "enable_github_discovery": true,
-  "max_discovered_repos": 14,
+  "max_discovered_repos": 18,
   "max_check_channels": 6500,
   "max_mirrors_per_program": 10,
   "max_keep_per_program": 3,
@@ -13,7 +13,7 @@
   "min_speed_kbps": 30,
   "probe_bytes": 262144,
   "concurrency": 90,
-  "ffmpeg_concurrency": 36,
+  "ffmpeg_concurrency": 28,
   "carousel_keywords": [
     "轮播",
     "点播",

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# TEMPLATE_VERSION: 7
+# TEMPLATE_VERSION: 8
 """Daily IPTV & Carousel (轮播) scraper: dynamic GitHub high-star & recently-updated discovery, Douyu/Huya/Bilibili/Carousel full crawl, FLV H.264/HEVC CodecID=12 filter, 5.5s ffmpeg verification, scientific sorting, and top-3 fastest mirror selection."""
 
 import asyncio
@@ -269,8 +269,22 @@ def pick_best_display_name(items: list[dict[str, Any]]) -> str:
     return min(pool, key=name_rank)
 
 
+def safe_urlparse(url: str):
+    try:
+        return urlparse(url)
+    except ValueError:
+        return None
+
+
+def is_valid_http_url(url: str) -> bool:
+    parsed = safe_urlparse(url)
+    return bool(parsed and parsed.scheme in ("http", "https") and parsed.netloc)
+
+
 def normalize_final_url(url: str) -> str:
-    parsed = urlparse(url)
+    parsed = safe_urlparse(url)
+    if not parsed:
+        return url.lower()
     return f"{parsed.scheme}://{parsed.netloc}{parsed.path}".lower()
 
 
@@ -312,7 +326,7 @@ def parse_m3u(raw: str, source_name: str) -> list[dict[str, str]]:
                     stream_url = html.unescape(url_match.group(1).strip())
                     header_line = header_line[: comma_idx + 1] + tail[: url_match.start()].strip()
 
-        if not stream_url:
+        if not stream_url or not is_valid_http_url(stream_url):
             continue
 
         last_quote = header_line.rfind('"')
@@ -368,7 +382,7 @@ def parse_txt(raw: str, source_name: str) -> list[dict[str, str]]:
                 continue
             for part in raw_urls.split("#"):
                 url = html.unescape(part.split("$", 1)[0].strip())
-                if url.startswith("http://") or url.startswith("https://"):
+                if is_valid_http_url(url):
                     items.append({
                         "name": name,
                         "group": current_group,
@@ -544,9 +558,12 @@ async def probe_hls_playlist_and_segment(
     if "#EXT-X-ENDLIST" in playlist_text and len(media_lines) <= 3:
         return False, "Short static VOD/error loop", 0.0, base_url
 
-    first_entry_url = urljoin(base_url, media_lines[0])
-    if has_fake_marker(first_entry_url):
-        return False, "Fake placeholder segment URL", 0.0, first_entry_url
+    try:
+        first_entry_url = urljoin(base_url, media_lines[0])
+    except ValueError:
+        return False, "Invalid segment URL", 0.0, base_url
+    if not is_valid_http_url(first_entry_url) or has_fake_marker(first_entry_url):
+        return False, "Fake or invalid segment URL", 0.0, first_entry_url
 
     if ("#EXT-X-STREAM-INF" in playlist_text or ".m3u8" in first_entry_url.lower()) and depth == 0:
         try:
@@ -834,7 +851,7 @@ async def discover_github_sources(
     session: aiohttp.ClientSession,
     own_full_name: str,
     existing_urls: set[str],
-    max_repos: int = 14,
+    max_repos: int = 18,
 ) -> tuple[list[dict[str, str]], list[dict[str, Any]]]:
     """Discover high-star, recently-updated GitHub IPTV/carousel repos sorted by pushed_at & stars."""
     token = os.environ.get("GITHUB_TOKEN", "").strip()
@@ -849,10 +866,12 @@ async def discover_github_sources(
     cutoff_90d = (datetime.now(timezone.utc) - timedelta(days=90)).strftime("%Y-%m-%d")
     queries = [
         f"iptv 直播源 m3u pushed:>={cutoff_45d} stars:>=20",
-        f"轮播 OR 斗鱼 OR 虎牙 OR bilibili m3u pushed:>={cutoff_90d} stars:>=5",
-        f"iptv m3u pushed:>={cutoff_45d} stars:>=80",
+        f"轮播 OR 一起看 OR 点播 m3u pushed:>={cutoff_90d} stars:>=5",
+        f"斗鱼 OR 虎牙 OR bilibili iptv OR m3u pushed:>={cutoff_90d} stars:>=5",
+        f"iptv live.m3u OR result.m3u OR gather.m3u pushed:>={cutoff_45d} stars:>=30",
     ]
 
+    skip_repo_hints = ("iptvnator", "cliamp", "player", "extension", "client")
     candidates_by_repo: dict[str, dict[str, Any]] = {}
     for q in queries:
         api_url = f"https://api.github.com/search/repositories?q={quote(q)}&sort=updated&order=desc&per_page=15"
@@ -865,6 +884,8 @@ async def discover_github_sources(
                 for repo in data.get("items") or []:
                     full_name = str(repo.get("full_name") or "")
                     if not full_name or full_name.lower() == own_full_name.lower():
+                        continue
+                    if any(sk in full_name.lower() for sk in skip_repo_hints):
                         continue
                     prev = candidates_by_repo.get(full_name)
                     if not prev or repo.get("stargazers_count", 0) > prev.get("stars", 0):
@@ -888,8 +909,10 @@ async def discover_github_sources(
     skip_name_tokens = (
         "readme", "blacklist", "whitelist", "invalid", "ipv6", "radio",
         "log.txt", "requirements", "license", "status", "corrections",
-        "template", "epg", "test.txt", "urls.txt",
+        "template", "epg", "test.txt", "urls.txt", "cmakelists",
+        "notice", "changelog", "contributing", "robots.txt", "agents", "claude",
     )
+    skip_dir_prefixes = ("src/", "app/", "docs/", "assets/", "test/", "tests/", "node_modules/", ".github/")
     prefer_tokens = ("lunbo", "轮播", "douyu", "huya", "bili", "gather", "result", "live", "iptv", "all", "tv", "cn")
 
     for repo_info in sorted_repos:
@@ -906,6 +929,7 @@ async def discover_github_sources(
                     for item in (tree_data.get("tree") or [])
                     if item.get("type") == "blob"
                     and str(item.get("path") or "").lower().endswith((".m3u", ".m3u8", ".txt"))
+                    and not str(item.get("path") or "").lower().startswith(skip_dir_prefixes)
                     and not any(tok in str(item.get("path") or "").lower() for tok in skip_name_tokens)
                 ]
                 playlist_paths.sort(
@@ -916,8 +940,8 @@ async def discover_github_sources(
                     )
                 )
                 added_files: list[str] = []
-                for p in playlist_paths[:3]:
-                    raw_url = f"https://raw.githubusercontent.com/{full_name}/{branch}/{p}"
+                for p in playlist_paths[:4]:
+                    raw_url = f"https://raw.githubusercontent.com/{full_name}/{branch}/{quote(p, safe='/')}"
                     if raw_url in existing_urls:
                         continue
                     existing_urls.add(raw_url)
@@ -1091,8 +1115,14 @@ async def main() -> None:
                 bucket = carousel_by_key if is_carousel else other_by_key
                 existing = bucket[prog_key]
 
-                existing_hosts = {urlparse(x["url"]).netloc for x in existing}
-                new_host = urlparse(url).netloc
+                parsed_url = safe_urlparse(url)
+                if not parsed_url or not parsed_url.netloc:
+                    continue
+                existing_hosts = {
+                    (safe_urlparse(x["url"]).netloc if safe_urlparse(x["url"]) else "")
+                    for x in existing
+                }
+                new_host = parsed_url.netloc
                 if len(existing) < max_mirrors:
                     if new_host not in existing_hosts or len(existing) < 5:
                         bucket[prog_key].append({
@@ -1140,19 +1170,26 @@ async def main() -> None:
                     r["valid"] = False
                     r["reason"] = "Shared offline/error fallback video"
 
-        for r in results:
-            if r.get("valid") and is_numeric_label(r["name"]):
-                plat = extract_platform_room(r["url"])
-                if plat:
-                    is_live, real_title = await resolve_live_room_name(session, plat[0], plat[1])
-                    if not is_live:
-                        r["valid"] = False
-                        r["reason"] = "Platform room offline"
-                    elif real_title:
-                        r["name"] = real_title
-                        r["program_key"] = canonical_program_key(real_title)
-                        if r["is_carousel"]:
-                            r["group"] = normalize_carousel_group(real_title, r["group"], r["url"])
+        room_resolve_sem = asyncio.Semaphore(20)
+
+        async def _resolve_one(row: dict[str, Any]) -> None:
+            plat = extract_platform_room(row["url"])
+            if not plat:
+                return
+            async with room_resolve_sem:
+                is_live, real_title = await resolve_live_room_name(session, plat[0], plat[1])
+            if not is_live:
+                row["valid"] = False
+                row["reason"] = "Platform room offline"
+            elif real_title:
+                row["name"] = real_title
+                row["program_key"] = canonical_program_key(real_title)
+                if row["is_carousel"]:
+                    row["group"] = normalize_carousel_group(real_title, row["group"], row["url"])
+
+        to_resolve = [r for r in results if r.get("valid") and is_numeric_label(r["name"])]
+        if to_resolve:
+            await asyncio.gather(*(_resolve_one(r) for r in to_resolve), return_exceptions=True)
 
     # Sustained 3.5-second real video decode verification via ffmpeg:
     # Playability first! Eliminates streams that show 1 frame or stall after 2-3 seconds.
