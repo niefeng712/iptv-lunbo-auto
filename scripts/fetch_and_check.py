@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# TEMPLATE_VERSION: 11
+# TEMPLATE_VERSION: 12
 """Daily IPTV & Carousel (轮播) scraper: dynamic GitHub high-star & recently-updated discovery, Douyu/Huya/Bilibili/Carousel full crawl, short-VOD & overseas 0%-buffer VPS filtering, FLV H.264/HEVC CodecID=12 filter, per-host rate-limited ffmpeg verification, scientific sorting, and top-3 fastest mirror selection."""
 
 import asyncio
@@ -34,7 +34,6 @@ EMOJI_RE = re.compile(r"[\U00010000-\U0010ffff\u2600-\u27bf\ufe0f]", flags=re.UN
 BRACKET_TAG_RE = re.compile(r"(\[[^\]]*\]|\([^\)]*\)|【[^】]*】|「[^」]*」|『[^』]*』)")
 
 FAKE_URL_MARKERS = (
-    "mursor.ottiptv.cc",
     "feiyang666999",
     "testvideo",
     "error_unauthorized",
@@ -46,7 +45,9 @@ FAKE_URL_MARKERS = (
     "nosignal",
     "no_signal",
     "placeholder",
-    "offline",
+    "offline.mp4",
+    "offline.m3u8",
+    "/offline/",
     "cdn.jsdelivr.net",
     "maintain",
     "404.mp4",
@@ -54,42 +55,16 @@ FAKE_URL_MARKERS = (
     "error.mp4",
     "blocked.mp4",
     "yximgs.com",
+    "t2.live2.dpdns.org",
+    "sailei.",
     ":35455/",
     ":54321/",
+    "astar.cc.cd/huya/",
     "4gtv.cnlive.club",
-    "goodiptv.club",
     "nctv.top",
     "lxajh.top",
     "ttvb.eu.org",
     "yiandrive.com",
-)
-
-OVERSEAS_VPS_IP_PREFIXES = (
-    "173.208.",
-    "38.75.",
-    "198.204.",
-    "74.91.",
-    "63.141.",
-    "192.187.",
-    "107.150.",
-    "192.151.",
-    "204.12.",
-    "69.30.",
-    "69.197.",
-    "142.54.",
-    "31.43.",
-    "192.161.",
-    "208.87.",
-    "199.180.",
-)
-
-BAD_RELAY_URL_TOKENS = (
-    "?u=",
-    "&u=",
-    "auth=testpub",
-    "jsbt=",
-    "/applive/",
-    "/gslb/",
 )
 
 KEEP_MOVIE_SUFFIX_ROOTS = {
@@ -335,13 +310,7 @@ def normalize_final_url(url: str) -> str:
 
 def has_fake_marker(url: str) -> bool:
     low = url.lower()
-    if any(marker in low for marker in FAKE_URL_MARKERS):
-        return True
-    parsed = safe_urlparse(url)
-    host = (parsed.hostname or "").lower() if parsed else ""
-    if any(host.startswith(prefix) for prefix in OVERSEAS_VPS_IP_PREFIXES):
-        return True
-    return any(tok in low for tok in BAD_RELAY_URL_TOKENS)
+    return any(marker in low for marker in FAKE_URL_MARKERS)
 
 
 def parse_m3u(raw: str, source_name: str) -> list[dict[str, str]]:
@@ -610,32 +579,29 @@ async def probe_hls_playlist_and_segment(
     durations = [float(d) for d in EXTINF_DUR_RE.findall(playlist_text)]
     total_dur = sum(durations)
 
-    if has_endlist and (len(media_lines) <= 3 or total_dur < 2400.0):
-        return False, f"Short static VOD HLS ({int(total_dur)}s < 40m)", 0.0, base_url, True
-
-    if len(media_lines) >= 20 and total_dur > 0 and total_dur < 2400.0:
-        return False, f"Short static HLS clip list ({int(total_dur)}s < 40m)", 0.0, base_url, True
+    if has_endlist and (len(media_lines) <= 2 or (total_dur > 0 and total_dur < 180.0)):
+        return False, f"Short error-loop HLS ({int(total_dur)}s < 3m)", 0.0, base_url, True
 
     try:
         first_entry_url = urljoin(base_url, media_lines[0])
     except ValueError:
         return False, "Invalid segment URL", 0.0, base_url, has_endlist
     if not is_valid_http_url(first_entry_url) or has_fake_marker(first_entry_url):
-        return False, "Fake or overseas segment URL", 0.0, first_entry_url, has_endlist
+        return False, "Fake or dead segment URL", 0.0, first_entry_url, has_endlist
 
     if ("#EXT-X-STREAM-INF" in playlist_text or ".m3u8" in first_entry_url.lower()) and depth == 0:
         try:
             async with session.get(
                 first_entry_url,
                 headers={"User-Agent": user_agent},
-                timeout=aiohttp.ClientTimeout(total=4.5, sock_connect=2.5, sock_read=3.0),
+                timeout=aiohttp.ClientTimeout(total=6.5, sock_connect=3.0, sock_read=4.5),
                 allow_redirects=True,
             ) as sub_resp:
                 if sub_resp.status not in (200, 206):
                     return False, f"Variant HTTP {sub_resp.status}", 0.0, str(sub_resp.url), has_endlist
                 sub_url = str(sub_resp.url)
                 if has_fake_marker(sub_url):
-                    return False, "Fake or overseas variant URL", 0.0, sub_url, has_endlist
+                    return False, "Fake or dead variant URL", 0.0, sub_url, has_endlist
                 sub_text = (await sub_resp.content.read(524288)).decode("utf-8", errors="ignore")
                 if "#EXTM3U" not in sub_text:
                     return False, "Invalid variant M3U8", 0.0, sub_url, has_endlist
@@ -653,14 +619,14 @@ async def probe_hls_playlist_and_segment(
         async with session.get(
             first_entry_url,
             headers={"User-Agent": user_agent},
-            timeout=aiohttp.ClientTimeout(total=5.0, sock_connect=2.5, sock_read=3.5),
+            timeout=aiohttp.ClientTimeout(total=6.5, sock_connect=3.0, sock_read=4.5),
             allow_redirects=True,
         ) as seg_resp:
             if seg_resp.status not in (200, 206):
                 return False, f"Segment HTTP {seg_resp.status}", 0.0, str(seg_resp.url), has_endlist
             final_seg_url = str(seg_resp.url)
             if has_fake_marker(final_seg_url):
-                return False, "Fake or overseas segment redirect", 0.0, final_seg_url, has_endlist
+                return False, "Fake or dead segment redirect", 0.0, final_seg_url, has_endlist
 
             collected = bytearray()
             while len(collected) < probe_bytes:
@@ -668,7 +634,7 @@ async def probe_hls_playlist_and_segment(
                 if not piece:
                     break
                 collected.extend(piece)
-                if time.monotonic() - seg_start > 2.8:
+                if time.monotonic() - seg_start > 3.5:
                     break
 
             dl_elapsed = max(0.02, time.monotonic() - seg_start)
@@ -692,7 +658,7 @@ def get_host_semaphore(
     parsed = safe_urlparse(url)
     host = (parsed.hostname or "_default").lower() if parsed else "_default"
     if host not in host_sems:
-        is_redirector = any(h in host for h in ("astar.cc.cd", "metshop", "ottiptv"))
+        is_redirector = any(h in host for h in ("astar.cc.cd", "metshop", "ottiptv", "goodiptv", "lbds.us.ci"))
         host_sems[host] = asyncio.Semaphore(redirect_limit if is_redirector else default_limit)
     return host_sems[host]
 
@@ -710,111 +676,124 @@ async def check_stream(
     url = item["url"]
     ua = item.get("ua") or PLAYER_USER_AGENT
     if has_fake_marker(url):
-        return {**item, "valid": False, "reason": "Blacklisted URL or overseas VPS relay"}
+        return {**item, "valid": False, "reason": "Blacklisted dead/placeholder URL"}
 
-    host_sem = get_host_semaphore(host_sems, url, redirect_limit=5, default_limit=14)
+    is_redir_host = any(h in url.lower() for h in ("astar.cc.cd", "metshop", "ottiptv", "goodiptv", "lbds.us.ci"))
+    max_attempts = 2 if is_redir_host else 1
+    host_sem = get_host_semaphore(host_sems, url, redirect_limit=4, default_limit=14)
     async with host_sem:
         async with semaphore:
-            started = time.monotonic()
-            try:
-                timeout = aiohttp.ClientTimeout(total=timeout_sec, sock_connect=2.8, sock_read=3.5)
-                async with session.get(
-                    url,
-                    headers={"User-Agent": ua, "Accept": "*/*"},
-                    timeout=timeout,
-                    allow_redirects=True,
-                ) as resp:
-                    final_url = str(resp.url)
-                    if has_fake_marker(final_url):
-                        return {**item, "valid": False, "reason": "Fake or overseas redirect target"}
-                    if resp.status not in (200, 206):
-                        return {**item, "valid": False, "reason": f"HTTP {resp.status}"}
+            last_err = "Request failed"
+            for attempt in range(max_attempts):
+                started = time.monotonic()
+                try:
+                    timeout = aiohttp.ClientTimeout(total=timeout_sec, sock_connect=3.5, sock_read=4.5)
+                    async with session.get(
+                        url,
+                        headers={"User-Agent": ua, "Accept": "*/*"},
+                        timeout=timeout,
+                        allow_redirects=True,
+                    ) as resp:
+                        final_url = str(resp.url)
+                        if has_fake_marker(final_url):
+                            return {**item, "valid": False, "reason": "Fake or dead redirect target"}
+                        if resp.status not in (200, 206):
+                            last_err = f"HTTP {resp.status}"
+                            if attempt + 1 < max_attempts and resp.status >= 500:
+                                await asyncio.sleep(0.35)
+                                continue
+                            return {**item, "valid": False, "reason": last_err}
 
-                    ctype = (resp.headers.get("Content-Type") or "").lower()
-                    clen_raw = resp.headers.get("Content-Length")
-                    redirects = len(resp.history)
+                        ctype = (resp.headers.get("Content-Type") or "").lower()
+                        clen_raw = resp.headers.get("Content-Length")
+                        redirects = len(resp.history)
 
-                    first_chunk = await resp.content.read(32768)
-                    ttfb_ms = int((time.monotonic() - started) * 1000)
+                        first_chunk = await resp.content.read(32768)
+                        ttfb_ms = int((time.monotonic() - started) * 1000)
 
-                    if not first_chunk:
-                        return {**item, "valid": False, "reason": "Empty body"}
-                    if HTML_MARKER_RE.search(first_chunk[:512]):
-                        return {**item, "valid": False, "reason": "HTML or error text"}
-                    if ttfb_ms > max_ttfb_ms:
-                        return {**item, "valid": False, "reason": f"Slow TTFB ({ttfb_ms} ms)"}
+                        if not first_chunk:
+                            return {**item, "valid": False, "reason": "Empty body"}
+                        if HTML_MARKER_RE.search(first_chunk[:512]):
+                            return {**item, "valid": False, "reason": "HTML or error text"}
+                        if ttfb_ms > max_ttfb_ms:
+                            return {**item, "valid": False, "reason": f"Slow TTFB ({ttfb_ms} ms)"}
 
-                    text_head = first_chunk.decode("utf-8", errors="ignore")
-                    is_vod_file = False
-                    if "#EXTM3U" in text_head:
-                        rest = await resp.content.read(524288)
-                        playlist_text = text_head + rest.decode("utf-8", errors="ignore")
-                        seg_ok, seg_reason, seg_kbps, resolved_m3u, is_endlist = await probe_hls_playlist_and_segment(
-                            session, final_url, playlist_text, ua, probe_bytes
-                        )
-                        if not seg_ok:
-                            return {**item, "valid": False, "reason": seg_reason}
-                        if seg_kbps < min_speed_kbps:
-                            return {**item, "valid": False, "reason": f"Slow HLS segment ({int(seg_kbps)} KB/s)"}
-                        dl_kbps = round(seg_kbps, 1)
-                        final_norm = normalize_final_url(resolved_m3u)
-                        is_vod_file = is_endlist
-                    else:
-                        if "text/html" in ctype or "application/json" in ctype or "text/plain" in ctype:
-                            return {**item, "valid": False, "reason": f"Non-media type: {ctype}"}
-                        is_mp4 = "mp4" in final_url.lower() or "mp4" in url.lower() or "video/mp4" in ctype
-                        if is_mp4:
-                            is_vod_file = True
-                            if clen_raw and clen_raw.isdigit() and int(clen_raw) < 100_000_000:
-                                return {**item, "valid": False, "reason": "Short static MP4 clip (<100MB)"}
+                        text_head = first_chunk.decode("utf-8", errors="ignore")
+                        is_vod_file = False
+                        if "#EXTM3U" in text_head:
+                            rest = await resp.content.read(524288)
+                            playlist_text = text_head + rest.decode("utf-8", errors="ignore")
+                            seg_ok, seg_reason, seg_kbps, resolved_m3u, is_endlist = await probe_hls_playlist_and_segment(
+                                session, final_url, playlist_text, ua, probe_bytes
+                            )
+                            if not seg_ok:
+                                return {**item, "valid": False, "reason": seg_reason}
+                            if seg_kbps < min_speed_kbps:
+                                return {**item, "valid": False, "reason": f"Slow HLS segment ({int(seg_kbps)} KB/s)"}
+                            dl_kbps = round(seg_kbps, 1)
+                            final_norm = normalize_final_url(resolved_m3u)
+                            is_vod_file = is_endlist
+                        else:
+                            if "text/html" in ctype or "application/json" in ctype or "text/plain" in ctype:
+                                return {**item, "valid": False, "reason": f"Non-media type: {ctype}"}
+                            is_mp4 = "mp4" in final_url.lower() or "mp4" in url.lower() or "video/mp4" in ctype
+                            if is_mp4:
+                                is_vod_file = True
+                                if clen_raw and clen_raw.isdigit() and int(clen_raw) < 15_000_000:
+                                    return {**item, "valid": False, "reason": "Tiny MP4 error file (<15MB)"}
 
-                        if not verify_binary_media_header(first_chunk):
-                            return {**item, "valid": False, "reason": "Unrecognized media container"}
+                            if not verify_binary_media_header(first_chunk):
+                                return {**item, "valid": False, "reason": "Unrecognized media container"}
 
-                        probe_buf = bytearray(first_chunk)
-                        burst_start = time.monotonic()
-                        while len(probe_buf) < probe_bytes:
-                            piece = await resp.content.read(32768)
-                            if not piece:
-                                break
-                            probe_buf.extend(piece)
-                            if time.monotonic() - burst_start > 2.2:
-                                break
+                            probe_buf = bytearray(first_chunk)
+                            burst_start = time.monotonic()
+                            while len(probe_buf) < probe_bytes:
+                                piece = await resp.content.read(32768)
+                                if not piece:
+                                    break
+                                probe_buf.extend(piece)
+                                if time.monotonic() - burst_start > 2.5:
+                                    break
 
-                        if len(probe_buf) < 40960:
-                            return {**item, "valid": False, "reason": "Stalled after initial header"}
+                            if len(probe_buf) < 40960:
+                                return {**item, "valid": False, "reason": "Stalled after initial header"}
 
-                        flv_ok, flv_reason = inspect_flv_codecs(bytes(probe_buf))
-                        if not flv_ok:
-                            return {**item, "valid": False, "reason": flv_reason}
+                            flv_ok, flv_reason = inspect_flv_codecs(bytes(probe_buf))
+                            if not flv_ok:
+                                return {**item, "valid": False, "reason": flv_reason}
 
-                        steady_start = time.monotonic()
-                        steady_bytes = 0
-                        while time.monotonic() - steady_start < 1.8 and steady_bytes < 524288:
-                            piece = await resp.content.read(32768)
-                            if not piece:
-                                break
-                            steady_bytes += len(piece)
+                            steady_start = time.monotonic()
+                            steady_bytes = 0
+                            while time.monotonic() - steady_start < 2.0 and steady_bytes < 524288:
+                                piece = await resp.content.read(32768)
+                                if not piece:
+                                    break
+                                steady_bytes += len(piece)
 
-                        steady_elapsed = max(0.05, time.monotonic() - steady_start)
-                        steady_kbps = round((steady_bytes / 1024.0) / steady_elapsed, 1)
-                        if steady_bytes < 28672 or steady_kbps < min_speed_kbps:
-                            return {**item, "valid": False, "reason": f"Post-burst stall or slow steady rate ({int(steady_kbps)} KB/s)"}
+                            steady_elapsed = max(0.05, time.monotonic() - steady_start)
+                            steady_kbps = round((steady_bytes / 1024.0) / steady_elapsed, 1)
+                            if steady_bytes < 16384 or steady_kbps < min_speed_kbps:
+                                return {**item, "valid": False, "reason": f"Post-burst stall or slow steady rate ({int(steady_kbps)} KB/s)"}
 
-                        dl_kbps = steady_kbps
-                        final_norm = normalize_final_url(final_url)
+                            dl_kbps = steady_kbps
+                            final_norm = normalize_final_url(final_url)
 
-                    return {
-                        **item,
-                        "valid": True,
-                        "latency_ms": ttfb_ms,
-                        "speed_kbps": dl_kbps,
-                        "redirects": redirects,
-                        "final_norm": final_norm,
-                        "is_vod_file": is_vod_file,
-                    }
-            except Exception as exc:
-                return {**item, "valid": False, "reason": type(exc).__name__}
+                        return {
+                            **item,
+                            "valid": True,
+                            "latency_ms": ttfb_ms,
+                            "speed_kbps": dl_kbps,
+                            "redirects": redirects,
+                            "final_norm": final_norm,
+                            "is_vod_file": is_vod_file,
+                        }
+                except Exception as exc:
+                    last_err = type(exc).__name__
+                    if attempt + 1 < max_attempts:
+                        await asyncio.sleep(0.35)
+                        continue
+                    return {**item, "valid": False, "reason": last_err}
+            return {**item, "valid": False, "reason": last_err}
 
 
 async def probe_mp4_duration_sec(url: str, ua: str) -> float | None:
@@ -845,7 +824,7 @@ async def verify_sustained_playback(
     host_sems: dict[str, asyncio.Semaphore],
     item: dict[str, Any],
 ) -> dict[str, Any]:
-    """Decode 4.5s of live/VOD video with per-host concurrency throttling so 4-vCPU runners & CDN redirectors stay stable."""
+    """Decode 3.5s of live/VOD video with per-host concurrency throttling so 4-vCPU runners & CDN redirectors stay stable."""
     url = item["url"]
     ua = item.get("ua") or PLAYER_USER_AGENT
     is_vod_file = bool(item.get("is_vod_file"))
@@ -855,8 +834,8 @@ async def verify_sustained_playback(
         async with semaphore:
             if is_vod_file and ".mp4" in url.lower():
                 mp4_dur = await probe_mp4_duration_sec(url, ua)
-                if mp4_dur is not None and 0 < mp4_dur < 2400.0:
-                    return {**item, "valid": False, "reason": f"Short static VOD MP4 ({int(mp4_dur)}s < 40m)"}
+                if mp4_dur is not None and 0 < mp4_dur < 180.0:
+                    return {**item, "valid": False, "reason": f"Short error-loop MP4 ({int(mp4_dur)}s < 3m)"}
 
             last_fail_reason = "ffmpeg decode error"
             for attempt in range(2):
@@ -869,20 +848,20 @@ async def verify_sustained_playback(
                         "-threads", "1",
                         "-progress", "pipe:1",
                         "-user_agent", ua,
-                        "-rw_timeout", "5000000",
+                        "-rw_timeout", "6000000",
                         "-i", url,
-                        "-t", "4.5",
+                        "-t", "3.5",
                         "-f", "null",
                         "-",
                         stdout=asyncio.subprocess.PIPE,
                         stderr=asyncio.subprocess.PIPE,
                     )
                     try:
-                        stdout, stderr = await asyncio.wait_for(proc.communicate(), timeout=11.0)
+                        stdout, stderr = await asyncio.wait_for(proc.communicate(), timeout=12.0)
                     except asyncio.TimeoutError:
                         proc.kill()
                         await proc.wait()
-                        last_fail_reason = "Stalled during 4.5s continuous playback"
+                        last_fail_reason = "Stalled during 3.5s continuous playback"
                         if attempt == 0:
                             await asyncio.sleep(0.5)
                             continue
@@ -913,7 +892,7 @@ async def verify_sustained_playback(
                                 pass
 
                     decoded_sec = out_us / 1_000_000.0
-                    if decoded_sec < 3.0 or frames < 40:
+                    if decoded_sec < 2.2 or frames < 20:
                         last_fail_reason = f"Short/no-video playback ({decoded_sec:.1f}s, {frames} frames)"
                         if attempt == 0 and "prematurely" in err_text:
                             await asyncio.sleep(0.6)
@@ -921,7 +900,7 @@ async def verify_sustained_playback(
                         return {**item, "valid": False, "reason": last_fail_reason}
 
                     play_ratio = decoded_sec / elapsed
-                    if play_ratio < 0.45:
+                    if play_ratio < 0.35:
                         return {**item, "valid": False, "reason": f"Playback stalled/buffering ({play_ratio:.2f}x)"}
 
                     dl_kbps = float(item.get("speed_kbps") or 0.0)
@@ -933,7 +912,7 @@ async def verify_sustained_playback(
                     hls_bonus = 14.0 if (is_hls and not is_vod_file) else 0.0
                     live_flv_bonus = 8.0 if (not is_vod_file and not is_hls) else 0.0
                     vod_penalty = 14.0 if is_vod_file else 0.0
-                    relay_penalty = 8.0 if any(k in url_low for k in (":8181/", ":8686/", "ottiptv.cc")) else 0.0
+                    relay_penalty = 18.0 if "ottiptv.cc" in url_low else (12.0 if any(k in url_low for k in (":8181/", ":8686/")) else 0.0)
                     speed_score = round(
                         (min(play_ratio, 2.5) * 20.0)
                         + (min(dl_kbps, 6000.0) / 100.0)
