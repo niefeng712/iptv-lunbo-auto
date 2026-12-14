@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# TEMPLATE_VERSION: 9
+# TEMPLATE_VERSION: 10
 """Daily IPTV & Carousel (轮播) scraper: dynamic GitHub high-star & recently-updated discovery, Douyu/Huya/Bilibili/Carousel full crawl, FLV H.264/HEVC CodecID=12 filter, 5.5s ffmpeg verification, scientific sorting, and top-3 fastest mirror selection."""
 
 import asyncio
@@ -741,7 +741,7 @@ async def verify_sustained_playback(
     semaphore: asyncio.Semaphore,
     item: dict[str, Any],
 ) -> dict[str, Any]:
-    """Decode 8.0s of live/VOD video with ffmpeg to catch delayed stalls/0% buffering, and rank HLS/reliable CDNs above unstable relays."""
+    """Decode 6.0s of live/VOD video with ffmpeg to catch delayed stalls/0% buffering while keeping total workflow under ~3 mins."""
     url = item["url"]
     ua = item.get("ua") or PLAYER_USER_AGENT
     async with semaphore:
@@ -753,20 +753,20 @@ async def verify_sustained_playback(
                 "-nostats",
                 "-progress", "pipe:1",
                 "-user_agent", ua,
-                "-rw_timeout", "5500000",
+                "-rw_timeout", "5000000",
                 "-i", url,
-                "-t", "8.0",
+                "-t", "6.0",
                 "-f", "null",
                 "-",
                 stdout=asyncio.subprocess.PIPE,
                 stderr=asyncio.subprocess.PIPE,
             )
             try:
-                stdout, _ = await asyncio.wait_for(proc.communicate(), timeout=15.5)
+                stdout, _ = await asyncio.wait_for(proc.communicate(), timeout=11.5)
             except asyncio.TimeoutError:
                 proc.kill()
                 await proc.wait()
-                return {**item, "valid": False, "reason": "Stalled during 8.0s continuous playback"}
+                return {**item, "valid": False, "reason": "Stalled during 6.0s continuous playback"}
 
             elapsed = max(0.1, time.monotonic() - started)
             if proc.returncode != 0:
@@ -788,11 +788,11 @@ async def verify_sustained_playback(
                         pass
 
             decoded_sec = out_us / 1_000_000.0
-            if decoded_sec < 5.5 or frames < 70:
+            if decoded_sec < 4.2 or frames < 55:
                 return {**item, "valid": False, "reason": f"Short/no-video playback ({decoded_sec:.1f}s, {frames} frames)"}
 
             play_ratio = decoded_sec / elapsed
-            if play_ratio < 0.58:
+            if play_ratio < 0.55:
                 return {**item, "valid": False, "reason": f"Playback stalled/buffering ({play_ratio:.2f}x)"}
 
             dl_kbps = float(item.get("speed_kbps") or 0.0)

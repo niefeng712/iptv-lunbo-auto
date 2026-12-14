@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: daily-carousel-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   fetch-and-check:
     runs-on: ubuntu-latest
@@ -38,6 +42,7 @@ jobs:
           git add dist/ README.md
           if ! git diff --cached --quiet; then
             git commit -m "chore: update real-time verified carousel playlists ($(date -u +'%Y-%m-%d'))"
+            git pull --rebase -X ours origin "${GITHUB_REF_NAME:-main}" || true
             git push
           else
             echo "No playlist changes detected."
