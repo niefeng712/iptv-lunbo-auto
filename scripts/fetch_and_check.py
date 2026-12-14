@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# TEMPLATE_VERSION: 5
-"""Daily IPTV & Carousel (轮播) scraper: MultiLive Douyu/Huya integration, FLV H.264/HEVC CodecID=12 filter, real-time -re 4.5s ffmpeg verification, strict TV-vs-Carousel separation, and top-3 fastest mirror selection."""
+# TEMPLATE_VERSION: 6
+"""Daily IPTV & Carousel (轮播) scraper: MultiLive Douyu/Huya (including 天使点播), FLV H.264/HEVC CodecID=12 filter, 5.5s continuous ffmpeg verification, strict TV-vs-Carousel separation, and top-3 fastest mirror selection."""
 
 import asyncio
 import html
@@ -80,11 +80,13 @@ TV_GROUP_ORDER = {
     "地方台频道": 5,
 }
 
-MULTILIVE_CAROUSEL_GROUPS = {"一起看", "互动点播", "原创", "原创ip", "人文社科"}
+MULTILIVE_CAROUSEL_GROUPS = {"一起看", "互动点播"}
+MULTILIVE_EXTRA_GROUPS = {"原创", "原创ip", "人文社科"}
 MULTILIVE_NOISE_KEYWORDS = (
     "王者荣耀", "和平精英", "英雄联盟", "第五人格", "三角洲", "绝地求生",
     "穿越火线", "魔兽世界", "炉石传说", "原神", "无畏契约", "陪玩",
     "交友", "颜值", "星秀", "连麦", "上分", "代练", "排位", "带粉", "吃鸡",
+    "助眠", "钓鱼", "房车", "车祸", "车圈", "女团", "kpop", "粤语学习",
 )
 
 CAROUSEL_PLATFORM_HINTS = (
@@ -97,7 +99,7 @@ BROADCAST_TV_KEYWORDS = (
     "凤凰", "星空", "美亚", "tvbs", "tvbj2", "tvbplus", "翡翠", "明珠",
     "中视", "华视", "民视", "公视", "台视", "三立", "年代",
     "discovery", "国家地理", "动物星球", "动物世界", "rt doc", "rt documentary",
-    "卡酷", "金鹰卡通", "炫动", "优漫", "嘉佳",
+    "卡酷", "金鹰卡通", "炫动", "优漫", "嘉佳", "西部电影", "陕西",
     "少儿科教", "少儿家庭", "内蒙少儿", "浙江少儿", "深圳少儿", "江西少儿", "河北少儿",
     "之江纪录", "南宁影视", "东丰", "九台", "双辽", "吉林", "长春", "四平",
     "通化", "白山", "松原", "白城", "延边", "福建", "广东", "广西",
@@ -177,7 +179,7 @@ def is_broadcast_tv_channel(name: str, raw_group: str, url: str) -> bool:
 def normalize_tv_group(name: str, raw_group: str) -> str:
     n = name.lower()
     g = raw_group.lower()
-    if any(k in n for k in ("chc", "东森", "龙华", "天映", "凤凰电影", "星空", "美亚", "卡酷", "金鹰卡通", "炫动", "优漫", "嘉佳", "少儿", "纪录", "记录", "discovery", "动物", "rt doc", "cctv6", "cctv8", "cctv9", "cctv14", "cctv音乐", "cctv戏曲")) or "4k" in n or "8k" in n or "4k" in g:
+    if any(k in n for k in ("chc", "东森", "龙华", "天映", "凤凰电影", "星空", "美亚", "西部电影", "影视频道", "卡酷", "金鹰卡通", "炫动", "优漫", "嘉佳", "少儿", "纪录", "记录", "discovery", "动物", "rt doc", "cctv6", "cctv8", "cctv9", "cctv14", "cctv音乐", "cctv戏曲")) or "4k" in n or "8k" in n or "4k" in g:
         if any(k in n for k in ("东森", "龙华", "天映", "凤凰", "tvb", "翡翠", "明珠", "中视", "华视", "民视", "公视", "台视", "三立", "年代")):
             return "港澳台频道"
         return "影视与特色台"
@@ -687,7 +689,7 @@ async def check_stream(
 
                     steady_elapsed = max(0.05, time.monotonic() - steady_start)
                     steady_kbps = round((steady_bytes / 1024.0) / steady_elapsed, 1)
-                    if steady_bytes < 49152 or steady_kbps < min_speed_kbps:
+                    if steady_bytes < 20480 or steady_kbps < min_speed_kbps:
                         return {**item, "valid": False, "reason": f"Post-burst stall or slow steady rate ({int(steady_kbps)} KB/s)"}
 
                     dl_kbps = steady_kbps
@@ -709,7 +711,7 @@ async def verify_sustained_playback(
     semaphore: asyncio.Semaphore,
     item: dict[str, Any],
 ) -> dict[str, Any]:
-    """Run real-time (-re) 4.5-second continuous ffmpeg decode to eliminate streams that buffer at 0% after 1-2s or lack video."""
+    """Decode 5.5s of live/VOD video with ffmpeg to eliminate streams that buffer at 0% after 1-2s or lack video, without -re startup penalty."""
     url = item["url"]
     ua = item.get("ua") or PLAYER_USER_AGENT
     async with semaphore:
@@ -722,20 +724,19 @@ async def verify_sustained_playback(
                 "-progress", "pipe:1",
                 "-user_agent", ua,
                 "-rw_timeout", "5000000",
-                "-re",
                 "-i", url,
-                "-t", "4.5",
+                "-t", "5.5",
                 "-f", "null",
                 "-",
                 stdout=asyncio.subprocess.PIPE,
                 stderr=asyncio.subprocess.PIPE,
             )
             try:
-                stdout, _ = await asyncio.wait_for(proc.communicate(), timeout=11.0)
+                stdout, _ = await asyncio.wait_for(proc.communicate(), timeout=12.5)
             except asyncio.TimeoutError:
                 proc.kill()
                 await proc.wait()
-                return {**item, "valid": False, "reason": "Stalled during 4.5s real-time playback"}
+                return {**item, "valid": False, "reason": "Stalled during 5.5s continuous playback"}
 
             elapsed = max(0.1, time.monotonic() - started)
             if proc.returncode != 0:
@@ -757,19 +758,19 @@ async def verify_sustained_playback(
                         pass
 
             decoded_sec = out_us / 1_000_000.0
-            if decoded_sec < 3.8 or frames < 65:
+            if decoded_sec < 3.5 or frames < 40:
                 return {**item, "valid": False, "reason": f"Short/no-video playback ({decoded_sec:.1f}s, {frames} frames)"}
 
             play_ratio = decoded_sec / elapsed
-            if play_ratio < 0.72:
-                return {**item, "valid": False, "reason": f"Real-time buffering stall ({play_ratio:.2f}x)"}
+            if play_ratio < 0.45:
+                return {**item, "valid": False, "reason": f"Playback stalled/buffering ({play_ratio:.2f}x)"}
 
             dl_kbps = float(item.get("speed_kbps") or 0.0)
             ttfb_ms = int(item.get("latency_ms") or 1000)
             redirects = int(item.get("redirects") or 0)
             proxy_penalty = 4.0 if "ottiptv.cc" in url.lower() else 0.0
             speed_score = round(
-                (play_ratio * 30.0)
+                (min(play_ratio, 2.5) * 20.0)
                 + (min(dl_kbps, 6000.0) / 100.0)
                 + (1500.0 / max(ttfb_ms, 80))
                 - (redirects * 1.5)
@@ -917,7 +918,7 @@ async def main() -> None:
                     n_low = display_name.lower()
                     if any(nk in n_low for nk in MULTILIVE_NOISE_KEYWORDS):
                         continue
-                    in_carousel_group = g_low in MULTILIVE_CAROUSEL_GROUPS
+                    in_primary_group = g_low in MULTILIVE_CAROUSEL_GROUPS
                     has_carousel_hint = any(
                         kw in n_low
                         for kw in (
@@ -926,7 +927,7 @@ async def main() -> None:
                             "科幻", "纪录", "春晚", "相声", "小品", "点歌", "mv",
                         )
                     )
-                    if not (in_carousel_group or has_carousel_hint):
+                    if not (in_primary_group or (g_low in MULTILIVE_EXTRA_GROUPS and has_carousel_hint)):
                         continue
 
                 is_carousel = is_carousel_item({**item, "name": display_name}, carousel_kws)

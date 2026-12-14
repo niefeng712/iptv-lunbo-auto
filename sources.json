@@ -8,7 +8,7 @@
   "max_other_programs": 400,
   "timeout_seconds": 6.5,
   "max_ttfb_ms": 2800,
-  "min_speed_kbps": 95,
+  "min_speed_kbps": 30,
   "probe_bytes": 262144,
   "concurrency": 75,
   "ffmpeg_concurrency": 32,
