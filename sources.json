@@ -4,16 +4,16 @@
   "repo_name": "iptv-lunbo-auto",
   "enable_github_discovery": true,
   "max_discovered_repos": 18,
-  "max_check_channels": 5200,
-  "max_mirrors_per_program": 10,
+  "max_check_channels": 5600,
+  "max_mirrors_per_program": 8,
   "max_keep_per_program": 3,
-  "max_other_programs": 260,
+  "max_other_programs": 240,
   "timeout_seconds": 6,
   "max_ttfb_ms": 2800,
-  "min_speed_kbps": 30,
-  "probe_bytes": 262144,
-  "concurrency": 100,
-  "ffmpeg_concurrency": 40,
+  "min_speed_kbps": 35,
+  "probe_bytes": 229376,
+  "concurrency": 85,
+  "ffmpeg_concurrency": 14,
   "carousel_keywords": [
     "轮播",
     "点播",
@@ -204,6 +204,11 @@
       "type": "m3u",
       "filter_mode": "multilive_platform",
       "platform_tag": "YY"
+    },
+    {
+      "name": "MultiLive 咪咕直播源",
+      "url": "https://raw.githubusercontent.com/pan8664716/MultiLive/main/output/migu_live.m3u",
+      "type": "m3u"
     },
     {
       "name": "hujingguang ChinaIPTV",
