@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Smart IPTV & Carousel (轮播) scraper: real-name parsing, anti-freeze benchmarking, fake-stream filtering, and fastest-mirror deduplication."""
+# TEMPLATE_VERSION: 3
+"""Daily IPTV & Carousel (轮播) scraper: real room-title resolution, anti-freeze validation, fake-stream filtering, and top-3 fastest mirror selection per program."""
 
 import asyncio
 import json
@@ -10,7 +11,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from typing import Any
-from urllib.parse import urljoin, urlparse
+from urllib.parse import parse_qs, urljoin, urlparse
 
 import aiohttp
 
@@ -24,7 +25,8 @@ FETCH_USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
 
 EXTINF_ATTR_RE = re.compile(r'([a-zA-Z0-9_-]+)="([^"]*)"')
 HTML_MARKER_RE = re.compile(rb"<!doctype\s+html|<html|<head|<title>404|access denied|not found|unauthorized", re.I)
-PURE_NUM_OR_DATE_RE = re.compile(r"^(?:[\d\s\-_.:/#+]+|\d{4}[-/.年]\d{1,2}[-/.月]\d{1,2}.*)$")
+DATE_LINE_RE = re.compile(r"^\d{4}[-/.年]\d{1,2}[-/.月]\d{1,2}(?:[\sT]\d{1,2}:\d{2}(?::\d{2})?)?$")
+PURE_NUM_RE = re.compile(r"^[\d\s\-_.:/#+]+$")
 EMOJI_RE = re.compile(r"[\U00010000-\U0010ffff\u2600-\u27bf\ufe0f]", flags=re.UNICODE)
 BRACKET_TAG_RE = re.compile(r"(\[[^\]]*\]|\([^\)]*\)|【[^】]*】|「[^」]*」|『[^』]*』)")
 
@@ -47,7 +49,6 @@ FAKE_URL_MARKERS = (
     "blocked.mp4",
 )
 
-# Preserve broadcaster/region roots when stripping generic "电影"/"片" suffixes
 KEEP_MOVIE_SUFFIX_ROOTS = {
     "湖南", "龙华", "天映", "星空", "美亚", "东森", "凤凰", "纬来",
     "chc动作", "chc家庭", "chc影迷", "cctv", "cctv6", "亚洲", "香港",
@@ -67,17 +68,37 @@ def clean_display_name(raw_name: str) -> str:
     return s
 
 
-def is_bad_name(name: str) -> bool:
-    if not name or len(name) < 2:
+def is_numeric_label(name: str) -> bool:
+    return bool(name and PURE_NUM_RE.match(name.strip()))
+
+
+def is_maintenance_name(name: str) -> bool:
+    if not name or len(name.strip()) < 2:
         return True
-    if PURE_NUM_OR_DATE_RE.match(name):
-        return True
-    return False
+    return bool(DATE_LINE_RE.match(name.strip()))
+
+
+def extract_platform_room(url: str) -> tuple[str, str] | None:
+    low = url.lower()
+    m = re.search(r"/(huya|douyu|bilibili|yy)/(\d+)", low)
+    if m:
+        return m.group(1), m.group(2)
+    m2 = re.search(r"/(huya|douyu|bilibili|yy)\.php", low)
+    if m2:
+        qs = parse_qs(urlparse(url).query)
+        rid = (qs.get("id") or qs.get("room") or [""])[0].strip()
+        if rid.isdigit():
+            return m2.group(1), rid
+    return None
 
 
 def canonical_program_key(name: str) -> str:
     s = EMOJI_RE.sub("", name).lower().strip()
     s = BRACKET_TAG_RE.sub("", s)
+    # Normalize "1987年春晚" <-> "春晚1987"
+    chunwan_match = re.match(r"^(\d{4})年?春晚.*$", s)
+    if chunwan_match:
+        s = f"春晚{chunwan_match.group(1)}"
     s = re.sub(r"^(?:cctv-?(?=[^\d])|newtv-?|ihot-?|cibn-?|咪咕-?)", "", s)
     for _ in range(2):
         s = re.sub(
@@ -97,11 +118,14 @@ def canonical_program_key(name: str) -> str:
 
 
 def pick_best_display_name(items: list[dict[str, Any]]) -> str:
+    non_numeric = [it["name"] for it in items if not is_numeric_label(it["name"])]
+    pool = non_numeric or [it["name"] for it in items]
+
     def name_rank(n: str) -> tuple[int, int, str]:
         has_noise = 1 if any(t in n for t in ("[", "(", "线路", "备用", "_")) else 0
         return (has_noise, len(n), n)
 
-    return min((it["name"] for it in items), key=name_rank)
+    return min(pool, key=name_rank)
 
 
 def normalize_final_url(url: str) -> str:
@@ -160,14 +184,16 @@ def parse_m3u(raw: str, source_name: str) -> list[dict[str, str]]:
         title = header_line[comma_idx + 1 :].strip() if comma_idx != -1 else ""
         attrs = dict(EXTINF_ATTR_RE.findall(attr_part))
 
-        name = ""
-        for cand in (title, attrs.get("tvg-name", ""), attrs.get("tvg-id", "")):
-            cleaned = clean_display_name(cand)
-            if not is_bad_name(cleaned):
-                name = cleaned
-                break
-        if not name:
+        # Prefer real non-numeric name, but keep pure-numeric entries so room titles can be resolved later
+        cleaned_candidates = [
+            clean_display_name(c)
+            for c in (title, attrs.get("tvg-name", ""), attrs.get("tvg-id", ""))
+            if clean_display_name(c) and not is_maintenance_name(clean_display_name(c))
+        ]
+        if not cleaned_candidates:
             continue
+        non_num = [c for c in cleaned_candidates if not is_numeric_label(c)]
+        name = non_num[0] if non_num else cleaned_candidates[0]
 
         group = clean_display_name(attrs.get("group-title") or "综合频道") or "综合频道"
         logo = (attrs.get("tvg-logo") or "").strip()
@@ -198,7 +224,7 @@ def parse_txt(raw: str, source_name: str) -> list[dict[str, str]]:
         if "," in line:
             raw_name, raw_urls = line.split(",", 1)
             name = clean_display_name(raw_name)
-            if is_bad_name(name):
+            if is_maintenance_name(name):
                 continue
             for part in raw_urls.split("#"):
                 url = part.split("$", 1)[0].strip()
@@ -232,21 +258,77 @@ def is_carousel_item(item: dict[str, str], carousel_keywords: list[str]) -> bool
 def verify_binary_media_header(chunk: bytes) -> bool:
     if len(chunk) < 512:
         return False
-    # FLV stream with video bit (flags & 0x01)
     if chunk.startswith(b"FLV\x01"):
         return (chunk[4] & 0x01) != 0
-    # MPEG-TS stream: sync byte 0x47 every 188 bytes
     if chunk[0] == 0x47 and len(chunk) >= 377 and chunk[188] == 0x47 and chunk[376] == 0x47:
         return True
-    # MP4 / fragmented MP4 boxes
     if len(chunk) >= 12 and (chunk[4:8] in (b"ftyp", b"styp", b"moof", b"sidx")):
         return True
-    # Fallback binary check: ensure it is not plain text/HTML/JSON
     printable_sample = chunk[:256]
     if HTML_MARKER_RE.search(printable_sample):
         return False
     non_ascii = sum(1 for b in printable_sample if b < 9 or b > 126)
     return non_ascii >= 16
+
+
+async def resolve_live_room_name(
+    session: aiohttp.ClientSession,
+    platform: str,
+    room_id: str,
+) -> tuple[bool, str | None]:
+    """Resolve real program/room title for numeric-only live rooms and verify online status."""
+    try:
+        if platform == "douyu":
+            async with session.get(
+                f"https://open.douyucdn.cn/api/RoomApi/room/{room_id}",
+                headers={"User-Agent": FETCH_USER_AGENT},
+                timeout=aiohttp.ClientTimeout(total=5),
+            ) as r:
+                if r.status == 200:
+                    payload = await r.json(content_type=None)
+                    data = payload.get("data") or {}
+                    if str(data.get("room_status")) != "1":
+                        return False, None
+                    rname = clean_display_name(str(data.get("room_name") or ""))
+                    return True, rname or None
+
+        elif platform == "bilibili":
+            async with session.get(
+                f"https://api.live.bilibili.com/room/v1/Room/get_info?room_id={room_id}",
+                headers={"User-Agent": FETCH_USER_AGENT},
+                timeout=aiohttp.ClientTimeout(total=5),
+            ) as r:
+                if r.status == 200:
+                    payload = await r.json(content_type=None)
+                    data = payload.get("data") or {}
+                    if int(data.get("live_status") or 0) != 1:
+                        return False, None
+                    rname = clean_display_name(str(data.get("title") or ""))
+                    return True, rname or None
+
+        elif platform == "huya":
+            async with session.get(
+                f"https://www.huya.com/{room_id}",
+                headers={"User-Agent": FETCH_USER_AGENT},
+                timeout=aiohttp.ClientTimeout(total=5),
+            ) as r:
+                if r.status == 200:
+                    html = await r.text(errors="ignore")
+                    m_title = re.search(r"<title>(.*?)</title>", html, re.S | re.I)
+                    if m_title:
+                        raw_t = m_title.group(1).strip()
+                        part = raw_t.split("_", 1)[0].strip()
+                        cleaned = clean_display_name(part)
+                        if cleaned and not is_numeric_label(cleaned):
+                            return True, cleaned
+                    m_intro = re.search(r'"introduction"\s*:\s*"([^"]+)"', html)
+                    if m_intro:
+                        cleaned = clean_display_name(m_intro.group(1))
+                        if cleaned and not is_numeric_label(cleaned):
+                            return True, cleaned
+    except Exception:
+        pass
+    return True, None
 
 
 async def fetch_source_text(session: aiohttp.ClientSession, source: dict[str, str]) -> list[dict[str, str]]:
@@ -285,7 +367,6 @@ async def probe_hls_playlist_and_segment(
     if not media_lines:
         return False, "Empty M3U8 playlist", 0.0, base_url
 
-    # Reject short static VOD error loops (e.g. ENDLIST with <= 3 segments)
     if "#EXT-X-ENDLIST" in playlist_text and len(media_lines) <= 3:
         return False, "Short static VOD/error loop", 0.0, base_url
 
@@ -293,7 +374,6 @@ async def probe_hls_playlist_and_segment(
     if has_fake_marker(first_entry_url):
         return False, "Fake placeholder segment URL", 0.0, first_entry_url
 
-    # Follow nested master -> variant playlist once
     if ("#EXT-X-STREAM-INF" in playlist_text or ".m3u8" in first_entry_url.lower()) and depth == 0:
         try:
             async with session.get(
@@ -319,7 +399,6 @@ async def probe_hls_playlist_and_segment(
     if len(media_lines) < 2 and "#EXT-X-ENDLIST" in playlist_text:
         return False, "Single-segment static playlist", 0.0, first_entry_url
 
-    # Benchmark actual first segment throughput to catch freezing streams
     try:
         seg_start = time.monotonic()
         async with session.get(
@@ -415,14 +494,12 @@ async def check_stream(
                 else:
                     if "text/html" in ctype or "application/json" in ctype or "text/plain" in ctype:
                         return {**item, "valid": False, "reason": f"Non-media type: {ctype}"}
-                    # Reject tiny static MP4 error files
                     if clen_raw and clen_raw.isdigit() and int(clen_raw) < 3_000_000 and ("mp4" in final_url.lower() or "video/mp4" in ctype):
                         return {**item, "valid": False, "reason": "Static short MP4 placeholder"}
 
                     if not verify_binary_media_header(first_chunk):
                         return {**item, "valid": False, "reason": "Unrecognized media container"}
 
-                    # Read up to probe_bytes to test real sustained throughput & catch startup freeze
                     dl_start = time.monotonic()
                     total_bytes = len(first_chunk)
                     while total_bytes < probe_bytes:
@@ -470,7 +547,7 @@ async def verify_with_ffprobe(
                 "-user_agent", ua,
                 "-analyzeduration", "2500000",
                 "-probesize", "1000000",
-                "-show_entries", "stream=codec_type,codec_name,width,height",
+                "-show_entries", "stream=codec_type,codec_name,width,height:format_tags=title,service_name",
                 "-of", "json",
                 url,
                 stdout=asyncio.subprocess.PIPE,
@@ -494,6 +571,11 @@ async def verify_with_ffprobe(
             ]
             if not video_streams:
                 return {**item, "valid": False, "reason": "No valid video stream"}
+
+            tags = (info.get("format") or {}).get("tags") or {}
+            meta_title = clean_display_name(str(tags.get("title") or tags.get("service_name") or ""))
+            if is_numeric_label(item["name"]) and meta_title and not is_numeric_label(meta_title):
+                return {**item, "name": meta_title}
 
             return item
         except Exception as exc:
@@ -541,9 +623,9 @@ def build_readme(config: dict[str, Any], report: dict[str, Any]) -> str:
         f"| {g['group']} | {g['count']} |" for g in report.get("top_carousel_groups", [])[:12]
     ) or "| 暂无分类 | 0 |"
 
-    return f"""# {repo} · 智能测速与多源去重轮播订阅
+    return f"""# {repo} · 每日轮播节目抓取、真实节目名解析与 Top 3 极速测速
 
-自动聚合多份公开影视/剧场/轮播源：**自动剔除纯数字无意义房间号、错误占位视频与卡顿慢流；同一节目全网多线路后台并发测速，仅保留最快的一条流输出到订阅列表**。
+每天定时聚合多份公开影视/剧场/轮播源：**自动校验播放流真实有效性并剔除错误占位视频与卡顿慢流，为仅带房间号的流自动解析真实节目名称，并按测速成绩为每个节目保留速度最快的 3 条线路**。
 
 ## 中国大陆加速订阅链接（基于 {accel}，PotPlayer / TVBox 请使用此处链接）
 
@@ -565,17 +647,17 @@ def build_readme(config: dict[str, Any], report: dict[str, Any]) -> str:
 - 每日检测报告 JSON：`{raw_base}/dist/report.json`
 - 多线路测速详情 JSON：`{raw_base}/dist/mirrors.json`
 
-## 最新智能测速与有效性统计
+## 最新每日测速与有效性统计
 
 - **最近更新时间（北京时间）**：{report['updated_at_cst']}
 - **抓取候选线路总数**：{report['total_candidates']}
 - **本次实际测速数**：{report['checked_count']}（轮播候选线路 {report['carousel_candidates']}）
-- **去重后有效轮播节目数**：{report['valid_carousel_count']}（已剔除无效/慢流 {report['invalid_carousel_count']} 条，同名合并 {report.get('merged_duplicates_count', 0)} 条）
-- **全部有效节目数**：{report['valid_all_count']}（平均响应延迟 {report['avg_latency_ms']} ms · 平均下载速度 {report.get('avg_speed_kbps', 0)} KB/s）
+- **有效轮播条数（每节目保留最快前 3 条）**：{report['valid_carousel_count']}（共 {report.get('unique_carousel_programs', 0)} 个不同节目，已剔除无效/慢流 {report['invalid_carousel_count']} 条，折叠多余重复 {report.get('merged_duplicates_count', 0)} 条）
+- **全部有效条数**：{report['valid_all_count']}（平均响应延迟 {report['avg_latency_ms']} ms · 平均下载速度 {report.get('avg_speed_kbps', 0)} KB/s）
 
 ### 有效轮播分类分布
 
-| 分类 | 有效节目数 |
+| 分类 | 有效线路数 |
 | :--- | ---: |
 {top_groups_md}
 """
@@ -592,9 +674,19 @@ async def main() -> None:
             *(fetch_source_text(session, src) for src in config["sources"])
         )
 
+        # Build cross-source room_id -> real name lookup so numeric entries inherit real titles immediately
+        room_name_map: dict[tuple[str, str], str] = {}
+        for lst in fetched_lists:
+            for item in lst:
+                if not is_numeric_label(item["name"]):
+                    plat = extract_platform_room(item["url"])
+                    if plat and plat not in room_name_map:
+                        room_name_map[plat] = item["name"]
+
         exclude_kws = config.get("exclude_keywords", [])
         carousel_kws = config.get("carousel_keywords", [])
         max_mirrors = int(config.get("max_mirrors_per_program", 8))
+        max_keep_per_program = int(config.get("max_keep_per_program", 3))
         max_other_programs = int(config.get("max_other_programs", 120))
         max_total = int(config.get("max_check_channels", 3600))
 
@@ -603,30 +695,36 @@ async def main() -> None:
         other_by_key: dict[str, list[dict[str, Any]]] = defaultdict(list)
 
         for src, lst in zip(config["sources"], fetched_lists):
-            print(f"[INFO] Source '{src.get('name')}' parsed {len(lst)} named entries")
+            print(f"[INFO] Source '{src.get('name')}' parsed {len(lst)} entries")
             for item in lst:
                 url = item["url"].strip()
                 if url in seen_urls or is_excluded(item, exclude_kws):
                     continue
                 seen_urls.add(url)
 
-                prog_key = canonical_program_key(item["name"])
-                is_carousel = is_carousel_item(item, carousel_kws)
+                # Upgrade numeric label from cross-source room map if available
+                display_name = item["name"]
+                if is_numeric_label(display_name):
+                    plat = extract_platform_room(url)
+                    if plat and plat in room_name_map:
+                        display_name = room_name_map[plat]
+
+                enriched_item = {**item, "name": display_name}
+                prog_key = canonical_program_key(display_name)
+                is_carousel = is_carousel_item(enriched_item, carousel_kws)
                 bucket = carousel_by_key if is_carousel else other_by_key
                 existing = bucket[prog_key]
 
-                # Prefer diverse hosts across mirrors for the same program
                 existing_hosts = {urlparse(x["url"]).netloc for x in existing}
                 new_host = urlparse(url).netloc
                 if len(existing) < max_mirrors:
                     if new_host not in existing_hosts or len(existing) < 4:
                         bucket[prog_key].append({
-                            **item,
+                            **enriched_item,
                             "program_key": prog_key,
                             "is_carousel": is_carousel,
                         })
 
-        # Flatten carousel mirrors first so every program's mirrors get benchmarked
         carousel_candidates = [m for mirrors in carousel_by_key.values() for m in mirrors]
         other_keys = list(other_by_key.keys())[:max_other_programs]
         other_candidates = [m for k in other_keys for m in other_by_key[k][:3]]
@@ -651,24 +749,35 @@ async def main() -> None:
             )
         )
 
-    # Automatic shared-fallback clustering detector:
-    # If >= 3 distinct programs redirect to the exact same final media URL, it's an offline/error placeholder loop.
-    target_programs: dict[str, set[str]] = defaultdict(set)
-    for r in results:
-        if r.get("valid") and r.get("final_norm"):
-            target_programs[r["final_norm"]].add(r["program_key"])
-
-    shared_fallback_urls = {
-        norm_url for norm_url, pkeys in target_programs.items() if len(pkeys) >= 3
-    }
-    if shared_fallback_urls:
-        print(f"[INFO] Detected {len(shared_fallback_urls)} shared fallback placeholder URLs: {list(shared_fallback_urls)[:5]}")
+        # Shared-fallback clustering detector
+        target_programs: dict[str, set[str]] = defaultdict(set)
         for r in results:
-            if r.get("valid") and r.get("final_norm") in shared_fallback_urls:
-                r["valid"] = False
-                r["reason"] = "Shared offline/error fallback video"
+            if r.get("valid") and r.get("final_norm"):
+                target_programs[r["final_norm"]].add(r["program_key"])
 
-    # Deep media decoder verification with ffprobe when available
+        shared_fallback_urls = {
+            norm_url for norm_url, pkeys in target_programs.items() if len(pkeys) >= 3
+        }
+        if shared_fallback_urls:
+            print(f"[INFO] Blacklisted {len(shared_fallback_urls)} shared fallback placeholder URLs")
+            for r in results:
+                if r.get("valid") and r.get("final_norm") in shared_fallback_urls:
+                    r["valid"] = False
+                    r["reason"] = "Shared offline/error fallback video"
+
+        # Resolve real room/program titles for any surviving numeric-only live rooms via platform APIs
+        for r in results:
+            if r.get("valid") and is_numeric_label(r["name"]):
+                plat = extract_platform_room(r["url"])
+                if plat:
+                    is_live, real_title = await resolve_live_room_name(session, plat[0], plat[1])
+                    if not is_live:
+                        r["valid"] = False
+                        r["reason"] = "Platform room offline"
+                    elif real_title:
+                        r["name"] = real_title
+                        r["program_key"] = canonical_program_key(real_title)
+
     ffprobe_path = shutil.which("ffprobe")
     surviving = [r for r in results if r.get("valid")]
     if ffprobe_path and surviving:
@@ -678,7 +787,7 @@ async def main() -> None:
         verified_by_url = {v["url"]: v for v in verified}
         results = [verified_by_url.get(r["url"], r) for r in results]
 
-    # Smart deduplication: for each canonical program_key, pick ONLY the single fastest mirror
+    # Select TOP 3 fastest distinct mirrors per program
     valid_carousel_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
     valid_other_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
 
@@ -692,35 +801,51 @@ async def main() -> None:
 
     valid_carousel: list[dict[str, Any]] = []
     mirrors_summary: list[dict[str, Any]] = []
+    folded_extra_count = 0
 
     for pkey, mirrors in valid_carousel_groups.items():
         ranked = sorted(
             mirrors,
             key=lambda m: (-m.get("speed_score", 0.0), m.get("latency_ms", 9999)),
         )
-        winner = dict(ranked[0])
-        winner["name"] = pick_best_display_name(ranked)
-        valid_carousel.append(winner)
+        # Keep up to max_keep_per_program (3) distinct fastest streams for this program
+        chosen: list[dict[str, Any]] = []
+        seen_final_norms: set[str] = set()
+        for m in ranked:
+            fn = m.get("final_norm") or m["url"]
+            if fn in seen_final_norms and len(chosen) >= 1:
+                continue
+            seen_final_norms.add(fn)
+            chosen.append(m)
+            if len(chosen) >= max_keep_per_program:
+                break
+
+        folded_extra_count += max(0, len(ranked) - len(chosen))
+        base_display_name = pick_best_display_name(ranked)
+        for idx, item in enumerate(chosen):
+            entry = dict(item)
+            entry["name"] = base_display_name if idx == 0 else f"{base_display_name} [线路{idx + 1}]"
+            valid_carousel.append(entry)
+
         mirrors_summary.append({
-            "program": winner["name"],
+            "program": base_display_name,
             "program_key": pkey,
-            "tested_valid_mirrors": len(ranked),
-            "selected_url": winner["url"],
-            "latency_ms": winner["latency_ms"],
-            "speed_kbps": winner["speed_kbps"],
-            "speed_score": winner["speed_score"],
-            "backups": [
+            "total_valid_mirrors": len(ranked),
+            "kept_top_mirrors": [
                 {
+                    "rank": i + 1,
                     "url": m["url"],
                     "source": m["source"],
                     "latency_ms": m["latency_ms"],
                     "speed_kbps": m["speed_kbps"],
+                    "speed_score": m["speed_score"],
                 }
-                for m in ranked[1:5]
+                for i, m in enumerate(chosen)
             ],
         })
 
-    valid_carousel.sort(key=lambda x: (x["group"], -x.get("speed_score", 0.0), x["name"]))
+    # Keep programs grouped together (top 1,2,3 of the same program stay adjacent, fastest first)
+    valid_carousel.sort(key=lambda x: (x["group"], canonical_program_key(x["name"]), -x.get("speed_score", 0.0)))
 
     valid_other: list[dict[str, Any]] = []
     for pkey, mirrors in valid_other_groups.items():
@@ -730,16 +855,17 @@ async def main() -> None:
             mirrors,
             key=lambda m: (-m.get("speed_score", 0.0), m.get("latency_ms", 9999)),
         )
-        winner = dict(ranked[0])
-        winner["name"] = pick_best_display_name(ranked)
-        valid_other.append(winner)
+        base_display_name = pick_best_display_name(ranked)
+        for idx, item in enumerate(ranked[:max_keep_per_program]):
+            entry = dict(item)
+            entry["name"] = base_display_name if idx == 0 else f"{base_display_name} [线路{idx + 1}]"
+            valid_other.append(entry)
 
-    valid_other.sort(key=lambda x: (x["group"], -x.get("speed_score", 0.0), x["name"]))
+    valid_other.sort(key=lambda x: (x["group"], canonical_program_key(x["name"]), -x.get("speed_score", 0.0)))
     valid_all = valid_carousel + valid_other
 
     invalid_carousel = [r for r in results if not r.get("valid") and r["is_carousel"]]
     invalid_all = [r for r in results if not r.get("valid")]
-    merged_duplicates_count = sum(max(0, len(ms) - 1) for ms in valid_carousel_groups.values())
 
     write_m3u(DIST_DIR / "lunbo.m3u", valid_carousel)
     write_txt(DIST_DIR / "lunbo.txt", valid_carousel)
@@ -775,9 +901,10 @@ async def main() -> None:
         "total_candidates": len(seen_urls),
         "checked_count": len(results),
         "carousel_candidates": len([r for r in results if r["is_carousel"]]),
+        "unique_carousel_programs": len(valid_carousel_groups),
         "valid_carousel_count": len(valid_carousel),
         "invalid_carousel_count": len(invalid_carousel),
-        "merged_duplicates_count": merged_duplicates_count,
+        "merged_duplicates_count": folded_extra_count,
         "valid_all_count": len(valid_all),
         "invalid_all_count": len(invalid_all),
         "avg_latency_ms": avg_latency,
@@ -799,7 +926,7 @@ async def main() -> None:
     )
     (DIST_DIR / "mirrors.json").write_text(
         json.dumps(
-            sorted(mirrors_summary, key=lambda x: -x["speed_score"]),
+            sorted(mirrors_summary, key=lambda x: -len(x["kept_top_mirrors"])),
             ensure_ascii=False,
             indent=2,
         ) + "\n",
@@ -808,7 +935,7 @@ async def main() -> None:
     README_FILE.write_text(build_readme(config, report), encoding="utf-8")
 
     print(
-        f"[DONE] Valid carousel programs={len(valid_carousel)} (merged duplicates={merged_duplicates_count}, invalid/slow={len(invalid_carousel)}), avg_ttfb={avg_latency}ms, avg_speed={avg_speed_kbps}KB/s"
+        f"[DONE] Kept {len(valid_carousel)} top-3 carousel streams across {len(valid_carousel_groups)} programs (invalid/slow={len(invalid_carousel)}), avg_ttfb={avg_latency}ms, avg_speed={avg_speed_kbps}KB/s"
     )
 
 

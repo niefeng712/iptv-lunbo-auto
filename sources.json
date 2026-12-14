@@ -4,6 +4,7 @@
   "repo_name": "iptv-lunbo-auto",
   "max_check_channels": 3600,
   "max_mirrors_per_program": 8,
+  "max_keep_per_program": 3,
   "max_other_programs": 120,
   "timeout_seconds": 5,
   "max_ttfb_ms": 2200,

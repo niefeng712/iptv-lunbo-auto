@@ -2,7 +2,7 @@ name: Daily Carousel Fetch & Validate
 
 on:
   schedule:
-    - cron: '0 */4 * * *'
+    - cron: '0 20 * * *'
   workflow_dispatch:
 
 permissions:
@@ -26,7 +26,7 @@ jobs:
           sudo apt-get install -y -qq --no-install-recommends ffmpeg
           pip install -q aiohttp
 
-      - name: Fetch, benchmark, and deduplicate carousel streams
+      - name: Fetch, validate, resolve real titles, and keep top 3 fastest streams
         run: python scripts/fetch_and_check.py
 
       - name: Commit updated playlists and report
@@ -35,7 +35,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add dist/ README.md
           if ! git diff --cached --quiet; then
-            git commit -m "chore: update fastest verified carousel playlists ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git commit -m "chore: update top-3 fastest verified carousel playlists ($(date -u +'%Y-%m-%d'))"
             git push
           else
             echo "No playlist changes detected."
