@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# TEMPLATE_VERSION: 4
-"""Daily IPTV & Carousel (轮播) scraper: real room-title resolution, sustained 3.5s ffmpeg playback verification, canonical category sorting, and top-3 fastest mirror selection per program."""
+# TEMPLATE_VERSION: 5
+"""Daily IPTV & Carousel (轮播) scraper: MultiLive Douyu/Huya integration, FLV H.264/HEVC CodecID=12 filter, real-time -re 4.5s ffmpeg verification, strict TV-vs-Carousel separation, and top-3 fastest mirror selection."""
 
 import asyncio
 import html
@@ -67,11 +67,43 @@ GROUP_ORDER = {
     "电视剧轮播": 2,
     "经典剧场": 3,
     "少儿动漫": 4,
-    "纪录片": 5,
-    "历年春晚": 6,
-    "音乐与曲艺": 7,
-    "综合轮播": 8,
+    "历年春晚": 5,
+    "相声小品与音乐": 6,
+    "综合轮播": 7,
 }
+
+TV_GROUP_ORDER = {
+    "央视频道": 1,
+    "卫视频道": 2,
+    "影视与特色台": 3,
+    "港澳台频道": 4,
+    "地方台频道": 5,
+}
+
+MULTILIVE_CAROUSEL_GROUPS = {"一起看", "互动点播", "原创", "原创ip", "人文社科"}
+MULTILIVE_NOISE_KEYWORDS = (
+    "王者荣耀", "和平精英", "英雄联盟", "第五人格", "三角洲", "绝地求生",
+    "穿越火线", "魔兽世界", "炉石传说", "原神", "无畏契约", "陪玩",
+    "交友", "颜值", "星秀", "连麦", "上分", "代练", "排位", "带粉", "吃鸡",
+)
+
+CAROUSEL_PLATFORM_HINTS = (
+    "huya", "douyu", "yy/", "yy.com", "bilibili", "astar.cc.cd",
+    "metshop", "ottiptv", "goodiptv",
+)
+
+BROADCAST_TV_KEYWORDS = (
+    "cctv", "cgtn", "卫视", "chc", "东森", "纬来", "龙华", "天映",
+    "凤凰", "星空", "美亚", "tvbs", "tvbj2", "tvbplus", "翡翠", "明珠",
+    "中视", "华视", "民视", "公视", "台视", "三立", "年代",
+    "discovery", "国家地理", "动物星球", "动物世界", "rt doc", "rt documentary",
+    "卡酷", "金鹰卡通", "炫动", "优漫", "嘉佳",
+    "少儿科教", "少儿家庭", "内蒙少儿", "浙江少儿", "深圳少儿", "江西少儿", "河北少儿",
+    "之江纪录", "南宁影视", "东丰", "九台", "双辽", "吉林", "长春", "四平",
+    "通化", "白山", "松原", "白城", "延边", "福建", "广东", "广西",
+    "安徽", "四川", "江苏", "浙江", "山西", "河北", "河南", "湖南", "湖北",
+    "山东", "辽宁", "黑龙江", "新疆", "内蒙古", "新闻综合", "都市生活", "公共频道",
+)
 
 
 def clean_display_name(raw_name: str) -> str:
@@ -129,22 +161,61 @@ def canonical_program_key(name: str) -> str:
     return s or name.lower()
 
 
+def is_broadcast_tv_channel(name: str, raw_group: str, url: str) -> bool:
+    u_low = url.lower()
+    if any(p in u_low for p in CAROUSEL_PLATFORM_HINTS):
+        return False
+    n_low = name.lower()
+    g_low = raw_group.lower()
+    if any(k in n_low or k in g_low for k in ("轮播", "一起看", "春晚", "点播", "newtv", "ihot", "cibn", "重温经典", "怀旧剧场", "第一剧场", "风云剧场", "欢笑剧场", "都市剧场")):
+        return False
+    if re.search(r"\b4k\b|\b8k\b", n_low) and not any(k in n_low for k in ("电影", "影院", "春晚")):
+        return True
+    return any(k in n_low or k in g_low for k in BROADCAST_TV_KEYWORDS)
+
+
+def normalize_tv_group(name: str, raw_group: str) -> str:
+    n = name.lower()
+    g = raw_group.lower()
+    if any(k in n for k in ("chc", "东森", "龙华", "天映", "凤凰电影", "星空", "美亚", "卡酷", "金鹰卡通", "炫动", "优漫", "嘉佳", "少儿", "纪录", "记录", "discovery", "动物", "rt doc", "cctv6", "cctv8", "cctv9", "cctv14", "cctv音乐", "cctv戏曲")) or "4k" in n or "8k" in n or "4k" in g:
+        if any(k in n for k in ("东森", "龙华", "天映", "凤凰", "tvb", "翡翠", "明珠", "中视", "华视", "民视", "公视", "台视", "三立", "年代")):
+            return "港澳台频道"
+        return "影视与特色台"
+    if any(k in n or k in g for k in ("tvb", "翡翠", "明珠", "凤凰", "港澳台", "中视", "华视", "民视", "公视", "台视", "三立", "年代")):
+        return "港澳台频道"
+    if "cctv" in n or "cgtn" in n or "央视" in g:
+        return "央视频道"
+    if "卫视" in n or "卫视" in g:
+        return "卫视频道"
+    return "地方台频道"
+
+
 def normalize_carousel_group(name: str, raw_group: str) -> str:
     n = name.lower()
     g = raw_group.lower()
     if "春晚" in n or "春晚" in g:
         return "历年春晚"
-    if any(k in n or k in g for k in ("少儿", "儿童", "动画", "动漫", "卡酷", "哆啦", "喜羊羊", "小当家", "猫和老鼠", "圣斗士", "七龙珠", "蜡笔小新", "柯南", "海贼", "火影")):
+    if any(k in n or k in g for k in ("少儿", "儿童", "动画", "动漫", "二次元", "哆啦", "喜羊羊", "小当家", "灌篮高手", "猫和老鼠", "圣斗士", "七龙珠", "蜡笔小新", "柯南", "海贼", "火影")):
         return "少儿动漫"
-    if any(k in n or k in g for k in ("纪录", "记录", "求索", "纪实")):
-        return "纪录片"
-    if any(k in n or k in g for k in ("音乐", "mtv", "老歌", "相声", "小品", "戏剧", "戏曲", "曲艺")):
-        return "音乐与曲艺"
-    if any(k in n or k in g for k in ("剧场", "重温经典", "newtv", "ihot", "cibn", "付费")):
+    if any(k in n or k in g for k in ("音乐", "mtv", "mv", "老歌", "点歌", "相声", "小品", "戏剧", "戏曲", "曲艺", "梨园")):
+        return "相声小品与音乐"
+    if any(k in n or k in g for k in ("剧场", "重温经典", "newtv", "ihot", "cibn")):
         return "经典剧场"
-    if any(k in n or k in g for k in ("电视剧", "剧集", "埋堆堆", "港剧", "倚天", "创世纪", "大时代", "寻秦记", "封神", "射雕", "鹿鼎记", "陀枪", "鉴证", "金枝", "法政", "洗冤", "妙手", "大唐", "刑事侦缉", "无心法师", "楚汉")):
+    if any(k in n or k in g for k in (
+        "电视剧", "剧集", "埋堆堆", "港剧", "倚天", "创世纪", "大时代", "寻秦记",
+        "封神", "射雕", "鹿鼎记", "陀枪", "鉴证", "金枝", "法政", "洗冤", "妙手",
+        "大唐", "刑事侦缉", "无心法师", "楚汉", "天龙八部", "神雕侠侣", "新白娘子",
+        "少年包青天", "扫黄先锋", "三国", "西游记", "水浒传", "士兵突击", "闯关东",
+        "与凤行", "仙剑", "唐诡", "上海滩", "乌龙闯情关", "燕双鹰", "四合院", "葛二蛋",
+        "雍正", "火蓝刀锋", "鹊刀门", "范闲", "你是我的荣耀",
+    )):
         return "电视剧轮播"
-    if any(k in n or k in g for k in ("电影", "影院", "大片", "解说", "虎牙", "斗鱼", "yy", "点播", "天使", "周星驰", "刘德华", "成龙", "林正英", "李连杰", "甄子丹", "周润发", "吴孟达", "沈腾", "洪金宝", "梁家辉", "古天乐", "王晶", "黄渤", "功夫", "科幻", "动作", "喜剧", "战争", "谍战", "枪战", "怪兽", "武侠", "强森", "漫威")):
+    if any(k in n or k in g for k in (
+        "电影", "影院", "大片", "解说", "点播", "天使", "八点档", "周星驰", "刘德华",
+        "成龙", "林正英", "李连杰", "甄子丹", "周润发", "吴孟达", "沈腾", "洪金宝",
+        "梁家辉", "古天乐", "王晶", "黄渤", "功夫", "科幻", "动作", "喜剧", "战争",
+        "谍战", "枪战", "怪兽", "武侠", "强森", "漫威", "丧尸", "倩女幽魂",
+    )):
         return "电影轮播"
     return "综合轮播"
 
@@ -153,7 +224,6 @@ def program_sort_key(item: dict[str, Any]) -> tuple[int, int, str, int, float]:
     group = item["group"]
     group_pri = GROUP_ORDER.get(group, 99)
     pkey = item.get("program_key") or canonical_program_key(item["name"])
-    # For 历年春晚, sort chronologically by 4-digit year (1983 -> 1984 -> ... -> 2025)
     year_num = 9999
     if group == "历年春晚":
         m = re.search(r"(19\d{2}|20\d{2})", item["name"])
@@ -161,6 +231,16 @@ def program_sort_key(item: dict[str, Any]) -> tuple[int, int, str, int, float]:
             year_num = int(m.group(1))
     route_rank = int(item.get("route_rank") or 1)
     return (group_pri, year_num, pkey, route_rank, -float(item.get("speed_score") or 0.0))
+
+
+def tv_sort_key(item: dict[str, Any]) -> tuple[int, int, str, int]:
+    group = item["group"]
+    group_pri = TV_GROUP_ORDER.get(group, 99)
+    m_cctv = re.search(r"cctv[^\d]*(\d+)", item["name"], re.I)
+    cctv_num = int(m_cctv.group(1)) if m_cctv else 999
+    pkey = item.get("program_key") or canonical_program_key(item["name"])
+    route_rank = int(item.get("route_rank") or 1)
+    return (group_pri, cctv_num, pkey, route_rank)
 
 
 def pick_best_display_name(items: list[dict[str, Any]]) -> str:
@@ -293,11 +373,13 @@ def is_excluded(item: dict[str, str], exclude_keywords: list[str]) -> bool:
 
 
 def is_carousel_item(item: dict[str, str], carousel_keywords: list[str]) -> bool:
+    if is_broadcast_tv_channel(item["name"], item["group"], item["url"]):
+        return False
     haystack = f"{item['group']} {item['name']}".lower()
     if any(kw.lower() in haystack for kw in carousel_keywords):
         return True
     url_lower = item["url"].lower()
-    return any(p in url_lower for p in ("huya", "douyu", "yy/", "lunbo", "movie", "cinema", "juchang"))
+    return any(p in url_lower for p in CAROUSEL_PLATFORM_HINTS + ("lunbo", "movie", "cinema", "juchang"))
 
 
 def verify_binary_media_header(chunk: bytes) -> bool:
@@ -314,6 +396,40 @@ def verify_binary_media_header(chunk: bytes) -> bool:
         return False
     non_ascii = sum(1 for b in printable_sample if b < 9 or b > 126)
     return non_ascii >= 16
+
+
+def inspect_flv_codecs(buf: bytes) -> tuple[bool, str]:
+    """Reject audio-only FLV streams and non-standard CodecID=12 HEVC-in-FLV that give black screen in PotPlayer."""
+    if not buf.startswith(b"FLV\x01"):
+        return True, "ok"
+    pos = 9
+    video_tags = 0
+    keyframes = 0
+    vcodecs: set[int] = set()
+    while pos + 15 <= len(buf):
+        pos += 4
+        if pos + 11 > len(buf):
+            break
+        tag_type = buf[pos]
+        data_size = int.from_bytes(buf[pos + 1 : pos + 4], "big")
+        pos += 11
+        if pos + data_size > len(buf):
+            break
+        if tag_type == 9 and data_size > 0:
+            video_tags += 1
+            frame_type = (buf[pos] >> 4) & 0x0F
+            codec_id = buf[pos] & 0x0F
+            vcodecs.add(codec_id)
+            if frame_type == 1:
+                keyframes += 1
+        pos += data_size
+    if video_tags == 0:
+        return False, "Audio-only FLV (no video track)"
+    if keyframes == 0:
+        return False, "No FLV video keyframes in buffer"
+    if 12 in vcodecs and 7 not in vcodecs:
+        return False, "Non-standard FLV HEVC (CodecID=12, black screen on PotPlayer)"
+    return True, "ok"
 
 
 async def resolve_live_room_name(
@@ -543,23 +659,38 @@ async def check_stream(
                     if not verify_binary_media_header(first_chunk):
                         return {**item, "valid": False, "reason": "Unrecognized media container"}
 
-                    dl_start = time.monotonic()
-                    total_bytes = len(first_chunk)
-                    while total_bytes < probe_bytes:
+                    probe_buf = bytearray(first_chunk)
+                    burst_start = time.monotonic()
+                    while len(probe_buf) < probe_bytes:
                         piece = await resp.content.read(32768)
                         if not piece:
                             break
-                        total_bytes += len(piece)
-                        if time.monotonic() - dl_start > 2.8:
+                        probe_buf.extend(piece)
+                        if time.monotonic() - burst_start > 2.2:
                             break
 
-                    dl_elapsed = max(0.02, time.monotonic() - dl_start)
-                    if total_bytes < 40960:
+                    if len(probe_buf) < 40960:
                         return {**item, "valid": False, "reason": "Stalled after initial header"}
 
-                    dl_kbps = round((total_bytes / 1024.0) / dl_elapsed, 1)
-                    if dl_kbps < min_speed_kbps:
-                        return {**item, "valid": False, "reason": f"Slow stream ({int(dl_kbps)} KB/s)"}
+                    flv_ok, flv_reason = inspect_flv_codecs(bytes(probe_buf))
+                    if not flv_ok:
+                        return {**item, "valid": False, "reason": flv_reason}
+
+                    # Measure real steady-state download AFTER the initial GOP burst
+                    steady_start = time.monotonic()
+                    steady_bytes = 0
+                    while time.monotonic() - steady_start < 1.5 and steady_bytes < 524288:
+                        piece = await resp.content.read(32768)
+                        if not piece:
+                            break
+                        steady_bytes += len(piece)
+
+                    steady_elapsed = max(0.05, time.monotonic() - steady_start)
+                    steady_kbps = round((steady_bytes / 1024.0) / steady_elapsed, 1)
+                    if steady_bytes < 49152 or steady_kbps < min_speed_kbps:
+                        return {**item, "valid": False, "reason": f"Post-burst stall or slow steady rate ({int(steady_kbps)} KB/s)"}
+
+                    dl_kbps = steady_kbps
                     final_norm = normalize_final_url(final_url)
 
                 return {
@@ -578,7 +709,7 @@ async def verify_sustained_playback(
     semaphore: asyncio.Semaphore,
     item: dict[str, Any],
 ) -> dict[str, Any]:
-    """Play and decode 3.5 full seconds of real video frames with ffmpeg to eliminate streams that freeze after 2-3s."""
+    """Run real-time (-re) 4.5-second continuous ffmpeg decode to eliminate streams that buffer at 0% after 1-2s or lack video."""
     url = item["url"]
     ua = item.get("ua") or PLAYER_USER_AGENT
     async with semaphore:
@@ -590,20 +721,21 @@ async def verify_sustained_playback(
                 "-nostats",
                 "-progress", "pipe:1",
                 "-user_agent", ua,
-                "-rw_timeout", "4000000",
+                "-rw_timeout", "5000000",
+                "-re",
                 "-i", url,
-                "-t", "3.5",
+                "-t", "4.5",
                 "-f", "null",
                 "-",
                 stdout=asyncio.subprocess.PIPE,
                 stderr=asyncio.subprocess.PIPE,
             )
             try:
-                stdout, _ = await asyncio.wait_for(proc.communicate(), timeout=9.0)
+                stdout, _ = await asyncio.wait_for(proc.communicate(), timeout=11.0)
             except asyncio.TimeoutError:
                 proc.kill()
                 await proc.wait()
-                return {**item, "valid": False, "reason": "Stalled during 3.5s playback"}
+                return {**item, "valid": False, "reason": "Stalled during 4.5s real-time playback"}
 
             elapsed = max(0.1, time.monotonic() - started)
             if proc.returncode != 0:
@@ -625,22 +757,23 @@ async def verify_sustained_playback(
                         pass
 
             decoded_sec = out_us / 1_000_000.0
-            if decoded_sec < 3.0 or frames < 35:
-                return {**item, "valid": False, "reason": f"Short/frozen playback ({decoded_sec:.1f}s, {frames} frames)"}
+            if decoded_sec < 3.8 or frames < 65:
+                return {**item, "valid": False, "reason": f"Short/no-video playback ({decoded_sec:.1f}s, {frames} frames)"}
 
-            # Combine proven continuous decode speed with initial TTFB & bandwidth
             play_ratio = decoded_sec / elapsed
-            if play_ratio < 0.4:
-                return {**item, "valid": False, "reason": f"Playback too slow ({play_ratio:.2f}x)"}
+            if play_ratio < 0.72:
+                return {**item, "valid": False, "reason": f"Real-time buffering stall ({play_ratio:.2f}x)"}
 
             dl_kbps = float(item.get("speed_kbps") or 0.0)
             ttfb_ms = int(item.get("latency_ms") or 1000)
             redirects = int(item.get("redirects") or 0)
+            proxy_penalty = 4.0 if "ottiptv.cc" in url.lower() else 0.0
             speed_score = round(
-                (play_ratio * 25.0)
-                + (min(dl_kbps, 6000.0) / 120.0)
+                (play_ratio * 30.0)
+                + (min(dl_kbps, 6000.0) / 100.0)
                 + (1500.0 / max(ttfb_ms, 80))
-                - (redirects * 1.5),
+                - (redirects * 1.5)
+                - proxy_penalty,
                 2,
             )
             return {
@@ -696,7 +829,7 @@ def build_readme(config: dict[str, Any], report: dict[str, Any]) -> str:
 
     return f"""# {repo} · 每日轮播节目连续播放实测与 Top 3 极速选优
 
-每天定时抓取多份公开影视/剧场/轮播源：**优先通过 ffmpeg 连续解码 3.5 秒实测不卡顿（剔除只播 2–3 秒就卡住的伪快流与报错占位视频），自动解析纯数字房间真实节目名，规范合并同类别节目顺序（历年春晚连续按年份排列），并为每个节目保留最稳最快的 3 条线路**。
+每天定时抓取多份公开影视/剧场/斗鱼/虎牙轮播源：**剔除仅声音无画面（非标 FLV-HEVC）与播几秒即缓冲的伪快流（ffmpeg `-re` 4.5 秒实时连续解码 + 突发缓存后稳态测速），严格分离电视台与轮播并按类型规范排序（历年春晚按年份升序），每个节目保留最稳最快的 3 条线路**。
 
 ## 中国大陆加速订阅链接（基于 {accel}，PotPlayer / TVBox 请使用此处链接）
 
@@ -766,6 +899,7 @@ async def main() -> None:
 
         for src, lst in zip(config["sources"], fetched_lists):
             print(f"[INFO] Source '{src.get('name')}' parsed {len(lst)} entries")
+            is_multilive_carousel = src.get("filter_mode") == "multilive_carousel"
             for item in lst:
                 url = item["url"].strip()
                 if url in seen_urls or is_excluded(item, exclude_kws):
@@ -778,11 +912,28 @@ async def main() -> None:
                     if plat and plat in room_name_map:
                         display_name = room_name_map[plat]
 
+                if is_multilive_carousel:
+                    g_low = item["group"].lower()
+                    n_low = display_name.lower()
+                    if any(nk in n_low for nk in MULTILIVE_NOISE_KEYWORDS):
+                        continue
+                    in_carousel_group = g_low in MULTILIVE_CAROUSEL_GROUPS
+                    has_carousel_hint = any(
+                        kw in n_low
+                        for kw in (
+                            "一起看", "点播", "天使", "电影", "影视", "剧场", "剧集",
+                            "电视剧", "动漫", "动画", "怀旧", "经典", "港剧", "武侠",
+                            "科幻", "纪录", "春晚", "相声", "小品", "点歌", "mv",
+                        )
+                    )
+                    if not (in_carousel_group or has_carousel_hint):
+                        continue
+
                 is_carousel = is_carousel_item({**item, "name": display_name}, carousel_kws)
                 norm_group = (
                     normalize_carousel_group(display_name, item["group"])
                     if is_carousel
-                    else item["group"]
+                    else normalize_tv_group(display_name, item["group"])
                 )
                 enriched_item = {**item, "name": display_name, "group": norm_group}
                 prog_key = canonical_program_key(display_name)
@@ -792,7 +943,7 @@ async def main() -> None:
                 existing_hosts = {urlparse(x["url"]).netloc for x in existing}
                 new_host = urlparse(url).netloc
                 if len(existing) < max_mirrors:
-                    if new_host not in existing_hosts or len(existing) < 4:
+                    if new_host not in existing_hosts or len(existing) < 5:
                         bucket[prog_key].append({
                             **enriched_item,
                             "program_key": prog_key,
@@ -801,11 +952,11 @@ async def main() -> None:
 
         carousel_candidates = [m for mirrors in carousel_by_key.values() for m in mirrors]
         other_keys = list(other_by_key.keys())[:max_other_programs]
-        other_candidates = [m for k in other_keys for m in other_by_key[k][:3]]
+        other_candidates = [m for k in other_keys for m in other_by_key[k][:4]]
 
         candidates = (carousel_candidates + other_candidates)[:max_total]
         print(
-            f"[INFO] Distinct carousel programs={len(carousel_by_key)}, total mirror checks={len(candidates)}"
+            f"[INFO] Distinct carousel programs={len(carousel_by_key)}, distinct TV channels={len(other_keys)}, total checks={len(candidates)}"
         )
 
         semaphore = asyncio.Semaphore(int(config.get("concurrency", 75)))
@@ -943,7 +1094,7 @@ async def main() -> None:
             key=lambda m: (-m.get("speed_score", 0.0), m.get("latency_ms", 9999)),
         )
         base_display_name = pick_best_display_name(ranked)
-        unified_group = ranked[0]["group"]
+        unified_group = normalize_tv_group(base_display_name, ranked[0]["group"])
         for idx, item in enumerate(ranked[:max_keep_per_program]):
             entry = dict(item)
             entry["group"] = unified_group
@@ -951,8 +1102,10 @@ async def main() -> None:
             entry["name"] = base_display_name if idx == 0 else f"{base_display_name} [线路{idx + 1}]"
             valid_other.append(entry)
 
-    valid_other.sort(key=lambda x: (x["group"], x.get("program_key") or "", int(x.get("route_rank") or 1)))
-    valid_all = valid_carousel + valid_other
+    # Keep all Broadcast TV channels grouped together first (央视频道 -> 卫视频道 -> 影视与特色台 -> 港澳台频道 -> 地方台频道),
+    # followed immediately by all pure Carousel channels grouped together by type.
+    valid_other.sort(key=tv_sort_key)
+    valid_all = valid_other + valid_carousel
 
     invalid_carousel = [r for r in results if not r.get("valid") and r["is_carousel"]]
     invalid_all = [r for r in results if not r.get("valid")]

@@ -26,7 +26,7 @@ jobs:
           sudo apt-get install -y -qq --no-install-recommends ffmpeg
           pip install -q aiohttp
 
-      - name: Fetch, run 3.5s continuous playback check, normalize sorting, and keep top 3 fastest streams
+      - name: Fetch, verify real-time 4.5s H.264 playback, separate TV vs Carousel, and keep top 3 streams
         run: python scripts/fetch_and_check.py
 
       - name: Commit updated playlists and report
@@ -35,7 +35,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add dist/ README.md
           if ! git diff --cached --quiet; then
-            git commit -m "chore: update continuous-play verified carousel playlists ($(date -u +'%Y-%m-%d'))"
+            git commit -m "chore: update real-time verified carousel playlists ($(date -u +'%Y-%m-%d'))"
             git push
           else
             echo "No playlist changes detected."
