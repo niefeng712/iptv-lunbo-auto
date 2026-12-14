@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-# TEMPLATE_VERSION: 3
-"""Daily IPTV & Carousel (轮播) scraper: real room-title resolution, anti-freeze validation, fake-stream filtering, and top-3 fastest mirror selection per program."""
+# TEMPLATE_VERSION: 4
+"""Daily IPTV & Carousel (轮播) scraper: real room-title resolution, sustained 3.5s ffmpeg playback verification, canonical category sorting, and top-3 fastest mirror selection per program."""
 
 import asyncio
+import html
 import json
 import re
 import shutil
@@ -61,9 +62,21 @@ PROGRAM_ALIASES = {
     "cctv8": "cctv8",
 }
 
+GROUP_ORDER = {
+    "电影轮播": 1,
+    "电视剧轮播": 2,
+    "经典剧场": 3,
+    "少儿动漫": 4,
+    "纪录片": 5,
+    "历年春晚": 6,
+    "音乐与曲艺": 7,
+    "综合轮播": 8,
+}
+
 
 def clean_display_name(raw_name: str) -> str:
-    s = EMOJI_RE.sub("", raw_name).strip()
+    s = html.unescape(raw_name)
+    s = EMOJI_RE.sub("", s).strip()
     s = re.sub(r"\s+", " ", s).strip(" -|•·_")
     return s
 
@@ -95,11 +108,10 @@ def extract_platform_room(url: str) -> tuple[str, str] | None:
 def canonical_program_key(name: str) -> str:
     s = EMOJI_RE.sub("", name).lower().strip()
     s = BRACKET_TAG_RE.sub("", s)
-    # Normalize "1987年春晚" <-> "春晚1987"
     chunwan_match = re.match(r"^(\d{4})年?春晚.*$", s)
     if chunwan_match:
         s = f"春晚{chunwan_match.group(1)}"
-    s = re.sub(r"^(?:cctv-?(?=[^\d])|newtv-?|ihot-?|cibn-?|咪咕-?)", "", s)
+    s = re.sub(r"^(?:cctv-?(?=[^\d])|newtv-?|ihot-?|cibn-?|咪咕-?|虎牙-?|斗鱼-?)", "", s)
     for _ in range(2):
         s = re.sub(
             r"(?:超清|高清|蓝光|标清|4k|8k|1080p|720p|fhd|uhd|hevc|h265|h264|hdr|hd|sd|备用\d*|备\d*|线路\d*|频道|轮播|影视|合集|专场|剧场版)$",
@@ -115,6 +127,40 @@ def canonical_program_key(name: str) -> str:
     s = re.sub(r"[\s\-_·•/\\|:：,，.。!！?？]+", "", s)
     s = PROGRAM_ALIASES.get(s, s)
     return s or name.lower()
+
+
+def normalize_carousel_group(name: str, raw_group: str) -> str:
+    n = name.lower()
+    g = raw_group.lower()
+    if "春晚" in n or "春晚" in g:
+        return "历年春晚"
+    if any(k in n or k in g for k in ("少儿", "儿童", "动画", "动漫", "卡酷", "哆啦", "喜羊羊", "小当家", "猫和老鼠", "圣斗士", "七龙珠", "蜡笔小新", "柯南", "海贼", "火影")):
+        return "少儿动漫"
+    if any(k in n or k in g for k in ("纪录", "记录", "求索", "纪实")):
+        return "纪录片"
+    if any(k in n or k in g for k in ("音乐", "mtv", "老歌", "相声", "小品", "戏剧", "戏曲", "曲艺")):
+        return "音乐与曲艺"
+    if any(k in n or k in g for k in ("剧场", "重温经典", "newtv", "ihot", "cibn", "付费")):
+        return "经典剧场"
+    if any(k in n or k in g for k in ("电视剧", "剧集", "埋堆堆", "港剧", "倚天", "创世纪", "大时代", "寻秦记", "封神", "射雕", "鹿鼎记", "陀枪", "鉴证", "金枝", "法政", "洗冤", "妙手", "大唐", "刑事侦缉", "无心法师", "楚汉")):
+        return "电视剧轮播"
+    if any(k in n or k in g for k in ("电影", "影院", "大片", "解说", "虎牙", "斗鱼", "yy", "点播", "天使", "周星驰", "刘德华", "成龙", "林正英", "李连杰", "甄子丹", "周润发", "吴孟达", "沈腾", "洪金宝", "梁家辉", "古天乐", "王晶", "黄渤", "功夫", "科幻", "动作", "喜剧", "战争", "谍战", "枪战", "怪兽", "武侠", "强森", "漫威")):
+        return "电影轮播"
+    return "综合轮播"
+
+
+def program_sort_key(item: dict[str, Any]) -> tuple[int, int, str, int, float]:
+    group = item["group"]
+    group_pri = GROUP_ORDER.get(group, 99)
+    pkey = item.get("program_key") or canonical_program_key(item["name"])
+    # For 历年春晚, sort chronologically by 4-digit year (1983 -> 1984 -> ... -> 2025)
+    year_num = 9999
+    if group == "历年春晚":
+        m = re.search(r"(19\d{2}|20\d{2})", item["name"])
+        if m:
+            year_num = int(m.group(1))
+    route_rank = int(item.get("route_rank") or 1)
+    return (group_pri, year_num, pkey, route_rank, -float(item.get("speed_score") or 0.0))
 
 
 def pick_best_display_name(items: list[dict[str, Any]]) -> str:
@@ -155,7 +201,7 @@ def parse_m3u(raw: str, source_name: str) -> list[dict[str, str]]:
             if ln.startswith("#"):
                 continue
             if ln.startswith("http://") or ln.startswith("https://"):
-                stream_url = ln.split()[0].split("$", 1)[0].strip()
+                stream_url = html.unescape(ln.split()[0].split("$", 1)[0].strip())
                 break
 
         if not stream_url:
@@ -168,7 +214,7 @@ def parse_m3u(raw: str, source_name: str) -> list[dict[str, str]]:
                 tail = header_line[comma_idx + 1 :]
                 url_match = re.search(r"(https?://[^\s#<>\'$]+?)\s*$", tail)
                 if url_match:
-                    stream_url = url_match.group(1).strip()
+                    stream_url = html.unescape(url_match.group(1).strip())
                     header_line = header_line[: comma_idx + 1] + tail[: url_match.start()].strip()
 
         if not stream_url:
@@ -184,7 +230,6 @@ def parse_m3u(raw: str, source_name: str) -> list[dict[str, str]]:
         title = header_line[comma_idx + 1 :].strip() if comma_idx != -1 else ""
         attrs = dict(EXTINF_ATTR_RE.findall(attr_part))
 
-        # Prefer real non-numeric name, but keep pure-numeric entries so room titles can be resolved later
         cleaned_candidates = [
             clean_display_name(c)
             for c in (title, attrs.get("tvg-name", ""), attrs.get("tvg-id", ""))
@@ -196,7 +241,7 @@ def parse_m3u(raw: str, source_name: str) -> list[dict[str, str]]:
         name = non_num[0] if non_num else cleaned_candidates[0]
 
         group = clean_display_name(attrs.get("group-title") or "综合频道") or "综合频道"
-        logo = (attrs.get("tvg-logo") or "").strip()
+        logo = html.unescape((attrs.get("tvg-logo") or "").strip())
         ua = (attrs.get("http-user-agent") or "").strip()
 
         items.append({
@@ -227,7 +272,7 @@ def parse_txt(raw: str, source_name: str) -> list[dict[str, str]]:
             if is_maintenance_name(name):
                 continue
             for part in raw_urls.split("#"):
-                url = part.split("$", 1)[0].strip()
+                url = html.unescape(part.split("$", 1)[0].strip())
                 if url.startswith("http://") or url.startswith("https://"):
                     items.append({
                         "name": name,
@@ -252,7 +297,7 @@ def is_carousel_item(item: dict[str, str], carousel_keywords: list[str]) -> bool
     if any(kw.lower() in haystack for kw in carousel_keywords):
         return True
     url_lower = item["url"].lower()
-    return any(p in url_lower for p in ("huya", "douyu", "lunbo", "movie", "cinema", "juchang"))
+    return any(p in url_lower for p in ("huya", "douyu", "yy/", "lunbo", "movie", "cinema", "juchang"))
 
 
 def verify_binary_media_header(chunk: bytes) -> bool:
@@ -276,7 +321,6 @@ async def resolve_live_room_name(
     platform: str,
     room_id: str,
 ) -> tuple[bool, str | None]:
-    """Resolve real program/room title for numeric-only live rooms and verify online status."""
     try:
         if platform == "douyu":
             async with session.get(
@@ -313,15 +357,14 @@ async def resolve_live_room_name(
                 timeout=aiohttp.ClientTimeout(total=5),
             ) as r:
                 if r.status == 200:
-                    html = await r.text(errors="ignore")
-                    m_title = re.search(r"<title>(.*?)</title>", html, re.S | re.I)
+                    html_txt = await r.text(errors="ignore")
+                    m_title = re.search(r"<title>(.*?)</title>", html_txt, re.S | re.I)
                     if m_title:
-                        raw_t = m_title.group(1).strip()
-                        part = raw_t.split("_", 1)[0].strip()
+                        part = m_title.group(1).strip().split("_", 1)[0].strip()
                         cleaned = clean_display_name(part)
                         if cleaned and not is_numeric_label(cleaned):
                             return True, cleaned
-                    m_intro = re.search(r'"introduction"\s*:\s*"([^"]+)"', html)
+                    m_intro = re.search(r'"introduction"\s*:\s*"([^"]+)"', html_txt)
                     if m_intro:
                         cleaned = clean_display_name(m_intro.group(1))
                         if cleaned and not is_numeric_label(cleaned):
@@ -404,7 +447,7 @@ async def probe_hls_playlist_and_segment(
         async with session.get(
             first_entry_url,
             headers={"User-Agent": user_agent},
-            timeout=aiohttp.ClientTimeout(total=4.5, sock_connect=2.5, sock_read=3.0),
+            timeout=aiohttp.ClientTimeout(total=5.0, sock_connect=2.5, sock_read=3.5),
             allow_redirects=True,
         ) as seg_resp:
             if seg_resp.status not in (200, 206):
@@ -419,7 +462,7 @@ async def probe_hls_playlist_and_segment(
                 if not piece:
                     break
                 collected.extend(piece)
-                if time.monotonic() - seg_start > 2.5:
+                if time.monotonic() - seg_start > 2.8:
                     break
 
             dl_elapsed = max(0.02, time.monotonic() - seg_start)
@@ -451,7 +494,7 @@ async def check_stream(
     async with semaphore:
         started = time.monotonic()
         try:
-            timeout = aiohttp.ClientTimeout(total=timeout_sec, sock_connect=2.5, sock_read=3.0)
+            timeout = aiohttp.ClientTimeout(total=timeout_sec, sock_connect=2.8, sock_read=3.5)
             async with session.get(
                 url,
                 headers={"User-Agent": ua, "Accept": "*/*"},
@@ -507,11 +550,11 @@ async def check_stream(
                         if not piece:
                             break
                         total_bytes += len(piece)
-                        if time.monotonic() - dl_start > 2.2:
+                        if time.monotonic() - dl_start > 2.8:
                             break
 
                     dl_elapsed = max(0.02, time.monotonic() - dl_start)
-                    if total_bytes < 49152:
+                    if total_bytes < 40960:
                         return {**item, "valid": False, "reason": "Stalled after initial header"}
 
                     dl_kbps = round((total_bytes / 1024.0) / dl_elapsed, 1)
@@ -519,13 +562,11 @@ async def check_stream(
                         return {**item, "valid": False, "reason": f"Slow stream ({int(dl_kbps)} KB/s)"}
                     final_norm = normalize_final_url(final_url)
 
-                speed_score = round((min(dl_kbps, 8000.0) / 100.0) + (2000.0 / max(ttfb_ms, 80)) - (redirects * 1.5), 2)
                 return {
                     **item,
                     "valid": True,
                     "latency_ms": ttfb_ms,
                     "speed_kbps": dl_kbps,
-                    "speed_score": speed_score,
                     "redirects": redirects,
                     "final_norm": final_norm,
                 }
@@ -533,53 +574,83 @@ async def check_stream(
             return {**item, "valid": False, "reason": type(exc).__name__}
 
 
-async def verify_with_ffprobe(
+async def verify_sustained_playback(
     semaphore: asyncio.Semaphore,
     item: dict[str, Any],
 ) -> dict[str, Any]:
+    """Play and decode 3.5 full seconds of real video frames with ffmpeg to eliminate streams that freeze after 2-3s."""
     url = item["url"]
     ua = item.get("ua") or PLAYER_USER_AGENT
     async with semaphore:
+        started = time.monotonic()
         try:
             proc = await asyncio.create_subprocess_exec(
-                "ffprobe",
+                "ffmpeg",
                 "-v", "error",
+                "-nostats",
+                "-progress", "pipe:1",
                 "-user_agent", ua,
-                "-analyzeduration", "2500000",
-                "-probesize", "1000000",
-                "-show_entries", "stream=codec_type,codec_name,width,height:format_tags=title,service_name",
-                "-of", "json",
-                url,
+                "-rw_timeout", "4000000",
+                "-i", url,
+                "-t", "3.5",
+                "-f", "null",
+                "-",
                 stdout=asyncio.subprocess.PIPE,
                 stderr=asyncio.subprocess.PIPE,
             )
             try:
-                stdout, _ = await asyncio.wait_for(proc.communicate(), timeout=5.5)
+                stdout, _ = await asyncio.wait_for(proc.communicate(), timeout=9.0)
             except asyncio.TimeoutError:
                 proc.kill()
                 await proc.wait()
-                return {**item, "valid": False, "reason": "ffprobe timeout"}
+                return {**item, "valid": False, "reason": "Stalled during 3.5s playback"}
 
+            elapsed = max(0.1, time.monotonic() - started)
             if proc.returncode != 0:
-                return {**item, "valid": False, "reason": "ffprobe failed"}
+                return {**item, "valid": False, "reason": "ffmpeg decode error"}
 
-            info = json.loads(stdout.decode("utf-8", errors="ignore") or "{}")
-            streams = info.get("streams") or []
-            video_streams = [
-                s for s in streams
-                if s.get("codec_type") == "video" and int(s.get("width") or 0) >= 320 and int(s.get("height") or 0) >= 240
-            ]
-            if not video_streams:
-                return {**item, "valid": False, "reason": "No valid video stream"}
+            out_text = stdout.decode("utf-8", errors="ignore")
+            out_us = 0
+            frames = 0
+            for ln in out_text.splitlines():
+                if ln.startswith("out_time_us="):
+                    try:
+                        out_us = int(ln.split("=", 1)[1].strip())
+                    except ValueError:
+                        pass
+                elif ln.startswith("frame="):
+                    try:
+                        frames = int(ln.split("=", 1)[1].strip())
+                    except ValueError:
+                        pass
 
-            tags = (info.get("format") or {}).get("tags") or {}
-            meta_title = clean_display_name(str(tags.get("title") or tags.get("service_name") or ""))
-            if is_numeric_label(item["name"]) and meta_title and not is_numeric_label(meta_title):
-                return {**item, "name": meta_title}
+            decoded_sec = out_us / 1_000_000.0
+            if decoded_sec < 3.0 or frames < 35:
+                return {**item, "valid": False, "reason": f"Short/frozen playback ({decoded_sec:.1f}s, {frames} frames)"}
 
-            return item
+            # Combine proven continuous decode speed with initial TTFB & bandwidth
+            play_ratio = decoded_sec / elapsed
+            if play_ratio < 0.4:
+                return {**item, "valid": False, "reason": f"Playback too slow ({play_ratio:.2f}x)"}
+
+            dl_kbps = float(item.get("speed_kbps") or 0.0)
+            ttfb_ms = int(item.get("latency_ms") or 1000)
+            redirects = int(item.get("redirects") or 0)
+            speed_score = round(
+                (play_ratio * 25.0)
+                + (min(dl_kbps, 6000.0) / 120.0)
+                + (1500.0 / max(ttfb_ms, 80))
+                - (redirects * 1.5),
+                2,
+            )
+            return {
+                **item,
+                "play_ratio": round(play_ratio, 2),
+                "decoded_frames": frames,
+                "speed_score": speed_score,
+            }
         except Exception as exc:
-            return {**item, "valid": False, "reason": f"ffprobe {type(exc).__name__}"}
+            return {**item, "valid": False, "reason": f"ffmpeg {type(exc).__name__}"}
 
 
 def write_m3u(path: Path, items: list[dict[str, Any]]) -> None:
@@ -623,9 +694,9 @@ def build_readme(config: dict[str, Any], report: dict[str, Any]) -> str:
         f"| {g['group']} | {g['count']} |" for g in report.get("top_carousel_groups", [])[:12]
     ) or "| 暂无分类 | 0 |"
 
-    return f"""# {repo} · 每日轮播节目抓取、真实节目名解析与 Top 3 极速测速
+    return f"""# {repo} · 每日轮播节目连续播放实测与 Top 3 极速选优
 
-每天定时聚合多份公开影视/剧场/轮播源：**自动校验播放流真实有效性并剔除错误占位视频与卡顿慢流，为仅带房间号的流自动解析真实节目名称，并按测速成绩为每个节目保留速度最快的 3 条线路**。
+每天定时抓取多份公开影视/剧场/轮播源：**优先通过 ffmpeg 连续解码 3.5 秒实测不卡顿（剔除只播 2–3 秒就卡住的伪快流与报错占位视频），自动解析纯数字房间真实节目名，规范合并同类别节目顺序（历年春晚连续按年份排列），并为每个节目保留最稳最快的 3 条线路**。
 
 ## 中国大陆加速订阅链接（基于 {accel}，PotPlayer / TVBox 请使用此处链接）
 
@@ -647,15 +718,15 @@ def build_readme(config: dict[str, Any], report: dict[str, Any]) -> str:
 - 每日检测报告 JSON：`{raw_base}/dist/report.json`
 - 多线路测速详情 JSON：`{raw_base}/dist/mirrors.json`
 
-## 最新每日测速与有效性统计
+## 最新每日连续播放实测统计
 
 - **最近更新时间（北京时间）**：{report['updated_at_cst']}
 - **抓取候选线路总数**：{report['total_candidates']}
 - **本次实际测速数**：{report['checked_count']}（轮播候选线路 {report['carousel_candidates']}）
-- **有效轮播条数（每节目保留最快前 3 条）**：{report['valid_carousel_count']}（共 {report.get('unique_carousel_programs', 0)} 个不同节目，已剔除无效/慢流 {report['invalid_carousel_count']} 条，折叠多余重复 {report.get('merged_duplicates_count', 0)} 条）
+- **有效轮播条数（每节目保留稳播最快前 3 条）**：{report['valid_carousel_count']}（共 {report.get('unique_carousel_programs', 0)} 个不同节目，已剔除卡顿/失效 {report['invalid_carousel_count']} 条，折叠多余重复 {report.get('merged_duplicates_count', 0)} 条）
 - **全部有效条数**：{report['valid_all_count']}（平均响应延迟 {report['avg_latency_ms']} ms · 平均下载速度 {report.get('avg_speed_kbps', 0)} KB/s）
 
-### 有效轮播分类分布
+### 有效轮播规范分类分布
 
 | 分类 | 有效线路数 |
 | :--- | ---: |
@@ -674,7 +745,6 @@ async def main() -> None:
             *(fetch_source_text(session, src) for src in config["sources"])
         )
 
-        # Build cross-source room_id -> real name lookup so numeric entries inherit real titles immediately
         room_name_map: dict[tuple[str, str], str] = {}
         for lst in fetched_lists:
             for item in lst:
@@ -688,7 +758,7 @@ async def main() -> None:
         max_mirrors = int(config.get("max_mirrors_per_program", 8))
         max_keep_per_program = int(config.get("max_keep_per_program", 3))
         max_other_programs = int(config.get("max_other_programs", 120))
-        max_total = int(config.get("max_check_channels", 3600))
+        max_total = int(config.get("max_check_channels", 3800))
 
         seen_urls: set[str] = set()
         carousel_by_key: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -702,16 +772,20 @@ async def main() -> None:
                     continue
                 seen_urls.add(url)
 
-                # Upgrade numeric label from cross-source room map if available
                 display_name = item["name"]
                 if is_numeric_label(display_name):
                     plat = extract_platform_room(url)
                     if plat and plat in room_name_map:
                         display_name = room_name_map[plat]
 
-                enriched_item = {**item, "name": display_name}
+                is_carousel = is_carousel_item({**item, "name": display_name}, carousel_kws)
+                norm_group = (
+                    normalize_carousel_group(display_name, item["group"])
+                    if is_carousel
+                    else item["group"]
+                )
+                enriched_item = {**item, "name": display_name, "group": norm_group}
                 prog_key = canonical_program_key(display_name)
-                is_carousel = is_carousel_item(enriched_item, carousel_kws)
                 bucket = carousel_by_key if is_carousel else other_by_key
                 existing = bucket[prog_key]
 
@@ -735,9 +809,9 @@ async def main() -> None:
         )
 
         semaphore = asyncio.Semaphore(int(config.get("concurrency", 75)))
-        timeout_sec = float(config.get("timeout_seconds", 5.0))
-        max_ttfb_ms = int(config.get("max_ttfb_ms", 2200))
-        min_speed_kbps = float(config.get("min_speed_kbps", 220))
+        timeout_sec = float(config.get("timeout_seconds", 5.5))
+        max_ttfb_ms = int(config.get("max_ttfb_ms", 2800))
+        min_speed_kbps = float(config.get("min_speed_kbps", 120))
         probe_bytes = int(config.get("probe_bytes", 196608))
 
         results = await asyncio.gather(
@@ -749,7 +823,6 @@ async def main() -> None:
             )
         )
 
-        # Shared-fallback clustering detector
         target_programs: dict[str, set[str]] = defaultdict(set)
         for r in results:
             if r.get("valid") and r.get("final_norm"):
@@ -765,7 +838,6 @@ async def main() -> None:
                     r["valid"] = False
                     r["reason"] = "Shared offline/error fallback video"
 
-        # Resolve real room/program titles for any surviving numeric-only live rooms via platform APIs
         for r in results:
             if r.get("valid") and is_numeric_label(r["name"]):
                 plat = extract_platform_room(r["url"])
@@ -777,17 +849,27 @@ async def main() -> None:
                     elif real_title:
                         r["name"] = real_title
                         r["program_key"] = canonical_program_key(real_title)
+                        if r["is_carousel"]:
+                            r["group"] = normalize_carousel_group(real_title, r["group"])
 
-    ffprobe_path = shutil.which("ffprobe")
+    # Sustained 3.5-second real video decode verification via ffmpeg:
+    # Playability first! Eliminates streams that show 1 frame or stall after 2-3 seconds.
+    ffmpeg_path = shutil.which("ffmpeg")
     surviving = [r for r in results if r.get("valid")]
-    if ffprobe_path and surviving:
-        print(f"[INFO] Running ffprobe codec & frame verification on {len(surviving)} surviving mirrors...")
-        ff_sem = asyncio.Semaphore(int(config.get("ffprobe_concurrency", 20)))
-        verified = await asyncio.gather(*(verify_with_ffprobe(ff_sem, r) for r in surviving))
+    if ffmpeg_path and surviving:
+        print(f"[INFO] Running 3.5s continuous ffmpeg playback test on {len(surviving)} surviving streams...")
+        ff_sem = asyncio.Semaphore(int(config.get("ffmpeg_concurrency", 24)))
+        verified = await asyncio.gather(*(verify_sustained_playback(ff_sem, r) for r in surviving))
         verified_by_url = {v["url"]: v for v in verified}
         results = [verified_by_url.get(r["url"], r) for r in results]
+    else:
+        for r in results:
+            if r.get("valid"):
+                dl_kbps = float(r.get("speed_kbps") or 0.0)
+                ttfb_ms = int(r.get("latency_ms") or 1000)
+                redirects = int(r.get("redirects") or 0)
+                r["speed_score"] = round((min(dl_kbps, 6000.0) / 100.0) + (1500.0 / max(ttfb_ms, 80)) - (redirects * 1.5), 2)
 
-    # Select TOP 3 fastest distinct mirrors per program
     valid_carousel_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
     valid_other_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
 
@@ -808,7 +890,6 @@ async def main() -> None:
             mirrors,
             key=lambda m: (-m.get("speed_score", 0.0), m.get("latency_ms", 9999)),
         )
-        # Keep up to max_keep_per_program (3) distinct fastest streams for this program
         chosen: list[dict[str, Any]] = []
         seen_final_norms: set[str] = set()
         for m in ranked:
@@ -822,13 +903,18 @@ async def main() -> None:
 
         folded_extra_count += max(0, len(ranked) - len(chosen))
         base_display_name = pick_best_display_name(ranked)
+        unified_group = normalize_carousel_group(base_display_name, ranked[0]["group"])
+
         for idx, item in enumerate(chosen):
             entry = dict(item)
+            entry["group"] = unified_group
+            entry["route_rank"] = idx + 1
             entry["name"] = base_display_name if idx == 0 else f"{base_display_name} [线路{idx + 1}]"
             valid_carousel.append(entry)
 
         mirrors_summary.append({
             "program": base_display_name,
+            "group": unified_group,
             "program_key": pkey,
             "total_valid_mirrors": len(ranked),
             "kept_top_mirrors": [
@@ -838,14 +924,15 @@ async def main() -> None:
                     "source": m["source"],
                     "latency_ms": m["latency_ms"],
                     "speed_kbps": m["speed_kbps"],
-                    "speed_score": m["speed_score"],
+                    "play_ratio": m.get("play_ratio", 1.0),
+                    "speed_score": m.get("speed_score", 0.0),
                 }
                 for i, m in enumerate(chosen)
             ],
         })
 
-    # Keep programs grouped together (top 1,2,3 of the same program stay adjacent, fastest first)
-    valid_carousel.sort(key=lambda x: (x["group"], canonical_program_key(x["name"]), -x.get("speed_score", 0.0)))
+    # Canonical ordering: group priority -> chronological year (for 历年春晚) -> program key -> route rank
+    valid_carousel.sort(key=program_sort_key)
 
     valid_other: list[dict[str, Any]] = []
     for pkey, mirrors in valid_other_groups.items():
@@ -856,12 +943,15 @@ async def main() -> None:
             key=lambda m: (-m.get("speed_score", 0.0), m.get("latency_ms", 9999)),
         )
         base_display_name = pick_best_display_name(ranked)
+        unified_group = ranked[0]["group"]
         for idx, item in enumerate(ranked[:max_keep_per_program]):
             entry = dict(item)
+            entry["group"] = unified_group
+            entry["route_rank"] = idx + 1
             entry["name"] = base_display_name if idx == 0 else f"{base_display_name} [线路{idx + 1}]"
             valid_other.append(entry)
 
-    valid_other.sort(key=lambda x: (x["group"], canonical_program_key(x["name"]), -x.get("speed_score", 0.0)))
+    valid_other.sort(key=lambda x: (x["group"], x.get("program_key") or "", int(x.get("route_rank") or 1)))
     valid_all = valid_carousel + valid_other
 
     invalid_carousel = [r for r in results if not r.get("valid") and r["is_carousel"]]
@@ -883,9 +973,10 @@ async def main() -> None:
         else 0.0
     )
     group_counts = Counter(r["group"] for r in valid_carousel)
-    top_carousel_groups = [
-        {"group": g, "count": c} for g, c in group_counts.most_common(15)
-    ]
+    top_carousel_groups = sorted(
+        [{"group": g, "count": c} for g, c in group_counts.items()],
+        key=lambda x: GROUP_ORDER.get(x["group"], 99),
+    )
 
     cst_tz = timezone(timedelta(hours=8))
     now_cst = datetime.now(cst_tz).strftime("%Y-%m-%d %H:%M:%S CST")
@@ -926,7 +1017,7 @@ async def main() -> None:
     )
     (DIST_DIR / "mirrors.json").write_text(
         json.dumps(
-            sorted(mirrors_summary, key=lambda x: -len(x["kept_top_mirrors"])),
+            sorted(mirrors_summary, key=lambda x: (GROUP_ORDER.get(x["group"], 99), x["program"])),
             ensure_ascii=False,
             indent=2,
         ) + "\n",
@@ -935,7 +1026,7 @@ async def main() -> None:
     README_FILE.write_text(build_readme(config, report), encoding="utf-8")
 
     print(
-        f"[DONE] Kept {len(valid_carousel)} top-3 carousel streams across {len(valid_carousel_groups)} programs (invalid/slow={len(invalid_carousel)}), avg_ttfb={avg_latency}ms, avg_speed={avg_speed_kbps}KB/s"
+        f"[DONE] Kept {len(valid_carousel)} continuous-play top-3 streams across {len(valid_carousel_groups)} programs (rejected={len(invalid_carousel)}), avg_ttfb={avg_latency}ms, avg_speed={avg_speed_kbps}KB/s"
     )
 
 
