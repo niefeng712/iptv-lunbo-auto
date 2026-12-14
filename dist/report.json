@@ -1,52 +1,56 @@
 {
-  "updated_at_cst": "2026-12-14 18:39:34 CST",
-  "total_candidates": 20397,
-  "checked_count": 2891,
-  "carousel_candidates": 2192,
-  "unique_carousel_programs": 148,
-  "valid_carousel_count": 156,
-  "invalid_carousel_count": 2034,
-  "merged_duplicates_count": 2,
-  "valid_all_count": 485,
-  "invalid_all_count": 2387,
-  "avg_latency_ms": 912,
-  "avg_speed_kbps": 1403.0,
+  "updated_at_cst": "2026-12-14 19:12:18 CST",
+  "total_candidates": 17927,
+  "checked_count": 2524,
+  "carousel_candidates": 1765,
+  "unique_carousel_programs": 494,
+  "valid_carousel_count": 544,
+  "invalid_carousel_count": 1161,
+  "merged_duplicates_count": 60,
+  "valid_all_count": 853,
+  "invalid_all_count": 1595,
+  "avg_latency_ms": 1259,
+  "avg_speed_kbps": 2887.4,
   "top_carousel_groups": [
     {
       "group": "电影轮播",
-      "count": 21
+      "count": 24
     },
     {
       "group": "电视剧轮播",
-      "count": 9
+      "count": 21
     },
     {
       "group": "经典剧场",
-      "count": 6
+      "count": 17
     },
     {
       "group": "少儿动漫",
-      "count": 10
+      "count": 3
     },
     {
       "group": "历年春晚",
-      "count": 38
+      "count": 37
     },
     {
       "group": "斗鱼轮播",
-      "count": 33
+      "count": 77
+    },
+    {
+      "group": "虎牙轮播",
+      "count": 308
     },
     {
       "group": "B站轮播",
-      "count": 4
+      "count": 2
     },
     {
       "group": "相声小品与音乐",
-      "count": 33
+      "count": 46
     },
     {
       "group": "综合轮播",
-      "count": 2
+      "count": 9
     }
   ],
   "discovered_github_repos": [
@@ -62,7 +66,7 @@
     },
     {
       "repo": "akiralereal/iptv",
-      "stars": 3333,
+      "stars": 3334,
       "pushed_at": "2026-12-14",
       "files": [
         "IPTV.m3u",
@@ -114,23 +118,23 @@
       ]
     },
     {
-      "repo": "niubihu1/tvbox",
-      "stars": 381,
-      "pushed_at": "2026-12-14",
-      "files": [
-        "live.txt",
-        "直播源/live.txt",
-        "js/fantaiyingfty/live.txt",
-        "自用仓库.txt"
-      ]
-    },
-    {
       "repo": "islercn/BeiJing-Unicom-IPTV-List",
       "stars": 333,
       "pushed_at": "2026-12-14",
       "files": [
         "iptv.m3u",
         "iptv-rtsp.m3u"
+      ]
+    },
+    {
+      "repo": "doms9/iptv",
+      "stars": 309,
+      "pushed_at": "2026-12-14",
+      "files": [
+        "M3U8/TV.m3u8",
+        "M3U8/base.m3u8",
+        "M3U8/kodi.m3u8",
+        "M3U8/events.m3u8"
       ]
     },
     {
@@ -153,6 +157,25 @@
         "TV02.m3u8",
         "TV03.m3u8",
         "TV04.m3u8"
+      ]
+    },
+    {
+      "repo": "abusaeeidx/Mrgify-BDIX-IPTV",
+      "stars": 156,
+      "pushed_at": "2026-12-14",
+      "files": [
+        "playlist.m3u"
+      ]
+    },
+    {
+      "repo": "schumijo/iptv",
+      "stars": 107,
+      "pushed_at": "2026-12-14",
+      "files": [
+        "playlists/iptv/fr.m3u8",
+        "playlists/francetv/ina.m3u8",
+        "playlists/iptv/fr_plex.m3u8",
+        "playlists/francetv/arte.m3u8"
       ]
     },
     {
