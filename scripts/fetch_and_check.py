@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# TEMPLATE_VERSION: 13
+# TEMPLATE_VERSION: 14
 """Daily IPTV & Carousel (轮播) scraper: dynamic GitHub high-star & recently-updated discovery, Douyu/Huya/Bilibili/Carousel full crawl, short-VOD & overseas 0%-buffer VPS filtering, FLV H.264/HEVC CodecID=12 filter, per-host rate-limited ffmpeg verification, scientific sorting, and top-3 fastest mirror selection."""
 
 import asyncio
@@ -32,6 +32,38 @@ DATE_LINE_RE = re.compile(r"^\d{4}[-/.年]\d{1,2}[-/.月]\d{1,2}(?:[\sT]\d{1,2}:
 PURE_NUM_RE = re.compile(r"^[\d\s\-_.:/#+]+$")
 EMOJI_RE = re.compile(r"[\U00010000-\U0010ffff\u2600-\u27bf\ufe0f]", flags=re.UNICODE)
 BRACKET_TAG_RE = re.compile(r"(\[[^\]]*\]|\([^\)]*\)|【[^】]*】|「[^」]*」|『[^』]*』)")
+CJK_CHAR_RE = re.compile(r"[\u4e00-\u9fff]")
+
+OVERSEAS_FAST_DOMAINS = (
+    "jmp2.uk",
+    "wurl.tv",
+    "wurl.com",
+    "amagi.tv",
+    "rakuten.tv",
+    "dai.google.com",
+    "frequency.stream",
+    "shd-amg-fast",
+    "abnvideos.com",
+    "tangotv.in",
+    "nuvemplay.live",
+    "streamhispanatv.net",
+    "bozztv.com",
+    "xumo",
+    "pluto",
+    "plex.tv",
+    "tubi",
+    "stirr",
+    "rsc.cdn77.org",
+    "cdnvideo.ru",
+    "3catdirectes.cat",
+    "siliconweb.com",
+    "lamhas.net",
+    "wayanadvision.in",
+    "edgenextcdn.net",
+    "wns.live",
+    "30a-tv.com",
+    "cdn.omxx.net",
+)
 
 FAKE_URL_MARKERS = (
     "feiyang666999",
@@ -159,6 +191,15 @@ def clean_display_name(raw_name: str) -> str:
     s = EMOJI_RE.sub("", s).strip()
     s = re.sub(r"\s+", " ", s).strip(" -|•·_")
     return s
+
+
+def has_cjk(text: str) -> bool:
+    return bool(text and CJK_CHAR_RE.search(text))
+
+
+def is_overseas_fast_url(url: str) -> bool:
+    low = url.lower()
+    return any(dom in low for dom in OVERSEAS_FAST_DOMAINS)
 
 
 def is_numeric_label(name: str) -> bool:
@@ -455,6 +496,8 @@ def is_excluded(item: dict[str, str], exclude_keywords: list[str]) -> bool:
     haystack = f"{item['group']} {item['name']} {item['url']}".lower()
     if has_fake_marker(item["url"]):
         return True
+    if not has_cjk(item["name"]) and is_overseas_fast_url(item["url"]):
+        return True
     if is_anchor_or_noise_room(item["name"], item["group"], item["url"]):
         return True
     return any(kw.lower() in haystack for kw in exclude_keywords)
@@ -464,6 +507,11 @@ def is_carousel_item(item: dict[str, str], carousel_keywords: list[str]) -> bool
     if is_broadcast_tv_channel(item["name"], item["group"], item["url"]):
         return False
     if is_anchor_or_noise_room(item["name"], item["group"], item["url"]):
+        return False
+    if is_overseas_fast_url(item["url"]):
+        return False
+    # Exclude foreign/English-only overseas channels from lunbo.m3u (allow numeric room IDs pending live title resolution)
+    if not has_cjk(item["name"]) and not is_numeric_label(item["name"]):
         return False
     haystack = f"{item['group']} {item['name']}".lower()
     if any(kw.lower() in haystack for kw in carousel_keywords):
@@ -1043,7 +1091,11 @@ async def discover_github_sources(
         f"tvbox live.txt OR result.m3u OR iptv.m3u pushed:>={cutoff_45d} stars:>=15",
     ]
 
-    skip_repo_hints = ("iptvnator", "cliamp", "player", "extension", "client", "banner", "books", "mall", "dictator", "translate", "wallpaper")
+    skip_repo_hints = (
+        "iptvnator", "cliamp", "player", "extension", "client", "banner", "books",
+        "mall", "dictator", "translate", "wallpaper", "silicon", "101movies",
+        "m3upt", "zwrt", "patina", "meow", "xingchen", "nexonic", "iptv-org",
+    )
     candidates_by_repo: dict[str, dict[str, Any]] = {}
     for q in queries:
         api_url = f"https://api.github.com/search/repositories?q={quote(q)}&sort=updated&order=desc&per_page=15"
@@ -1083,6 +1135,10 @@ async def discover_github_sources(
         "log.txt", "requirements", "license", "status", "corrections",
         "template", "epg", "test.txt", "urls.txt", "cmakelists",
         "notice", "changelog", "contributing", "robots.txt", "agents", "claude",
+        "overseas", "foreign", "english", "global", "world", "nsfw", "adult",
+        "chnroute", "benchmark", "prompt", "audit", "manifest", "keys.txt",
+        "sources.txt", "note.txt", "ofl.txt", "release", "sha256", "top_level",
+        "spell", "device_table",
     )
     skip_dir_prefixes = ("src/", "app/", "docs/", "assets/", "test/", "tests/", "node_modules/", ".github/")
     prefer_tokens = ("lunbo", "轮播", "douyu", "huya", "bili", "gather", "result", "live", "iptv", "all", "tv", "cn")
@@ -1380,9 +1436,9 @@ async def main() -> None:
     for r in results:
         if not r.get("valid"):
             continue
-        if r["is_carousel"]:
+        if r["is_carousel"] and has_cjk(r["name"]) and not is_overseas_fast_url(r["url"]):
             valid_carousel_groups[r["program_key"]].append(r)
-        else:
+        elif not r["is_carousel"]:
             valid_other_groups[r["program_key"]].append(r)
 
     valid_carousel: list[dict[str, Any]] = []
