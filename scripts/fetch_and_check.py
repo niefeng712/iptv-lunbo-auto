@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# TEMPLATE_VERSION: 12
+# TEMPLATE_VERSION: 13
 """Daily IPTV & Carousel (轮播) scraper: dynamic GitHub high-star & recently-updated discovery, Douyu/Huya/Bilibili/Carousel full crawl, short-VOD & overseas 0%-buffer VPS filtering, FLV H.264/HEVC CodecID=12 filter, per-host rate-limited ffmpeg verification, scientific sorting, and top-3 fastest mirror selection."""
 
 import asyncio
@@ -101,23 +101,43 @@ TV_GROUP_ORDER = {
 }
 
 MULTILIVE_CAROUSEL_GROUPS = {
-    "一起看", "互动点播", "主机一起看", "二次元",
-    "才艺", "唱见", "舞见", "团播", "影音", "放映", "音乐", "怀旧游戏",
-    "萌宅coser", "虚拟主播", "电台", "生活", "学习", "知识", "科普", "文化",
+    "一起看", "互动点播", "主机一起看", "影视", "轮播", "放映", "影音",
+    "电影", "电视剧", "动漫", "纪录片",
 }
 MULTILIVE_EXTRA_GROUPS = {
-    "原创", "原创ip", "人文社科", "星秀", "户外", "美食",
-    "主机游戏", "独立游戏", "其他单机", "恐怖游戏",
+    "原创", "原创ip", "二次元", "人文社科", "怀旧游戏",
 }
 MULTILIVE_NOISE_KEYWORDS = (
     "王者荣耀", "和平精英", "英雄联盟", "第五人格", "三角洲", "绝地求生",
-    "穿越火线", "魔兽世界", "炉石传说", "原神", "无畏契约", "陪玩",
-    "上分", "代练", "排位", "带粉", "吃鸡", "助眠", "钓鱼", "车祸", "车圈",
+    "穿越火线", "魔兽世界", "炉石传说", "原神", "无畏契约", "金铲铲",
+    "云顶之弈", "陪玩", "上分", "代练", "排位", "带粉", "吃鸡", "助眠",
+    "钓鱼", "车祸", "车圈", "颜值", "星秀", "热舞", "舞蹈", "团播",
+    "舞见", "唱见", "coser", "点唱", "歌厅", "女主播", "新主播", "美女",
+    "妹妹", "小姐姐", "御姐", "萝莉", "甜妹", "清纯", "傻妞", "恋爱脑",
+    "交友", "交个朋友", "附近的人", "亲密度", "牌子", "魔盒", "喂狗", "刷点",
+    "关注一下", "粉丝团", "连麦", "语音", "电台", "聊天", "闲聊", "唠嗑",
+    "asmr", "户外", "带货", "才艺", "烟嗓", "歌手", "唱歌", "纯聊",
+    "初来报道", "虫棍", "手撕", "生化", "cs_2", "cs2", "斗地主", "麻将",
 )
+CAROUSEL_STRONG_TITLE_KEYWORDS = (
+    "一起看", "点播", "天使点播", "天使轮播", "电影", "影视", "剧场",
+    "剧集", "电视剧", "动漫", "动画", "怀旧", "经典", "港剧", "港片",
+    "武侠", "科幻", "纪录", "春晚", "相声", "小品", "戏剧", "戏曲",
+    "梨园", "老歌", "放映", "轮播", "解说", "影院", "大片", "合集",
+    "连续剧", "僵尸", "林正英", "周星驰", "刘德华", "成龙", "洪金宝",
+    "梁家辉", "周润发", "狄仁杰", "燕双鹰", "西游", "三国", "水浒",
+    "红楼", "武林外传", "新白娘子", "倚天", "射雕", "封神", "大时代",
+    "纪晓岚", "上海滩", "爱情公寓", "闯关东", "甄嬛", "狂飙", "仙剑",
+)
+ANCHOR_ONLY_GROUPS = {
+    "颜值", "星秀", "舞蹈", "热舞", "团播", "舞见", "唱见", "才艺",
+    "交友", "户外", "萌宅coser", "虚拟主播", "生活", "电台", "美食",
+    "音乐",
+}
 
 CAROUSEL_PLATFORM_HINTS = (
     "huya", "douyu", "yy/", "yy.com", "bilibili", "astar.cc.cd",
-    "metshop", "ottiptv", "goodiptv",
+    "metshop", "ottiptv", "goodiptv", "lbds.us.ci",
 )
 
 BROADCAST_TV_KEYWORDS = (
@@ -232,7 +252,7 @@ def normalize_carousel_group(name: str, raw_group: str, url: str = "") -> str:
         return "B站轮播"
     if any(k in n or k in g for k in ("少儿", "儿童", "动画", "动漫", "二次元", "哆啦", "喜羊羊", "小当家", "灌篮高手", "猫和老鼠", "圣斗士", "七龙珠", "蜡笔小新", "柯南", "海贼", "火影")):
         return "少儿动漫"
-    if any(k in n or k in g for k in ("音乐", "mtv", "mv", "老歌", "点歌", "唱见", "相声", "小品", "戏剧", "戏曲", "曲艺", "梨园")):
+    if any(k in n or k in g for k in ("相声", "小品", "戏剧", "戏曲", "曲艺", "梨园", "老歌", "经典音乐", "演唱会", "mtv")):
         return "相声小品与音乐"
     if any(k in n or k in g for k in ("剧场", "重温经典", "newtv", "ihot", "cibn")):
         return "经典剧场"
@@ -414,9 +434,28 @@ def parse_txt(raw: str, source_name: str) -> list[dict[str, str]]:
     return items
 
 
+def is_anchor_or_noise_room(name: str, raw_group: str, url: str) -> bool:
+    n_low = name.lower()
+    g_low = raw_group.lower()
+    u_low = url.lower()
+    has_strong_carousel = any(kw in n_low for kw in CAROUSEL_STRONG_TITLE_KEYWORDS)
+    if g_low in ANCHOR_ONLY_GROUPS and not has_strong_carousel:
+        return True
+    if any(nk in n_low for nk in MULTILIVE_NOISE_KEYWORDS) and not has_strong_carousel:
+        return True
+    if ("的直播间" in n_low or "直播间" in n_low) and not has_strong_carousel:
+        return True
+    # Raw YY / Bilibili / Douyu anchor URLs from random lists must carry real carousel/VOD cues
+    if ("astar.cc.cd/yy/" in u_low or "astar.cc.cd/bilibili/" in u_low) and not has_strong_carousel and g_low not in MULTILIVE_CAROUSEL_GROUPS:
+        return True
+    return False
+
+
 def is_excluded(item: dict[str, str], exclude_keywords: list[str]) -> bool:
     haystack = f"{item['group']} {item['name']} {item['url']}".lower()
     if has_fake_marker(item["url"]):
+        return True
+    if is_anchor_or_noise_room(item["name"], item["group"], item["url"]):
         return True
     return any(kw.lower() in haystack for kw in exclude_keywords)
 
@@ -424,10 +463,14 @@ def is_excluded(item: dict[str, str], exclude_keywords: list[str]) -> bool:
 def is_carousel_item(item: dict[str, str], carousel_keywords: list[str]) -> bool:
     if is_broadcast_tv_channel(item["name"], item["group"], item["url"]):
         return False
+    if is_anchor_or_noise_room(item["name"], item["group"], item["url"]):
+        return False
     haystack = f"{item['group']} {item['name']}".lower()
     if any(kw.lower() in haystack for kw in carousel_keywords):
         return True
     url_lower = item["url"].lower()
+    if "astar.cc.cd/yy/" in url_lower or "astar.cc.cd/bilibili/" in url_lower:
+        return any(kw in haystack for kw in CAROUSEL_STRONG_TITLE_KEYWORDS) or item["group"].lower() in MULTILIVE_CAROUSEL_GROUPS
     return any(p in url_lower for p in CAROUSEL_PLATFORM_HINTS + ("lunbo", "movie", "cinema", "juchang"))
 
 
@@ -824,7 +867,7 @@ async def verify_sustained_playback(
     host_sems: dict[str, asyncio.Semaphore],
     item: dict[str, Any],
 ) -> dict[str, Any]:
-    """Decode 3.5s of live/VOD video with per-host concurrency throttling so 4-vCPU runners & CDN redirectors stay stable."""
+    """Decode 4.5s of live/VOD video with per-host concurrency throttling so 4-vCPU runners & CDN redirectors stay stable."""
     url = item["url"]
     ua = item.get("ua") or PLAYER_USER_AGENT
     is_vod_file = bool(item.get("is_vod_file"))
@@ -850,18 +893,18 @@ async def verify_sustained_playback(
                         "-user_agent", ua,
                         "-rw_timeout", "6000000",
                         "-i", url,
-                        "-t", "3.5",
+                        "-t", "4.5",
                         "-f", "null",
                         "-",
                         stdout=asyncio.subprocess.PIPE,
                         stderr=asyncio.subprocess.PIPE,
                     )
                     try:
-                        stdout, stderr = await asyncio.wait_for(proc.communicate(), timeout=12.0)
+                        stdout, stderr = await asyncio.wait_for(proc.communicate(), timeout=13.0)
                     except asyncio.TimeoutError:
                         proc.kill()
                         await proc.wait()
-                        last_fail_reason = "Stalled during 3.5s continuous playback"
+                        last_fail_reason = "Stalled during 4.5s continuous playback"
                         if attempt == 0:
                             await asyncio.sleep(0.5)
                             continue
@@ -892,7 +935,7 @@ async def verify_sustained_playback(
                                 pass
 
                     decoded_sec = out_us / 1_000_000.0
-                    if decoded_sec < 2.2 or frames < 20:
+                    if decoded_sec < 2.5 or frames < 20:
                         last_fail_reason = f"Short/no-video playback ({decoded_sec:.1f}s, {frames} frames)"
                         if attempt == 0 and "prematurely" in err_text:
                             await asyncio.sleep(0.6)
@@ -909,15 +952,26 @@ async def verify_sustained_playback(
                     url_low = url.lower()
                     final_low = str(item.get("final_norm") or "").lower()
                     is_hls = ".m3u8" in url_low or ".m3u8" in final_low
-                    hls_bonus = 14.0 if (is_hls and not is_vod_file) else 0.0
-                    live_flv_bonus = 8.0 if (not is_vod_file and not is_hls) else 0.0
-                    vod_penalty = 14.0 if is_vod_file else 0.0
-                    relay_penalty = 18.0 if "ottiptv.cc" in url_low else (12.0 if any(k in url_low for k in (":8181/", ":8686/")) else 0.0)
+                    is_long_mp4 = ("kwimgs.com" in url_low or "bdstatic.com" in url_low) and is_vod_file
+                    hls_bonus = 24.0 if (is_hls and not is_vod_file) else 0.0
+                    long_mp4_bonus = 16.0 if is_long_mp4 else 0.0
+                    yy_bonus = 12.0 if ("yy.com" in final_low or "/yy/" in url_low) else 0.0
+                    douyu_bonus = 10.0 if ("douyu" in final_low or "/douyu/" in url_low) else 0.0
+                    live_flv_bonus = 4.0 if (not is_vod_file and not is_hls) else 0.0
+                    vod_penalty = 0.0 if is_long_mp4 else (10.0 if is_vod_file else 0.0)
+                    relay_penalty = (
+                        25.0 if "lbds.us.ci" in url_low else
+                        (16.0 if "ottiptv.cc" in url_low else
+                        (10.0 if any(k in url_low for k in (":8181/", ":8686/")) else 0.0))
+                    )
                     speed_score = round(
                         (min(play_ratio, 2.5) * 20.0)
                         + (min(dl_kbps, 6000.0) / 100.0)
                         + (1500.0 / max(ttfb_ms, 80))
                         + hls_bonus
+                        + long_mp4_bonus
+                        + yy_bonus
+                        + douyu_bonus
                         + live_flv_bonus
                         - (redirects * 1.5)
                         - vod_penalty
@@ -985,11 +1039,11 @@ async def discover_github_sources(
     queries = [
         f"iptv 直播源 m3u pushed:>={cutoff_45d} stars:>=20",
         f"轮播 OR 一起看 OR 点播 m3u pushed:>={cutoff_90d} stars:>=5",
-        f"斗鱼 OR 虎牙 OR bilibili iptv OR m3u pushed:>={cutoff_90d} stars:>=5",
-        f"iptv live.m3u OR result.m3u OR gather.m3u pushed:>={cutoff_45d} stars:>=30",
+        f"斗鱼 OR 虎牙 OR 影视轮播 iptv OR m3u pushed:>={cutoff_90d} stars:>=5",
+        f"tvbox live.txt OR result.m3u OR iptv.m3u pushed:>={cutoff_45d} stars:>=15",
     ]
 
-    skip_repo_hints = ("iptvnator", "cliamp", "player", "extension", "client")
+    skip_repo_hints = ("iptvnator", "cliamp", "player", "extension", "client", "banner", "books", "mall", "dictator", "translate", "wallpaper")
     candidates_by_repo: dict[str, dict[str, Any]] = {}
     for q in queries:
         api_url = f"https://api.github.com/search/repositories?q={quote(q)}&sort=updated&order=desc&per_page=15"
@@ -1207,18 +1261,10 @@ async def main() -> None:
                 if is_multilive_platform:
                     g_low = item["group"].lower()
                     n_low = display_name.lower()
-                    if any(nk in n_low for nk in MULTILIVE_NOISE_KEYWORDS):
+                    if is_anchor_or_noise_room(display_name, item["group"], url):
                         continue
                     in_primary_group = g_low in MULTILIVE_CAROUSEL_GROUPS
-                    has_carousel_hint = any(
-                        kw in n_low
-                        for kw in (
-                            "一起看", "点播", "天使", "电影", "影视", "剧场", "剧集",
-                            "电视剧", "动漫", "动画", "怀旧", "经典", "港剧", "武侠",
-                            "科幻", "纪录", "春晚", "相声", "小品", "点歌", "mv",
-                            "放映", "轮播", "解说", "唱", "歌",
-                        )
-                    )
+                    has_carousel_hint = any(kw in n_low for kw in CAROUSEL_STRONG_TITLE_KEYWORDS)
                     if not (in_primary_group or (g_low in MULTILIVE_EXTRA_GROUPS and has_carousel_hint) or has_carousel_hint):
                         continue
 

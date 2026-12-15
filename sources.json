@@ -3,8 +3,8 @@
   "repo_owner": "niefeng712",
   "repo_name": "iptv-lunbo-auto",
   "enable_github_discovery": true,
-  "max_discovered_repos": 18,
-  "max_check_channels": 6200,
+  "max_discovered_repos": 20,
+  "max_check_channels": 8500,
   "max_mirrors_per_program": 8,
   "max_keep_per_program": 3,
   "max_other_programs": 260,
@@ -192,18 +192,11 @@
       "platform_tag": "虎牙"
     },
     {
-      "name": "MultiLive B站实时直播与轮播",
+      "name": "MultiLive B站影视放映与轮播",
       "url": "https://raw.githubusercontent.com/pan8664716/MultiLive/main/output/bilibili_live.m3u",
       "type": "m3u",
       "filter_mode": "multilive_platform",
       "platform_tag": "B站"
-    },
-    {
-      "name": "MultiLive YY实时轮播",
-      "url": "https://raw.githubusercontent.com/pan8664716/MultiLive/main/output/yy_live.m3u",
-      "type": "m3u",
-      "filter_mode": "multilive_platform",
-      "platform_tag": "YY"
     },
     {
       "name": "MultiLive 咪咕直播源",
@@ -214,6 +207,61 @@
       "name": "hujingguang ChinaIPTV",
       "url": "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8",
       "type": "m3u"
+    },
+    {
+      "name": "niubihu1 影视轮播与星驰经典 (v.txt)",
+      "url": "https://raw.githubusercontent.com/niubihu1/tvbox/main/%E7%9B%B4%E6%92%AD%E6%BA%90/v.txt",
+      "type": "txt"
+    },
+    {
+      "name": "niubihu1 影视与虎牙埋堆堆 (live.txt)",
+      "url": "https://raw.githubusercontent.com/niubihu1/tvbox/main/%E7%9B%B4%E6%92%AD%E6%BA%90/live.txt",
+      "type": "txt"
+    },
+    {
+      "name": "niubihu1 超清电影与明星影视 (zhibo.txt)",
+      "url": "https://raw.githubusercontent.com/niubihu1/tvbox/main/%E7%9B%B4%E6%92%AD%E6%BA%90/zhibo.txt",
+      "type": "txt"
+    },
+    {
+      "name": "niubihu1 经典电影与电视剧场",
+      "url": "https://raw.githubusercontent.com/niubihu1/tvbox/main/live.txt",
+      "type": "txt"
+    },
+    {
+      "name": "niubihu1 饭太硬轮播精选",
+      "url": "https://raw.githubusercontent.com/niubihu1/tvbox/main/js/fantaiyingfty/live.txt",
+      "type": "txt"
+    },
+    {
+      "name": "ngo5 电视与点播源",
+      "url": "https://raw.githubusercontent.com/ngo5/IPTV/main/m3u/ipv4.m3u",
+      "type": "m3u"
+    },
+    {
+      "name": "YueChan 精选IPTV源",
+      "url": "https://raw.githubusercontent.com/YueChan/Live/main/IPTV.m3u",
+      "type": "m3u"
+    },
+    {
+      "name": "HerbertHe 中国频道汇总",
+      "url": "https://raw.githubusercontent.com/HerbertHe/iptv-sources/gh-pages/cn.m3u",
+      "type": "m3u"
+    },
+    {
+      "name": "fanmingming 精选电视源",
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/itv.m3u",
+      "type": "m3u"
+    },
+    {
+      "name": "Guovin 剧场TXT补充源",
+      "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.txt",
+      "type": "txt"
+    },
+    {
+      "name": "vbskycn TXT轮播补充源",
+      "url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.txt",
+      "type": "txt"
     }
   ]
 }
