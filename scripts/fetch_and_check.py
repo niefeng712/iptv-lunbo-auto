@@ -1036,23 +1036,35 @@ async def verify_sustained_playback(
                     return {**item, "valid": False, "reason": f"ffmpeg {type(exc).__name__}"}
             return {**item, "valid": False, "reason": last_fail_reason}
 
+HUYA_ROOM_RE = re.compile(r"/huya/\d+(?:\.flv|\.m3u8)?(?:\?|$)", re.IGNORECASE)
+DEFAULT_ACCELERATOR_BASE = "https://lb.lym.loc.cc"
 
-def write_m3u(path: Path, items: list[dict[str, Any]]) -> None:
+def wrap_stream_url(url: str, accelerator_base: str = DEFAULT_ACCELERATOR_BASE) -> str:
+    raw = (url or "").strip()
+    if not raw or "/__stream" in raw:
+        return raw
+    if not HUYA_ROOM_RE.search(raw):
+        return raw
+    base = (accelerator_base or DEFAULT_ACCELERATOR_BASE).rstrip("/")
+    return f"{base}/__stream?u={quote(raw, safe='')}"
+
+
+def write_m3u(path: Path, items: list[dict[str, Any]], accelerator_base: str = DEFAULT_ACCELERATOR_BASE) -> None:
     lines = ["#EXTM3U"]
     for item in items:
         group = item["group"].replace('"', "'")
         name = item["name"].replace(",", " ").strip()
-        logo = item["logo"].replace('"', "'")
+        logo = item["logo"].replace('"', "'").strip()
         attrs = f'tvg-name="{name}"'
-        if logo:
+        if logo and logo.lower().startswith(("http://", "https://")):
             attrs += f' tvg-logo="{logo}"'
         attrs += f' group-title="{group}"'
         lines.append(f"#EXTINF:-1 {attrs},{name}")
-        lines.append(item["url"])
+        lines.append(wrap_stream_url(item["url"], accelerator_base))
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def write_txt(path: Path, items: list[dict[str, Any]]) -> None:
+def write_txt(path: Path, items: list[dict[str, Any]], accelerator_base: str = DEFAULT_ACCELERATOR_BASE) -> None:
     grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for item in items:
         grouped[item["group"]].append(item)
@@ -1062,7 +1074,7 @@ def write_txt(path: Path, items: list[dict[str, Any]]) -> None:
         lines.append(f"{group},#genre#")
         for item in group_items:
             safe_name = item["name"].replace(",", " ").strip()
-            lines.append(f"{safe_name},{item['url']}")
+            lines.append(f"{safe_name},{wrap_stream_url(item['url'], accelerator_base)}")
         lines.append("")
     path.write_text("\n".join(lines), encoding="utf-8")
 
@@ -1518,11 +1530,12 @@ async def main() -> None:
 
     invalid_carousel = [r for r in results if not r.get("valid") and r["is_carousel"]]
     invalid_all = [r for r in results if not r.get("valid")]
-
-    write_m3u(DIST_DIR / "lunbo.m3u", valid_carousel)
-    write_txt(DIST_DIR / "lunbo.txt", valid_carousel)
-    write_m3u(DIST_DIR / "all.m3u", valid_all)
-    write_txt(DIST_DIR / "all.txt", valid_all)
+    accel = (config.get("accelerator_base") or "").strip().rstrip("/")
+    
+    write_m3u(DIST_DIR / "lunbo.m3u", valid_carousel, accelerator_base=accel)
+    write_txt(DIST_DIR / "lunbo.txt", valid_carousel, accelerator_base=accel)
+    write_m3u(DIST_DIR / "all.m3u", valid_all, accelerator_base=accel)
+    write_txt(DIST_DIR / "all.txt", valid_all, accelerator_base=accel)
 
     avg_latency = (
         int(sum(r.get("latency_ms", 0) for r in valid_all) / len(valid_all))
@@ -1545,7 +1558,6 @@ async def main() -> None:
 
     owner = config["repo_owner"]
     repo = config["repo_name"]
-    accel = (config.get("accelerator_base") or "").strip().rstrip("/")
     raw_base = f"https://raw.githubusercontent.com/{owner}/{repo}/main"
     accel_base = f"{accel}/{raw_base}" if accel else ""
 
