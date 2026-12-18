@@ -1,72 +1,74 @@
 {
-  "updated_at_cst": "2026-12-18 07:26:31 CST",
-  "total_candidates": 86408,
-  "checked_count": 8500,
-  "carousel_candidates": 8500,
-  "unique_carousel_programs": 843,
-  "valid_carousel_count": 897,
-  "invalid_carousel_count": 7555,
-  "merged_duplicates_count": 48,
-  "valid_all_count": 897,
-  "invalid_all_count": 7555,
-  "avg_latency_ms": 1054,
-  "avg_speed_kbps": 3092.1,
+  "updated_at_cst": "2026-12-18 10:53:29 CST",
+  "total_candidates": 54510,
+  "checked_count": 3697,
+  "carousel_candidates": 3156,
+  "unique_carousel_programs": 531,
+  "valid_carousel_count": 586,
+  "invalid_carousel_count": 2510,
+  "merged_duplicates_count": 60,
+  "valid_all_count": 646,
+  "invalid_all_count": 2990,
+  "avg_latency_ms": 875,
+  "avg_speed_kbps": 4183.9,
   "top_carousel_groups": [
     {
       "group": "电影轮播",
-      "count": 41
-    },
-    {
-      "group": "电视剧轮播",
-      "count": 25
-    },
-    {
-      "group": "经典剧场",
-      "count": 20
-    },
-    {
-      "group": "少儿动漫",
-      "count": 319
-    },
-    {
-      "group": "历年春晚",
       "count": 38
     },
     {
+      "group": "电视剧轮播",
+      "count": 26
+    },
+    {
+      "group": "经典剧场",
+      "count": 23
+    },
+    {
+      "group": "少儿动漫",
+      "count": 20
+    },
+    {
+      "group": "历年春晚",
+      "count": 58
+    },
+    {
       "group": "斗鱼轮播",
-      "count": 121
+      "count": 103
     },
     {
       "group": "虎牙轮播",
-      "count": 294
+      "count": 291
     },
     {
       "group": "B站轮播",
-      "count": 6
+      "count": 5
     },
     {
       "group": "相声小品与音乐",
-      "count": 18
+      "count": 13
     },
     {
       "group": "综合轮播",
-      "count": 15
+      "count": 9
     }
   ],
   "discovered_github_repos": [
     {
-      "repo": "akiralereal/iptv",
-      "stars": 3421,
-      "pushed_at": "2026-12-17",
+      "repo": "qist/tvbox",
+      "stars": 13978,
+      "pushed_at": "2026-12-18",
       "files": [
-        "IPTV.m3u",
-        "from-the-web/from-the-web.m3u"
+        "ITV.txt",
+        "livex.m3u",
+        "tvlive.txt",
+        "tvboxtv.txt"
       ]
     },
     {
       "repo": "hujingguang/ChinaIPTV",
       "stars": 2198,
-      "pushed_at": "2026-12-17",
+      "pushed_at": "2026-12-18",
       "files": [
         "HunanTV1.m3u8",
         "HunanTV2.m3u8",
@@ -75,19 +77,9 @@
       ]
     },
     {
-      "repo": "best-fan/iptv-sources",
-      "stars": 1192,
-      "pushed_at": "2026-12-17",
-      "files": [
-        "cn_pay.m3u8",
-        "cn_cctv.m3u8",
-        "cn_province.m3u8"
-      ]
-    },
-    {
       "repo": "Supprise0901/TVBox_live",
       "stars": 1075,
-      "pushed_at": "2026-12-17",
+      "pushed_at": "2026-12-18",
       "files": [
         "live.txt",
         "Tv_search/🇭🇰港台.txt",
@@ -97,8 +89,8 @@
     },
     {
       "repo": "cluntop/tvbox",
-      "stars": 816,
-      "pushed_at": "2026-12-17",
+      "stars": 815,
+      "pushed_at": "2026-12-18",
       "files": [
         "lib/4gtv.txt",
         "lib/iptv.m3u",
@@ -107,30 +99,9 @@
       ]
     },
     {
-      "repo": "xiongjian83/TvBox",
-      "stars": 722,
-      "pushed_at": "2026-12-17",
-      "files": [
-        "live.m3u",
-        "TVB官方app源码.txt",
-        "18/18live.txt"
-      ]
-    },
-    {
-      "repo": "yangxiaoge/tvbox_cust",
-      "stars": 665,
-      "pushed_at": "2026-12-17",
-      "files": [
-        "tvbox/live.txt",
-        "tvbox/live2.txt",
-        "tvbox/self_use.txt",
-        "scripts/notification/1900-2100.txt"
-      ]
-    },
-    {
       "repo": "CCSH/IPTV",
       "stars": 622,
-      "pushed_at": "2026-12-17",
+      "pushed_at": "2026-12-18",
       "files": [
         "live.txt",
         "live_lite.m3u",
@@ -138,30 +109,20 @@
       ]
     },
     {
-      "repo": "euzu/tuliprox",
-      "stars": 618,
-      "pushed_at": "2026-12-17",
+      "repo": "atsushi444/iptv",
+      "stars": 311,
+      "pushed_at": "2026-12-18",
       "files": [
-        "config/user.txt",
-        "plugins/examples/matrix-notifier/demo/input.m3u",
-        "plugins/examples/sports-enricher/demo/playlist.m3u"
-      ]
-    },
-    {
-      "repo": "lubin776/tvbox-api-backup",
-      "stars": 538,
-      "pushed_at": "2026-12-17",
-      "files": [
-        "livelist.txt",
-        "tvbox/live/MV.txt",
-        "tvbox/live/优选.txt",
-        "tvbox/live/划了.txt"
+        "tv.m3u",
+        "channel/CN.txt",
+        "channel/live.txt",
+        "organize/All.txt"
       ]
     },
     {
       "repo": "doms9/iptv",
       "stars": 309,
-      "pushed_at": "2026-12-17",
+      "pushed_at": "2026-12-18",
       "files": [
         "M3U8/TV.m3u8",
         "M3U8/base.m3u8",
@@ -172,7 +133,7 @@
     {
       "repo": "adminouyang/231006",
       "stars": 266,
-      "pushed_at": "2026-12-17",
+      "pushed_at": "2026-12-18",
       "files": [
         "tvbox/影视线路.txt",
         "tvbox/网络名家.txt",
@@ -181,33 +142,86 @@
       ]
     },
     {
-      "repo": "torysuper/IPTV-P",
-      "stars": 114,
-      "pushed_at": "2026-12-17",
+      "repo": "abusaeeidx/Mrgify-BDIX-IPTV",
+      "stars": 156,
+      "pushed_at": "2026-12-18",
       "files": [
-        "CCTV.m3u",
-        "CNTV.m3u",
-        "IPTV.m3u"
+        "playlist.m3u"
       ]
     },
     {
-      "repo": "schumijo/iptv",
-      "stars": 107,
-      "pushed_at": "2026-12-17",
+      "repo": "4yt1k/m3u-autoupdate",
+      "stars": 44,
+      "pushed_at": "2026-12-18",
       "files": [
-        "playlists/iptv/fr.m3u8",
-        "playlists/francetv/ina.m3u8",
-        "playlists/iptv/fr_plex.m3u8",
-        "playlists/francetv/arte.m3u8"
+        "output/result.m3u",
+        "output/result.txt",
+        "output/user_result.m3u",
+        "output/user_result.txt"
       ]
     },
     {
-      "repo": "alantang1977/iptv_api",
-      "stars": 97,
-      "pushed_at": "2026-12-17",
+      "repo": "saeidrahmanbd/BDIX-IPTV",
+      "stars": 33,
+      "pushed_at": "2026-12-18",
       "files": [
-        "output/live_ipv4.txt",
-        "demo.txt"
+        "IPTV-Playlist.m3u",
+        "International-Playlist.m3u"
+      ]
+    },
+    {
+      "repo": "xiongjian83/TV1",
+      "stars": 33,
+      "pushed_at": "2026-12-18",
+      "files": [
+        "output/result.m3u",
+        "output/result.txt",
+        "output/ipv4/result.m3u",
+        "output/ipv4/result.txt"
+      ]
+    },
+    {
+      "repo": "80947108/guovin",
+      "stars": 30,
+      "pushed_at": "2026-12-18",
+      "files": [
+        "output/result.m3u",
+        "output/result.txt",
+        "output/ipv4/result.m3u",
+        "output/ipv4/result.txt"
+      ]
+    },
+    {
+      "repo": "abusaeeidx/T-Sports-Playlist-Auto-Update",
+      "stars": 21,
+      "pushed_at": "2026-12-18",
+      "files": [
+        "ns_player.m3u",
+        "ott_navigator.m3u",
+        "combine_playlist.m3u",
+        "universal_player.m3u"
+      ]
+    },
+    {
+      "repo": "Ethan-Men/8159-TV",
+      "stars": 21,
+      "pushed_at": "2026-12-18",
+      "files": [
+        "output/user_result.m3u",
+        "output/user_result.txt",
+        "output/ipv4/result.m3u",
+        "output/ipv4/result.txt"
+      ]
+    },
+    {
+      "repo": "zzq1234567890/tvbox1",
+      "stars": 20,
+      "pushed_at": "2026-12-18",
+      "files": [
+        "lib/biptv.txt",
+        "1.txt",
+        "2.txt",
+        "df1.m3u"
       ]
     }
   ],
