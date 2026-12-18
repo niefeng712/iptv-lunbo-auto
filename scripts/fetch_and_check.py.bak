@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# TEMPLATE_VERSION: 14
+# TEMPLATE_VERSION: 15
 """Daily IPTV & Carousel (轮播) scraper: dynamic GitHub high-star & recently-updated discovery, Douyu/Huya/Bilibili/Carousel full crawl, short-VOD & overseas 0%-buffer VPS filtering, FLV H.264/HEVC CodecID=12 filter, per-host rate-limited ffmpeg verification, scientific sorting, and top-3 fastest mirror selection."""
 
 import asyncio
@@ -1036,20 +1036,23 @@ async def verify_sustained_playback(
                     return {**item, "valid": False, "reason": f"ffmpeg {type(exc).__name__}"}
             return {**item, "valid": False, "reason": last_fail_reason}
 
-HUYA_ROOM_RE = re.compile(r"/huya/\d+(?:\.flv|\.m3u8)?(?:\?|$)", re.IGNORECASE)
-DEFAULT_ACCELERATOR_BASE = "https://lb.lym.loc.cc"
 
-def wrap_stream_url(url: str, accelerator_base: str = DEFAULT_ACCELERATOR_BASE) -> str:
+HUYA_ROOM_RE = re.compile(r"/huya/\d+(?:\.flv|\.m3u8)?(?:\?|$)", re.IGNORECASE)
+
+
+def wrap_stream_url(url: str, accelerator_base: str = "") -> str:
     raw = (url or "").strip()
     if not raw or "/__stream" in raw:
         return raw
+    base = (accelerator_base or "").strip().rstrip("/")
+    if not base:
+        return raw
     if not HUYA_ROOM_RE.search(raw):
         return raw
-    base = (accelerator_base or DEFAULT_ACCELERATOR_BASE).rstrip("/")
     return f"{base}/__stream?u={quote(raw, safe='')}"
 
 
-def write_m3u(path: Path, items: list[dict[str, Any]], accelerator_base: str = DEFAULT_ACCELERATOR_BASE) -> None:
+def write_m3u(path: Path, items: list[dict[str, Any]], accelerator_base: str = "") -> None:
     lines = ["#EXTM3U"]
     for item in items:
         group = item["group"].replace('"', "'")
@@ -1064,7 +1067,7 @@ def write_m3u(path: Path, items: list[dict[str, Any]], accelerator_base: str = D
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def write_txt(path: Path, items: list[dict[str, Any]], accelerator_base: str = DEFAULT_ACCELERATOR_BASE) -> None:
+def write_txt(path: Path, items: list[dict[str, Any]], accelerator_base: str = "") -> None:
     grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for item in items:
         grouped[item["group"]].append(item)
@@ -1363,11 +1366,18 @@ async def main() -> None:
                             "is_carousel": is_carousel,
                         })
 
-        carousel_candidates = [m for mirrors in carousel_by_key.values() for m in mirrors]
-        other_keys = list(other_by_key.keys())[:max_other_programs]
+        carousel_candidates = [m for mirrors in carousel_by_key.values() for m in mirrors][:max_total]
+        other_keys = sorted(
+            other_by_key.keys(),
+            key=lambda k: (
+                tv_sort_key(other_by_key[k][0])[0],
+                0 if has_cjk(other_by_key[k][0]["name"]) else 1,
+                tv_sort_key(other_by_key[k][0])[1:],
+            ),
+        )[:max_other_programs]
         other_candidates = [m for k in other_keys for m in other_by_key[k][:4]]
 
-        candidates = (carousel_candidates + other_candidates)[:max_total]
+        candidates = carousel_candidates + other_candidates
         print(
             f"[INFO] Distinct carousel programs={len(carousel_by_key)}, distinct TV channels={len(other_keys)}, total checks={len(candidates)}"
         )
@@ -1530,8 +1540,8 @@ async def main() -> None:
 
     invalid_carousel = [r for r in results if not r.get("valid") and r["is_carousel"]]
     invalid_all = [r for r in results if not r.get("valid")]
+
     accel = (config.get("accelerator_base") or "").strip().rstrip("/")
-    
     write_m3u(DIST_DIR / "lunbo.m3u", valid_carousel, accelerator_base=accel)
     write_txt(DIST_DIR / "lunbo.txt", valid_carousel, accelerator_base=accel)
     write_m3u(DIST_DIR / "all.m3u", valid_all, accelerator_base=accel)
