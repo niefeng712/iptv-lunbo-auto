@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# TEMPLATE_VERSION: 15
+# TEMPLATE_VERSION: 16
 """Daily IPTV & Carousel (轮播) scraper: dynamic GitHub high-star & recently-updated discovery, Douyu/Huya/Bilibili/Carousel full crawl, short-VOD & overseas 0%-buffer VPS filtering, FLV H.264/HEVC CodecID=12 filter, per-host rate-limited ffmpeg verification, scientific sorting, and top-3 fastest mirror selection."""
 
 import asyncio
@@ -92,6 +92,7 @@ FAKE_URL_MARKERS = (
     ":35455/",
     ":54321/",
     "astar.cc.cd/huya/",
+    "astar.cc.cd/migu/",
     "4gtv.cnlive.club",
     "nctv.top",
     "lxajh.top",
@@ -131,6 +132,77 @@ TV_GROUP_ORDER = {
     "港澳台频道": 4,
     "地方台频道": 5,
 }
+
+MAJOR_WEISHI_ORDER = {
+    "湖南卫视": 1, "浙江卫视": 2, "江苏卫视": 3, "东方卫视": 4, "北京卫视": 5,
+    "广东卫视": 6, "深圳卫视": 7, "安徽卫视": 8, "山东卫视": 9, "河南卫视": 10,
+    "湖北卫视": 11, "四川卫视": 12, "重庆卫视": 13, "黑龙江卫视": 14, "辽宁卫视": 15,
+    "东南卫视": 16, "云南卫视": 17, "陕西卫视": 18, "天津卫视": 19, "广西卫视": 20,
+    "河北卫视": 21, "山西卫视": 22, "吉林卫视": 23, "江西卫视": 24, "贵州卫视": 25,
+    "甘肃卫视": 26, "宁夏卫视": 27, "青海卫视": 28, "新疆卫视": 29, "西藏卫视": 30,
+    "内蒙古卫视": 31, "海南卫视": 32, "海峡卫视": 33, "三沙卫视": 34, "兵团卫视": 35,
+    "大湾区卫视": 36, "厦门卫视": 37, "延边卫视": 38, "农林卫视": 39, "康巴卫视": 40,
+}
+
+TV_NOISE_SUFFIX_RE = re.compile(
+    r"(?:超高清|超清|高清|标清|蓝光|hevc|h265|h264|hdr\d*|hlg源?|fhd|uhd|1080p?|720p?|480p?|50fps|60fps|25p|30p|60p|\d+m(?:bps)?|咪咕|央视频|移动|电信|联通|广电|组播|单播|ipv[46]|备用\d*|备\d*|线路\d*|频道|测试\d*|源\d*|hd\d*|sd\d*)+$",
+    re.I,
+)
+
+TV_WEISHI_ALIASES = {
+    "上海卫视": "东方卫视",
+    "福建卫视": "东南卫视",
+    "福建东南卫视": "东南卫视",
+    "内蒙卫视": "内蒙古卫视",
+    "新疆兵团卫视": "兵团卫视",
+}
+
+PRESERVED_URL_QUERY_KEYS = frozenset({
+    "id", "channel", "ch", "vid", "stream", "room", "cid", "tv", "name", "code", "playid",
+})
+
+PREFERRED_TV_SOURCES = (
+    "best-fan",
+    "hujingguang",
+    "vbskycn",
+    "fanmingming",
+    "herberthe",
+    "yuechan",
+    "ngo5",
+)
+
+PREFERRED_TV_HOST_HINTS = (
+    "cztv.com",
+    "bestv.cn",
+    "cgtn.com",
+    "kcdnvip.com",
+    "myalicdn.com",
+    "aliplus",
+    "gslb",
+    "zohi.tv",
+    "cntv.cn",
+    "cctv.com",
+    "miguvideo.com",
+    "snrtv.com",
+    "sztv.com",
+    "gdtv.cn",
+    "jstv.com",
+    "hntv.tv",
+    "ahtv.cn",
+    "jxntv.cn",
+    "hljtv.com",
+    "hebtv.com",
+    "nmtv.cn",
+    "sxrtv.com",
+)
+
+LOW_PRIORITY_TV_HOST_HINTS = (
+    ".edu.cn",
+    ":35455",
+    ":54321",
+    "101.35.240.114",
+    "175.8.28.207",
+)
 
 MULTILIVE_CAROUSEL_GROUPS = {
     "一起看", "互动点播", "主机一起看", "影视", "轮播", "放映", "影音",
@@ -250,6 +322,51 @@ def canonical_program_key(name: str) -> str:
     return s or name.lower()
 
 
+def canonical_tv_key(name: str) -> str:
+    s = EMOJI_RE.sub("", name).lower().strip()
+    s = BRACKET_TAG_RE.sub("", s)
+    s_compact = re.sub(r"[\s\-_·•/\\|:：,，.。!！?？]+", "", s)
+
+    if re.match(r"^cctv0?4k(?:[\da-z\u4e00-\u9fff]*)?$", s_compact) and "16" not in s_compact:
+        return "cctv4k"
+    if re.match(r"^cctv0?8k(?:[\da-z\u4e00-\u9fff]*)?$", s_compact):
+        return "cctv8k"
+    m_euro_amer = re.match(r"^cctv0?4.*?(欧洲|美洲).*$", s_compact)
+    if m_euro_amer:
+        return f"cctv4{m_euro_amer.group(1)}"
+    if re.match(r"^cctv0?5(?:\+|plus|体育赛事)", s_compact):
+        return "cctv5+"
+    m_cctv_num = re.match(r"^cctv0*(1[0-7]|[1-9])(.*)$", s_compact)
+    if m_cctv_num:
+        num = int(m_cctv_num.group(1))
+        tail = m_cctv_num.group(2) or ""
+        if not tail or re.match(r"^(?:综合|财经|综艺|中文国际|国际|体育|电影|国防军事|军事|电视剧|纪录|记录|科教|戏曲|社会与法|法制|新闻|少儿|音乐|奥林匹克|农业农村|4k|超高清|高清|标清|蓝光|hevc|h26[45]|hdr\d*|hlg源?|fhd|uhd|1080p?|720p?|50fps|60fps|25p|30p|\d+m|咪咕|央视频|备用|备|线路|频道|源|hd|sd)", tail):
+            return f"cctv{num}"
+
+    if "cctv" in s_compact:
+        cleaned_cctv = TV_NOISE_SUFFIX_RE.sub("", s_compact)
+        return cleaned_cctv or s_compact
+
+    if s_compact.startswith("cgtn"):
+        cleaned_cgtn = TV_NOISE_SUFFIX_RE.sub("", s_compact)
+        if cleaned_cgtn in ("cgtn", "cgtnenglish", "cgtn英语", "cgtn新闻", "cgtnnews"):
+            return "cgtn"
+        if "纪录" in cleaned_cgtn or "记录" in cleaned_cgtn or "doc" in cleaned_cgtn:
+            return "cgtn纪录"
+        return cleaned_cgtn or "cgtn"
+
+    if "卫视" in s_compact:
+        m_ws = re.match(r"^(.+?卫视)(.*)$", s_compact)
+        if m_ws:
+            ws_base = m_ws.group(1)
+            ws_tail = m_ws.group(2) or ""
+            stripped_tail = TV_NOISE_SUFFIX_RE.sub("", re.sub(r"(?:4k|8k)", "", ws_tail))
+            if not stripped_tail:
+                return TV_WEISHI_ALIASES.get(ws_base, ws_base)
+
+    return canonical_program_key(name)
+
+
 def is_broadcast_tv_channel(name: str, raw_group: str, url: str) -> bool:
     u_low = url.lower()
     if any(p in u_low for p in CAROUSEL_PLATFORM_HINTS):
@@ -266,16 +383,14 @@ def is_broadcast_tv_channel(name: str, raw_group: str, url: str) -> bool:
 def normalize_tv_group(name: str, raw_group: str) -> str:
     n = name.lower()
     g = raw_group.lower()
-    if any(k in n for k in ("chc", "东森", "龙华", "天映", "凤凰电影", "星空", "美亚", "西部电影", "影视频道", "卡酷", "金鹰卡通", "炫动", "优漫", "嘉佳", "少儿", "纪录", "记录", "discovery", "动物", "rt doc", "cctv6", "cctv8", "cctv9", "cctv14", "cctv音乐", "cctv戏曲")) or "4k" in n or "8k" in n or "4k" in g:
-        if any(k in n for k in ("东森", "龙华", "天映", "凤凰", "tvb", "翡翠", "明珠", "中视", "华视", "民视", "公视", "台视", "三立", "年代")):
-            return "港澳台频道"
-        return "影视与特色台"
-    if any(k in n or k in g for k in ("tvb", "翡翠", "明珠", "凤凰", "港澳台", "中视", "华视", "民视", "公视", "台视", "三立", "年代")):
+    if any(k in n or k in g for k in ("tvb", "翡翠", "明珠", "凤凰", "港澳台", "中视", "华视", "民视", "公视", "台视", "三立", "年代", "东森", "龙华", "天映", "美亚", "星空")):
         return "港澳台频道"
-    if "cctv" in n or "cgtn" in n or "央视" in g:
+    if "cctv" in n or "cgtn" in n or "央视" in n:
         return "央视频道"
-    if "卫视" in n or "卫视" in g:
+    if "卫视" in n:
         return "卫视频道"
+    if any(k in n for k in ("chc", "西部电影", "影视频道", "卡酷", "金鹰卡通", "炫动", "优漫", "嘉佳", "少儿", "纪录", "记录", "discovery", "动物", "rt doc", "4k", "8k")) or "4k" in g:
+        return "影视与特色台"
     return "地方台频道"
 
 
@@ -329,14 +444,47 @@ def program_sort_key(item: dict[str, Any]) -> tuple[int, int, str, int, float]:
     return (group_pri, year_num, pkey, route_rank, -float(item.get("speed_score") or 0.0))
 
 
-def tv_sort_key(item: dict[str, Any]) -> tuple[int, int, str, int]:
+def tv_sort_key(item: dict[str, Any]) -> tuple[int, int, int, str, int]:
     group = item["group"]
     group_pri = TV_GROUP_ORDER.get(group, 99)
-    m_cctv = re.search(r"cctv[^\d]*(\d+)", item["name"], re.I)
-    cctv_num = int(m_cctv.group(1)) if m_cctv else 999
-    pkey = item.get("program_key") or canonical_program_key(item["name"])
+    pkey = item.get("program_key") or canonical_tv_key(item["name"])
+    sub_num = 999
+    sub_tie = 0
+    if group == "央视频道":
+        if pkey == "cctv4k":
+            sub_num = 18
+        elif pkey == "cctv8k":
+            sub_num = 19
+        elif pkey.startswith("cgtn"):
+            sub_num = 20
+        elif pkey == "cctv5+":
+            sub_num = 5
+            sub_tie = 1
+        elif pkey == "cctv4欧洲":
+            sub_num = 4
+            sub_tie = 1
+        elif pkey == "cctv4美洲":
+            sub_num = 4
+            sub_tie = 2
+        else:
+            m_cctv = re.search(r"cctv[^\d]*(\d+)", pkey, re.I)
+            if m_cctv:
+                sub_num = int(m_cctv.group(1))
+    elif group == "卫视频道":
+        sub_num = MAJOR_WEISHI_ORDER.get(pkey, 999)
     route_rank = int(item.get("route_rank") or 1)
-    return (group_pri, cctv_num, pkey, route_rank)
+    return (group_pri, sub_num, sub_tie, pkey, route_rank)
+
+
+def tv_mirror_priority(item: dict[str, Any]) -> tuple[int, int, int, int]:
+    url_low = (item.get("url") or "").lower()
+    src_low = (item.get("source") or "").lower()
+    is_low_host = 1 if any(h in url_low for h in LOW_PRIORITY_TV_HOST_HINTS) else 0
+    is_pref_src = 0 if any(s in src_low for s in PREFERRED_TV_SOURCES) else 1
+    is_pref_host = 0 if any(h in url_low for h in PREFERRED_TV_HOST_HINTS) else 1
+    is_https = 0 if url_low.startswith("https://") else 1
+    is_hls = 0 if ".m3u8" in url_low else 1
+    return (is_low_host, is_pref_src, is_pref_host, is_https + is_hls)
 
 
 def pick_best_display_name(items: list[dict[str, Any]]) -> str:
@@ -348,6 +496,23 @@ def pick_best_display_name(items: list[dict[str, Any]]) -> str:
         return (has_noise, len(n), n)
 
     return min(pool, key=name_rank)
+
+
+def pick_best_tv_display_name(items: list[dict[str, Any]]) -> str:
+    non_numeric = [it["name"] for it in items if not is_numeric_label(it["name"])]
+    pool = non_numeric or [it["name"] for it in items]
+    tv_noise_tokens = (
+        "[", "(", "【", "线路", "备用", "备", "_",
+        "咪咕", "央视频", "超清", "高清", "标清", "蓝光",
+        "50fps", "60fps", "25p", "hlg", "8m", "10m", "hdr", "hevc", "源",
+    )
+
+    def tv_name_rank(n: str) -> tuple[int, int, str]:
+        n_low = n.lower()
+        noise_score = sum(1 for tok in tv_noise_tokens if tok in n_low)
+        return (noise_score, len(n), n)
+
+    return min(pool, key=tv_name_rank)
 
 
 def safe_urlparse(url: str):
@@ -366,7 +531,17 @@ def normalize_final_url(url: str) -> str:
     parsed = safe_urlparse(url)
     if not parsed:
         return url.lower()
-    return f"{parsed.scheme}://{parsed.netloc}{parsed.path}".lower()
+    base = f"{parsed.scheme}://{parsed.netloc}{parsed.path}".lower()
+    if parsed.query:
+        qs = parse_qs(parsed.query, keep_blank_values=False)
+        kept = []
+        for k in sorted(qs.keys(), key=str.lower):
+            k_low = k.lower()
+            if k_low in PRESERVED_URL_QUERY_KEYS and qs[k]:
+                kept.append(f"{k_low}={qs[k][0].strip().lower()}")
+        if kept:
+            return f"{base}?{'&'.join(kept)}"
+    return base
 
 
 def has_fake_marker(url: str) -> bool:
@@ -1346,7 +1521,7 @@ async def main() -> None:
                     else normalize_tv_group(display_name, item["group"])
                 )
                 enriched_item = {**item, "name": display_name, "group": norm_group}
-                prog_key = canonical_program_key(display_name)
+                prog_key = canonical_program_key(display_name) if is_carousel else canonical_tv_key(display_name)
                 bucket = carousel_by_key if is_carousel else other_by_key
                 existing = bucket[prog_key]
 
@@ -1358,8 +1533,10 @@ async def main() -> None:
                     for x in existing
                 }
                 new_host = parsed_url.netloc
-                if len(existing) < max_mirrors:
-                    if new_host not in existing_hosts or len(existing) < 5:
+                bucket_cap = max_mirrors if is_carousel else max(max_mirrors * 6, 48)
+                same_host_cap = 5 if is_carousel else 12
+                if len(existing) < bucket_cap:
+                    if new_host not in existing_hosts or len(existing) < same_host_cap:
                         bucket[prog_key].append({
                             **enriched_item,
                             "program_key": prog_key,
@@ -1367,15 +1544,57 @@ async def main() -> None:
                         })
 
         carousel_candidates = [m for mirrors in carousel_by_key.values() for m in mirrors][:max_total]
-        other_keys = sorted(
-            other_by_key.keys(),
-            key=lambda k: (
-                tv_sort_key(other_by_key[k][0])[0],
-                0 if has_cjk(other_by_key[k][0]["name"]) else 1,
-                tv_sort_key(other_by_key[k][0])[1:],
-            ),
-        )[:max_other_programs]
-        other_candidates = [m for k in other_keys for m in other_by_key[k][:4]]
+
+        tv_buckets_by_group: dict[str, list[tuple[str, dict[str, Any], list[dict[str, Any]]]]] = defaultdict(list)
+        for k, mirrors in other_by_key.items():
+            sorted_mirrors = sorted(mirrors, key=tv_mirror_priority)
+            rep_name = pick_best_tv_display_name(sorted_mirrors)
+            rep_group = normalize_tv_group(rep_name, sorted_mirrors[0]["group"])
+            rep_item = {**sorted_mirrors[0], "name": rep_name, "group": rep_group, "program_key": k}
+            tv_buckets_by_group[rep_group].append((k, rep_item, sorted_mirrors))
+
+        for grp, entries in tv_buckets_by_group.items():
+            entries.sort(
+                key=lambda entry: (
+                    0 if (has_cjk(entry[1]["name"]) or "cctv" in entry[1]["name"].lower() or "cgtn" in entry[1]["name"].lower()) else 1,
+                    tv_sort_key(entry[1]),
+                )
+            )
+
+        tv_group_quotas = {
+            "央视频道": 55,
+            "卫视频道": 75,
+            "影视与特色台": 45,
+            "港澳台频道": 45,
+            "地方台频道": max_other_programs,
+        }
+        selected_tv_entries: list[tuple[str, str, list[dict[str, Any]]]] = []
+        selected_tv_keys: set[str] = set()
+
+        for grp in ("央视频道", "卫视频道", "影视与特色台", "港澳台频道", "地方台频道"):
+            quota = tv_group_quotas.get(grp, 40)
+            for k, _rep_item, sorted_mirrors in tv_buckets_by_group.get(grp, [])[:quota]:
+                if len(selected_tv_entries) >= max_other_programs:
+                    break
+                if k not in selected_tv_keys:
+                    selected_tv_keys.add(k)
+                    selected_tv_entries.append((k, grp, sorted_mirrors))
+
+        if len(selected_tv_entries) < max_other_programs:
+            for grp in ("央视频道", "卫视频道", "港澳台频道", "影视与特色台", "地方台频道"):
+                for k, _rep_item, sorted_mirrors in tv_buckets_by_group.get(grp, []):
+                    if len(selected_tv_entries) >= max_other_programs:
+                        break
+                    if k not in selected_tv_keys:
+                        selected_tv_keys.add(k)
+                        selected_tv_entries.append((k, grp, sorted_mirrors))
+
+        other_keys = [k for k, _, _ in selected_tv_entries]
+        other_candidates = [
+            m
+            for _, grp, sorted_mirrors in selected_tv_entries
+            for m in sorted_mirrors[: (8 if grp in ("央视频道", "卫视频道") else 4)]
+        ]
 
         candidates = carousel_candidates + other_candidates
         print(
@@ -1524,9 +1743,19 @@ async def main() -> None:
             mirrors,
             key=lambda m: (-m.get("speed_score", 0.0), m.get("latency_ms", 9999)),
         )
-        base_display_name = pick_best_display_name(ranked)
+        base_display_name = pick_best_tv_display_name(ranked)
         unified_group = normalize_tv_group(base_display_name, ranked[0]["group"])
-        for idx, item in enumerate(ranked[:max_keep_per_program]):
+        chosen_other: list[dict[str, Any]] = []
+        seen_other_final_norms: set[str] = set()
+        for m in ranked:
+            fn = m.get("final_norm") or m["url"]
+            if fn in seen_other_final_norms and len(chosen_other) >= 1:
+                continue
+            seen_other_final_norms.add(fn)
+            chosen_other.append(m)
+            if len(chosen_other) >= max_keep_per_program:
+                break
+        for idx, item in enumerate(chosen_other):
             entry = dict(item)
             entry["group"] = unified_group
             entry["route_rank"] = idx + 1

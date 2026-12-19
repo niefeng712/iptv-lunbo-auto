@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# TEMPLATE_VERSION: 16
+# TEMPLATE_VERSION: 17
 """Daily IPTV & Carousel (轮播) scraper: dynamic GitHub high-star & recently-updated discovery, Douyu/Huya/Bilibili/Carousel full crawl, short-VOD & overseas 0%-buffer VPS filtering, FLV H.264/HEVC CodecID=12 filter, per-host rate-limited ffmpeg verification, scientific sorting, and top-3 fastest mirror selection."""
 
 import asyncio
@@ -204,6 +204,15 @@ LOW_PRIORITY_TV_HOST_HINTS = (
     "175.8.28.207",
 )
 
+PINNED_TVB_XINGHE_MIRRORS = (
+    "http://cdn5.163189.xyz/163189/tvbxh",
+    "https://cdn6.cc.cd/163189/tvbxh",
+    "http://cdn5.163189.xyz/163189/tvbxh2",
+    "https://cdn3.indevs.in/stream/live/tvbxh/",
+    "http://r.jdshipin.com/Voac4",
+)
+PINNED_TVB_XINGHE_LOGO = "https://epg.112114.xyz/logo/TVB%E6%98%9F%E6%B2%B3.png"
+
 MULTILIVE_CAROUSEL_GROUPS = {
     "一起看", "互动点播", "主机一起看", "影视", "轮播", "放映", "影音",
     "电影", "电视剧", "动漫", "纪录片",
@@ -363,6 +372,9 @@ def canonical_tv_key(name: str) -> str:
             stripped_tail = TV_NOISE_SUFFIX_RE.sub("", re.sub(r"(?:4k|8k)", "", ws_tail))
             if not stripped_tail:
                 return TV_WEISHI_ALIASES.get(ws_base, ws_base)
+
+    if s_compact in ("tvb星河", "tvb星河台", "tvb无线星河", "无线星河", "无线星河台", "星河台", "星河频道"):
+        return "tvb星河"
 
     return canonical_program_key(name)
 
@@ -1589,12 +1601,40 @@ async def main() -> None:
                         selected_tv_keys.add(k)
                         selected_tv_entries.append((k, grp, sorted_mirrors))
 
+        existing_xinghe_urls = {m["url"].strip() for m in other_by_key.get("tvb星河", [])}
+        pinned_xinghe_items: list[dict[str, Any]] = []
+        for xh_url in PINNED_TVB_XINGHE_MIRRORS:
+            if xh_url not in existing_xinghe_urls:
+                existing_xinghe_urls.add(xh_url)
+                pinned_xinghe_items.append({
+                    "name": "TVB星河",
+                    "group": "港澳台频道",
+                    "logo": PINNED_TVB_XINGHE_LOGO,
+                    "source": "pinned-tvb-xinghe",
+                    "url": xh_url,
+                    "ua": "",
+                    "program_key": "tvb星河",
+                    "is_carousel": False,
+                })
+
         other_keys = [k for k, _, _ in selected_tv_entries]
         other_candidates = [
             m
             for _, grp, sorted_mirrors in selected_tv_entries
             for m in sorted_mirrors[: (8 if grp in ("央视频道", "卫视频道") else 4)]
         ]
+        # Ensure TVB星河 is always checked with its verified mirrors without affecting any other channel's selection
+        checked_xinghe_urls = {m["url"].strip() for m in other_candidates if m.get("program_key") == "tvb星河"}
+        extra_xinghe_pool = pinned_xinghe_items + sorted(other_by_key.get("tvb星河", []), key=tv_mirror_priority)
+        for m in extra_xinghe_pool:
+            m_url = m["url"].strip()
+            if m_url not in checked_xinghe_urls:
+                checked_xinghe_urls.add(m_url)
+                other_candidates.append(m)
+                if len(checked_xinghe_urls) >= 8:
+                    break
+        if "tvb星河" not in selected_tv_keys and extra_xinghe_pool:
+            other_keys.append("tvb星河")
 
         candidates = carousel_candidates + other_candidates
         print(
@@ -1623,7 +1663,9 @@ async def main() -> None:
                 target_programs[r["final_norm"]].add(r["program_key"])
 
         shared_fallback_urls = {
-            norm_url for norm_url, pkeys in target_programs.items() if len(pkeys) >= 3
+            norm_url
+            for norm_url, pkeys in target_programs.items()
+            if len(pkeys) >= 3 and not all("星河" in pk for pk in pkeys)
         }
         if shared_fallback_urls:
             print(f"[INFO] Blacklisted {len(shared_fallback_urls)} shared fallback placeholder URLs")
@@ -1743,8 +1785,8 @@ async def main() -> None:
             mirrors,
             key=lambda m: (-m.get("speed_score", 0.0), m.get("latency_ms", 9999)),
         )
-        base_display_name = pick_best_tv_display_name(ranked)
-        unified_group = normalize_tv_group(base_display_name, ranked[0]["group"])
+        base_display_name = "TVB星河" if pkey == "tvb星河" else pick_best_tv_display_name(ranked)
+        unified_group = "港澳台频道" if pkey == "tvb星河" else normalize_tv_group(base_display_name, ranked[0]["group"])
         chosen_other: list[dict[str, Any]] = []
         seen_other_final_norms: set[str] = set()
         for m in ranked:
