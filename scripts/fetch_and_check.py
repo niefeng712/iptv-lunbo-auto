@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# TEMPLATE_VERSION: 19
+# TEMPLATE_VERSION: 20
 """Daily IPTV & Carousel (轮播) scraper: dynamic GitHub high-star & recently-updated discovery, Douyu/Huya/Bilibili/Carousel full crawl, short-VOD & overseas 0%-buffer VPS filtering, FLV H.264/HEVC CodecID=12 filter, per-host rate-limited ffmpeg verification, scientific sorting, and top-3 fastest mirror selection."""
 
 import asyncio
@@ -8,6 +8,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import time
 from collections import Counter, defaultdict
 from datetime import datetime, timezone, timedelta
@@ -1100,6 +1101,35 @@ async def probe_mp4_duration_sec(url: str, ua: str) -> float | None:
     return None
 
 
+def detect_ffmpeg_hls_info() -> tuple[str, list[str]]:
+    if not shutil.which("ffmpeg"):
+        return "", []
+    ver = ""
+    hls_args: list[str] = []
+    try:
+        vp = subprocess.run(["ffmpeg", "-version"], capture_output=True, text=True, timeout=5)
+        if vp.stdout:
+            ver = vp.stdout.splitlines()[0].strip()[:120]
+    except Exception:
+        pass
+    try:
+        hp = subprocess.run(["ffmpeg", "-h", "demuxer=hls"], capture_output=True, text=True, timeout=5)
+        help_txt = (hp.stdout or "") + "\n" + (hp.stderr or "")
+        if "allowed_extensions" in help_txt:
+            hls_args.extend(["-allowed_extensions", "ALL"])
+        if "allowed_segment_extensions" in help_txt:
+            hls_args.extend(["-allowed_segment_extensions", "ALL"])
+        if "extension_picky" in help_txt:
+            hls_args.extend(["-extension_picky", "0"])
+    except Exception:
+        pass
+    return ver, hls_args
+
+
+FFMPEG_VERSION_STR = ""
+FFMPEG_HLS_ARGS: list[str] = []
+
+
 async def verify_sustained_playback(
     semaphore: asyncio.Semaphore,
     host_sems: dict[str, asyncio.Semaphore],
@@ -1127,7 +1157,7 @@ async def verify_sustained_playback(
                         or ".m3u8" in url.lower()
                         or ".m3u8" in str(item.get("final_norm") or "").lower()
                     )
-                    hls_args = ["-allowed_extensions", "ALL"] if is_hls_stream else []
+                    hls_args = (["-f", "hls"] + FFMPEG_HLS_ARGS) if (is_hls_stream and FFMPEG_HLS_ARGS) else (["-f", "hls"] if item.get("is_hls") else [])
                     proc = await asyncio.create_subprocess_exec(
                         "ffmpeg",
                         "-v", "error",
@@ -1156,9 +1186,10 @@ async def verify_sustained_playback(
                         return {**item, "valid": False, "reason": last_fail_reason}
 
                     elapsed = max(0.1, time.monotonic() - started)
-                    err_text = stderr.decode("utf-8", errors="ignore").lower()
+                    err_raw = stderr.decode("utf-8", errors="ignore").strip().replace("\n", " ")
+                    err_text = err_raw.lower()
                     if proc.returncode != 0:
-                        last_fail_reason = "ffmpeg decode error"
+                        last_fail_reason = f"ffmpeg decode error: {err_raw[:220]}" if err_raw else f"ffmpeg decode error (rc={proc.returncode})"
                         if attempt == 0 and ("prematurely" in err_text or "input/output error" in err_text):
                             await asyncio.sleep(0.6)
                             continue
@@ -1633,15 +1664,24 @@ async def main() -> None:
             for _, grp, sorted_mirrors in selected_tv_entries
             for m in sorted_mirrors[: (8 if grp in ("央视频道", "卫视频道") else 4)]
         ]
-        # Ensure TVB星河 is always checked with its verified mirrors without affecting any other channel's selection
-        checked_xinghe_urls = {m["url"].strip() for m in other_candidates if m.get("program_key") == "tvb星河"}
+        # Ensure TVB星河 is always checked with its verified mirrors (deduplicated) without affecting any other channel's selection
+        checked_xinghe_urls: set[str] = set()
+        other_candidates_clean: list[dict[str, Any]] = []
+        for m in other_candidates:
+            if m.get("program_key") == "tvb星河":
+                mu = m["url"].strip()
+                if mu in checked_xinghe_urls:
+                    continue
+                checked_xinghe_urls.add(mu)
+            other_candidates_clean.append(m)
+        other_candidates = other_candidates_clean
         extra_xinghe_pool = pinned_xinghe_items + sorted(other_by_key.get("tvb星河", []), key=tv_mirror_priority)
         for m in extra_xinghe_pool:
             m_url = m["url"].strip()
             if m_url not in checked_xinghe_urls:
                 checked_xinghe_urls.add(m_url)
                 other_candidates.append(m)
-                if len(checked_xinghe_urls) >= 8:
+                if len(checked_xinghe_urls) >= 10:
                     break
         if "tvb星河" not in selected_tv_keys and extra_xinghe_pool:
             other_keys.append("tvb星河")
@@ -1706,10 +1746,12 @@ async def main() -> None:
             await asyncio.gather(*(_resolve_one(r) for r in to_resolve), return_exceptions=True)
 
     # Sustained 4.5-second real video decode verification via ffmpeg (with per-host throttling):
+    global FFMPEG_VERSION_STR, FFMPEG_HLS_ARGS
     ffmpeg_path = shutil.which("ffmpeg")
     surviving = [r for r in results if r.get("valid")]
     if ffmpeg_path and surviving:
-        print(f"[INFO] Running 4.5s continuous ffmpeg playback test on {len(surviving)} surviving streams...")
+        FFMPEG_VERSION_STR, FFMPEG_HLS_ARGS = detect_ffmpeg_hls_info()
+        print(f"[INFO] Running 4.5s continuous ffmpeg playback test ({FFMPEG_VERSION_STR}, hls_args={FFMPEG_HLS_ARGS}) on {len(surviving)} surviving streams...")
         ff_sem = asyncio.Semaphore(int(config.get("ffmpeg_concurrency", 14)))
         ff_host_sems: dict[str, asyncio.Semaphore] = {}
         verified = await asyncio.gather(*(verify_sustained_playback(ff_sem, ff_host_sems, r) for r in surviving))
@@ -1881,6 +1923,8 @@ async def main() -> None:
         "avg_speed_kbps": avg_speed_kbps,
         "top_carousel_groups": top_carousel_groups,
         "discovered_github_repos": discovered_repos_summary,
+        "ffmpeg_version": FFMPEG_VERSION_STR,
+        "ffmpeg_hls_args": FFMPEG_HLS_ARGS,
         "tvb_xinghe_debug": tvb_xinghe_debug,
         "links": {
             "accelerated_lunbo_m3u": f"{accel_base}/dist/lunbo.m3u" if accel_base else "",
