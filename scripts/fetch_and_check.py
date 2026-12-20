@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# TEMPLATE_VERSION: 17
+# TEMPLATE_VERSION: 18
 """Daily IPTV & Carousel (轮播) scraper: dynamic GitHub high-star & recently-updated discovery, Douyu/Huya/Bilibili/Carousel full crawl, short-VOD & overseas 0%-buffer VPS filtering, FLV H.264/HEVC CodecID=12 filter, per-host rate-limited ffmpeg verification, scientific sorting, and top-3 fastest mirror selection."""
 
 import asyncio
@@ -998,7 +998,9 @@ async def check_stream(
 
                         text_head = first_chunk.decode("utf-8", errors="ignore")
                         is_vod_file = False
+                        is_hls_stream = False
                         if "#EXTM3U" in text_head:
+                            is_hls_stream = True
                             rest = await resp.content.read(524288)
                             playlist_text = text_head + rest.decode("utf-8", errors="ignore")
                             seg_ok, seg_reason, seg_kbps, resolved_m3u, is_endlist = await probe_hls_playlist_and_segment(
@@ -1064,6 +1066,7 @@ async def check_stream(
                             "redirects": redirects,
                             "final_norm": final_norm,
                             "is_vod_file": is_vod_file,
+                            "is_hls": is_hls_stream,
                         }
                 except Exception as exc:
                     last_err = type(exc).__name__
@@ -1119,12 +1122,19 @@ async def verify_sustained_playback(
             for attempt in range(2):
                 started = time.monotonic()
                 try:
+                    is_hls_stream = (
+                        bool(item.get("is_hls"))
+                        or ".m3u8" in url.lower()
+                        or ".m3u8" in str(item.get("final_norm") or "").lower()
+                    )
+                    hls_args = ["-allowed_extensions", "ALL"] if is_hls_stream else []
                     proc = await asyncio.create_subprocess_exec(
                         "ffmpeg",
                         "-v", "error",
                         "-nostats",
                         "-threads", "1",
                         "-progress", "pipe:1",
+                        *hls_args,
                         "-user_agent", ua,
                         "-rw_timeout", "6000000",
                         "-i", url,
