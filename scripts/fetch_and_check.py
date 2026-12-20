@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# TEMPLATE_VERSION: 18
+# TEMPLATE_VERSION: 19
 """Daily IPTV & Carousel (轮播) scraper: dynamic GitHub high-star & recently-updated discovery, Douyu/Huya/Bilibili/Carousel full crawl, short-VOD & overseas 0%-buffer VPS filtering, FLV H.264/HEVC CodecID=12 filter, per-host rate-limited ffmpeg verification, scientific sorting, and top-3 fastest mirror selection."""
 
 import asyncio
@@ -871,7 +871,7 @@ async def probe_hls_playlist_and_segment(
         try:
             async with session.get(
                 first_entry_url,
-                headers={"User-Agent": user_agent},
+                headers={"User-Agent": user_agent, "Accept": "*/*", "Accept-Encoding": "identity"},
                 timeout=aiohttp.ClientTimeout(total=6.5, sock_connect=3.0, sock_read=4.5),
                 allow_redirects=True,
             ) as sub_resp:
@@ -896,7 +896,7 @@ async def probe_hls_playlist_and_segment(
         seg_start = time.monotonic()
         async with session.get(
             first_entry_url,
-            headers={"User-Agent": user_agent},
+            headers={"User-Agent": user_agent, "Accept": "*/*", "Accept-Encoding": "identity"},
             timeout=aiohttp.ClientTimeout(total=6.5, sock_connect=3.0, sock_read=4.5),
             allow_redirects=True,
         ) as seg_resp:
@@ -968,7 +968,7 @@ async def check_stream(
                     timeout = aiohttp.ClientTimeout(total=timeout_sec, sock_connect=3.5, sock_read=4.5)
                     async with session.get(
                         url,
-                        headers={"User-Agent": ua, "Accept": "*/*"},
+                        headers={"User-Agent": ua, "Accept": "*/*", "Accept-Encoding": "identity"},
                         timeout=timeout,
                         allow_redirects=True,
                     ) as resp:
@@ -1852,6 +1852,20 @@ async def main() -> None:
     raw_base = f"https://raw.githubusercontent.com/{owner}/{repo}/main"
     accel_base = f"{accel}/{raw_base}" if accel else ""
 
+    tvb_xinghe_debug = [
+        {
+            "url": r.get("url", ""),
+            "valid": bool(r.get("valid")),
+            "reason": str(r.get("reason") or "ok"),
+            "latency_ms": r.get("latency_ms"),
+            "speed_kbps": r.get("speed_kbps"),
+            "final_norm": r.get("final_norm", ""),
+        }
+        for r in results
+        if r.get("program_key") == "tvb星河"
+    ]
+    print(f"[INFO] TVB星河 check summary: {json.dumps(tvb_xinghe_debug, ensure_ascii=False)}")
+
     report = {
         "updated_at_cst": now_cst,
         "total_candidates": len(seen_urls),
@@ -1867,6 +1881,7 @@ async def main() -> None:
         "avg_speed_kbps": avg_speed_kbps,
         "top_carousel_groups": top_carousel_groups,
         "discovered_github_repos": discovered_repos_summary,
+        "tvb_xinghe_debug": tvb_xinghe_debug,
         "links": {
             "accelerated_lunbo_m3u": f"{accel_base}/dist/lunbo.m3u" if accel_base else "",
             "accelerated_lunbo_txt": f"{accel_base}/dist/lunbo.txt" if accel_base else "",
