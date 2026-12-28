@@ -1,5 +1,4 @@
 电影轮播,#genre#
-1930年代经典电影,https://live.ottiptv.cc/yy/1356363815
 TVB亚洲武侠,https://cdn6.cc.cd/163189/yzwx
 《武林外传》武侠,https://live.ottiptv.cc/yy/1394000563
 上虞文化影院,http://l.cztvcloud.com/channels/lantian/SXshangyu2/720p.m3u8
@@ -7,24 +6,21 @@ TVB亚洲武侠,https://cdn6.cc.cd/163189/yzwx
 亚洲武侠,http://php.jdshipin.com/TVOD/iptv.php?id=yzwx
 侏罗纪世界-国外科幻大片合集,https://live.ottiptv.cc/yy/1382736851
 刘德华,http://173.208.234.146/live/vlldh.m3u8
-刘德华 [线路2],https://lb.lym.loc.cc/__stream?u=http%3A%2F%2Flive.metshop.top%2Fhuya%2F11342424%3Fcdn%3Dalicdn
-刘德华 [线路3],https://vd2.bdstatic.com/mda-ni103pry5e4aqk39/sc/cae_h264/1662084584421447983/mda-ni103pry5e4aqk39.mp4
+刘德华 [线路2],https://vd2.bdstatic.com/mda-ni103pry5e4aqk39/sc/cae_h264/1662084584421447983/mda-ni103pry5e4aqk39.mp4
+刘德华 [线路3],https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11342424
 功夫小子进城,https://live.ottiptv.cc/yy/1382749890
 动作大片,https://live.ottiptv.cc/yy/1354888739
 动作电影咪咕,http://112.92.129.96:9898/hls/119/index.m3u8
-动作电影咪咕 [线路2],http://330459.xyz:8188/rtp/225.1.1.215:5002
-动作电影咪咕 [线路3],http://lysj.aylzline.top:8899/rtp/225.1.2.215:11428
-北京IPTV淘电影,http://123.117.173.7:8118/rtp/239.3.1.250:8001
+动作电影咪咕 [线路2],http://lysj.aylzline.top:8899/rtp/225.1.2.215:11428
+动作电影咪咕 [线路3],https://mursor.ottiptv.cc/yy/1382736809
 华数动作影院,http://123.117.173.7:8118/rtp/239.3.1.92:4120
 华数喜剧影院,http://123.117.173.7:8118/rtp/239.3.1.91:4120
 华数家庭影院,http://123.117.173.7:8118/rtp/239.3.1.93:4120
 华数经典电影,http://123.117.173.7:8118/rtp/239.3.1.195:9024
 句容影院,http://jrlive.jrntv.com/live/_definst_/yingshis/chunklist_w1994429382.m3u8?zjiangsd
+史诗级科幻电影-阿凡达,https://live.ottiptv.cc/yy/1382735577
 叶问1-4-甄子丹,https://live.ottiptv.cc/yy/1382745176
-周星驰,http://173.208.234.146/live/vlzxc.m3u8
-周星驰 [线路2],https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11342412
-周星驰 [线路3],https://lb.lym.loc.cc/__stream?u=http%3A%2F%2Flive.metshop.top%2Fhuya%2F11336587%3Fcdn%3Dalicdn
-周润发,http://198.204.228.26/live/lbzrf.m3u8
+周润发,http://192.151.150.154/live/lbzrf.m3u8
 周润发 [线路2],http://63.141.230.178:82/gslb/zbdq5.m3u8?id=lbzrf
 喜剧影院,http://173.208.234.146/live/vlxjyy.m3u8
 喜剧影院 [线路2],http://74.91.26.218:82/live/vlxjyy.m3u8
@@ -35,42 +31,30 @@ TVB亚洲武侠,https://cdn6.cc.cd/163189/yzwx
 夏洛特烦恼-国内电影-喜剧,https://live.ottiptv.cc/yy/1354936201
 岳云鹏宋小宝也来演电影了？,https://live.ottiptv.cc/yy/1354926612
 怪兽出没-大脚怪2,https://live.ottiptv.cc/yy/1382736859
-成龙,http://173.208.234.146/live/vlcl.m3u8
-成龙 [线路2],https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11342386
-成龙 [线路3],http://192.151.150.154/live/lbcl.m3u8
 成龙系列,https://live.ottiptv.cc/yy/1354888751
 林正英,http://173.208.234.146/live/vllzy.m3u8
-林正英 [线路2],https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11342421
+林正英 [线路2],http://107.150.60.122/live/lblzy.m3u8
 林正英 [线路3],http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hylzy
 林正英经典,https://live.ottiptv.cc/yy/1351505899
-洪金宝,http://173.208.234.146/live/vlhjb.m3u8
-洪金宝 [线路2],https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11279251
 海王-院线大片,https://live.ottiptv.cc/yy/1354936142
 淘电影,http://114.254.36.150:8888/rtp/239.3.1.250:8001
-淘电影 [线路2],http://36.110.54.118:866/hls/21/index.m3u8
-港片 喜剧 动作,https://live.ottiptv.cc/yy/1355480591
 漫画解说,https://mursor.ottiptv.cc/yy/1382735568
+热血战争巨作,https://live.ottiptv.cc/yy/1382745087
 燃爆动作片,https://live.ottiptv.cc/yy/1382736801
 猩球崛起-怪兽片合集,https://live.ottiptv.cc/yy/1354930181
 现代战争教科书神作,https://live.ottiptv.cc/yy/1382735571
 珍珠港-电影,https://live.ottiptv.cc/yy/1354936234
-电影百团大战,https://live.ottiptv.cc/yy/1382736871
-电影_盗墓,https://lbds.us.ci/21059552
 科幻电影,https://live.ottiptv.cc/yy/1354930209
-科幻片：来看神奇的地球,https://live.ottiptv.cc/yy/1354930897
 精彩动作电影享不停,https://live.ottiptv.cc/yy/1382736809
 精武英雄-李连杰主演经典动作片,https://live.ottiptv.cc/yy/1382736873
 经典大片合集,https://live.ottiptv.cc/yy/1382749895
-解说_科幻梦工场,https://lbds.us.ci/15152155
 许光汉主演喜剧大片,https://live.ottiptv.cc/yy/1382736825
 电影_许氏三杰,https://lbds.us.ci/11602033
 谈判专家,https://live.metshop.top/yy/1382735560
 赌神 港片 喜剧,https://live.ottiptv.cc/yy/1355112116
-电影_赛车,https://lbds.us.ci/11279247
 超炫科幻大片,https://live.ottiptv.cc/yy/1382736840
 速度与激情系列！-精彩大片,https://live.ottiptv.cc/yy/1382736911
 邵氏动作,http://38.75.136.137:98/gslb/dsdqpub/lbssdz.m3u8?auth=testpub
-邵氏喜剧,http://38.75.136.137:98/gslb/dsdqpub/lbssxj.m3u8?auth=testpub
 金牌喜剧班,https://live.ottiptv.cc/yy/1354889009
 院线动作大片,https://live.ottiptv.cc/yy/1382736900
 震撼！国内功夫大片,https://live.ottiptv.cc/yy/1382736902
@@ -78,7 +62,8 @@ TVB亚洲武侠,https://cdn6.cc.cd/163189/yzwx
 韩国电影2,https://stream.ads.ottera.tv/playlist.m3u8?network_id=743
 高分动作片——创可贴,https://live.ottiptv.cc/yy/1382735568
 高分经典动作片,https://live.ottiptv.cc/yy/1382749944
-黄渤电影,https://lbds.us.ci/11352876
+电影_黑帮片,https://lbds.us.ci/11336719
+电影_黑帮片 [线路2],https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11336719
 黑衣人1、2—动作喜剧大片,https://live.ottiptv.cc/yy/1354930936
 电影黑豹,https://live.ottiptv.cc/yy/1382736816
 �逋鞠盗�-国产喜剧,https://live.ottiptv.cc/yy/1382736856
@@ -89,14 +74,14 @@ Astr剧集,http://php.jdshipin.com:8880/TVOD/iptv.php?id=aod
 三国演义,http://173.208.234.146/live/vlsgyy.m3u8
 三国演义 [线路2],https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11602081
 三国演义 [线路3],https://live.metshop.top/yy/1354936241
-三国演义94年经典版,https://live.ottiptv.cc/yy/1354936241
 上海滩,https://txmov2.a.kwimgs.com/upic/2021/02/22/22/BMjAyMTAyMjIyMjU2NDFfMTI0MzE0NjMyOF80NDg1MDgzMTY5NF8yXzM=_b_B35aa4e9376173041991a9a379ff4ac56.mp4
 上海滩 [线路2],https://live.metshop.top/yy/1382745184
 仙剑风云再起,https://live.ottiptv.cc/yy/1354933556
 【新三国】吕布,https://live.ottiptv.cc/yy/1382851459
+哈利波特全集,https://lunbo.ottiptv.cc/yy/1382745105
 国产家庭电视剧-如果岁月可回头,https://live.ottiptv.cc/yy/1382736883
 天龙八部,https://txmov2.a.kwimgs.com/upic/2021/02/26/11/BMjAyMTAyMjYxMTAwNTBfNDAzMDAxOTlfNDUwNDcyNzM5MTRfMF8z_b_B75ed716649c36f65fc2354f75dba47a5.mp4
-天龙八部 [线路2],https://lbds.us.ci/20985816
+天龙八部 [线路2],https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F20985816
 孙红雷经典电视剧-二炮手,https://live.ottiptv.cc/yy/1354930964
 少年包青天美黑之旅,https://live.ottiptv.cc/yy/1354936141
 康熙王朝,http://173.208.234.146/live/lbkangxiwc.m3u8
@@ -105,11 +90,10 @@ Astr剧集,http://php.jdshipin.com:8880/TVOD/iptv.php?id=aod
 新白娘子传奇-女神赵雅芝,https://live.ottiptv.cc/yy/1354930969
 武林外传,http://173.208.234.146/live/lbwlwz.m3u8
 武林外传 [线路2],https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F30080141
+武林外传 [线路3],https://live.ottiptv.cc/yy/1355344777
 流金岁月-经典港剧,https://live.ottiptv.cc/yy/1382736891
-港片动作,https://live.metshop.top/yy/1355480591
+港剧-警犬巴打,https://live.ottiptv.cc/yy/1354932397
 燕双鹰,https://live.ottiptv.cc/yy/1354143942
-爱情公寓,http://173.208.234.146/live/vlaqgy.m3u8
-爱情公寓 [线路2],https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11336726
 父母爱情,http://173.208.234.146/live/lbfumuaiqing.m3u8
 父母爱情 [线路2],https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11602071
 神医喜来乐,https://live.metshop.top/yy/1382714119
@@ -119,46 +103,44 @@ Astr剧集,http://php.jdshipin.com:8880/TVOD/iptv.php?id=aod
 纪晓岚,https://live.metshop.top/yy/1382781415
 纪晓岚 [线路2],https://live.ottiptv.cc/yy/1354143978
 缺宅男女-精彩港剧,https://live.ottiptv.cc/yy/1382745088
-苦乐村官,https://lunbo.ottiptv.cc/yy/1382736864
 西游记后传,https://live.metshop.top/yy/1353392400
 西游记后传 [线路2],https://live.ottiptv.cc/yy/1382736846
+迷网-警匪悬疑港剧,https://live.ottiptv.cc/yy/1354888747
 郝蕾演绎-情满四合院,https://live.ottiptv.cc/yy/1382745089
+金玉满堂：精彩港剧,https://live.ottiptv.cc/yy/1382736881
 钟馗传说,https://live.metshop.top/yy/1382736839
 雍正王朝,http://173.208.234.146/live/lbyongzhengwc.m3u8
 雍正王朝 [线路2],https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11342439
 雍正王朝 [线路3],https://live.ottiptv.cc/yy/1356043620
 非常保镖-经典港剧,https://live.ottiptv.cc/yy/1382736903
 高分港剧合集,https://live.ottiptv.cc/yy/1382735542
+鹊刀门,https://live.metshop.top/yy/1355344777
 黄大妮-电视剧,https://live.ottiptv.cc/yy/1354930904
 
 经典剧场,#genre#
 4K视频[刷新就是新内容],http://xjj1.716888.xyz/fenlei/4k/4k.php
 Y+剧场台咪咕,http://hms3659nc3747353871.live.aikan.miguvideo.com/PLTV/88888888/224/3221230226/1.m3u8?tenantId=8601&accountinfo=~~V2.0~SSxnh2gPZaV_9wZMz86ofwc38bf04ecfc078f584095a9c6e91b9e1~3twbaBwUaqzfkJ5qW9C0gp1C11OJXhanim-P8XrfoHFX-jV3R0FL2wbo-VR8pOhzd5938d01ed8f640cebb709a281e7b1d3~ExtInfo9W1qynAo8QtSBzK-JlHBbQ3bb1f3410d135b117fdf58086980a86d:20240603131532:UTC,c864060416ccf5986b3e5940417477879245774,117.148.130.144,20240603131532,4444444684,c864060416ccf5986b3e5940417477879245774,-1,0,1,,,2,1000000201,,,2,23,0,241,9ec0a2dcdcfd4259318d50a38cde552c,,,1,1,140151867,END&fbl=
 上海都市剧场,http://124.165.232.26:8082/rtp/226.0.2.81:8560
-上海都市剧场 [线路2],http://124.165.232.26:8084/rtp/226.0.2.81:8560
+上海都市剧场 [线路2],http://124.165.232.26:8085/rtp/226.0.2.81:8560
 北京IPTV淘剧场,http://123.117.173.7:8118/rtp/239.3.1.95:8001
 华数军旅剧场,http://123.117.173.7:8118/rtp/239.3.1.68:4120
 华数城市剧场,http://123.117.173.7:8118/rtp/239.3.1.67:4120
 华数武侠剧场,http://123.117.173.7:8118/rtp/239.3.1.90:4120
 华数热播剧场,http://123.117.173.7:8118/rtp/239.3.1.194:9020
 古装剧场,http://123.117.173.7:8118/rtp/239.3.1.69:4120
-怀旧剧场,http://107.150.60.122/live/hjjc.m3u8
+怀旧剧场,http://198.204.228.26/live/hjjc.m3u8
+怀旧剧场 [线路2],http://38.75.136.137:98/gslb/dsdqpub/hjjc.m3u8?auth=testpub
 欢笑剧场,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hxjchd
 武搏世界,http://8.138.7.223/so/tool/live/20261205082241_00027.m3u8
 水浒传,http://173.208.234.146/live/vlshz.m3u8
-第一剧场,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=dyjc
+第一剧场,http://38.75.136.137:98/gslb/dsdqpub/dyjc.m3u8?auth=testpub
 第一剧场 [线路2],http://192.151.150.154/live/dyjc.m3u8
-第一剧场 [线路3],http://38.75.136.137:98/gslb/dsdqpub/dyjc.m3u8?auth=testpub
 网络热曲[刷新就是新内容],https://188sp.711888.xyz/188/video.php
-西游记,http://173.208.234.146/live/vlxyj.m3u8
-西游记 [线路2],https://txmov2.a.kwimgs.com/bs3/video-hls/5239093806671579134_hlsb.m3u8
-西游记 [线路3],https://lb.lym.loc.cc/__stream?u=http%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F20985836
-都市剧场,http://192.151.150.154/live/dsjchd.m3u8
-重温经典,http://101.35.240.114:88/live.php?id=重温经典
+都市剧场,http://173.208.212.130:8181/1080p/dsjchd.m3u8
+都市剧场 [线路2],http://38.75.136.137:98/gslb/dsdqpub/dsjchd.m3u8?auth=testpub
 闯关东,http://173.208.234.146/live/lbchuangguandong.m3u8
-风云剧场,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=fyjc
-风云剧场 [线路2],http://192.151.150.154/live/fyjc.m3u8
-风云剧场 [线路3],http://38.75.136.137:98/gslb/dsdqpub/fyjc.m3u8?auth=testpub
+闯关东 [线路2],https://live.ottiptv.cc/yy/1383546866
+风云剧场,http://198.204.228.26/live/fyjc.m3u8
 
 少儿动漫,#genre#
 EBS少儿,http://ebsonairios.ebs.co.kr/ebsutablet500k/_definst_/tablet500k/chunklist_w1965791004.m3u8
@@ -167,7 +149,7 @@ EBS少儿,http://ebsonairios.ebs.co.kr/ebsutablet500k/_definst_/tablet500k/chunk
 冰雪王国里的童话,http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/3b291326cf2648cd8119f5facf9e3b92/1200.m3u8
 动漫,https://live.ottiptv.cc/yy/1354143938
 动漫秀场,http://180.154.73.187:58888/rtp/233.18.204.46:5140
-北京纪实科教,http://38.75.136.137:98/gslb/dsdqpub/btv3.m3u8?auth=testpub
+北京纪实科教,http://107.150.60.122/live/btv3.m3u8
 华数动画,http://123.117.173.7:8118/rtp/239.3.1.80:4120
 华数少儿动画,http://123.117.173.7:8118/rtp/239.3.1.199:9000
 反转星球,https://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/3ccdecc7d6e341c1920ad4eac5d82f38/1200.m3u8
@@ -178,12 +160,16 @@ EBS少儿,http://ebsonairios.ebs.co.kr/ebsutablet500k/_definst_/tablet500k/chunk
 大头儿子-03,https://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/1a86eb58a9e04c34a87f8c883932cfa2/1200.m3u8
 大头儿子-04,https://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/46e4d00d85fe4287b54c8015de46e102/1200.m3u8
 小动物的森林童话,http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/321727074edc4cf69b5b205111569205/1200.m3u8
+海南少儿,http://hainan.lbds.us.ci/?id=7
 灌篮高手,https://live.metshop.top/yy/1382735626
+熊出没之探险日记S1-国漫,https://lunbo.ottiptv.cc/yy/1354930977
 熊大熊二,https://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/1733da751de64e6e910abda889d87a26/1200.m3u8
 狮子王国,https://newcntv.qcloudcdn.com/asp/hls/850/0303000a/3/default/c2e7e767f3144bed959ef20b8b961fe5/850.m3u8
 猪侠英雄,https://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/0f03b08bc7b042358144617000fd2931/1200.m3u8
+猫和老鼠,https://lbds.us.ci/11352879
 童话般的雨林,http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/a1672972c0b742239237bb1686ba0745/1200.m3u8
 童话般的雨林 [线路2],http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/8e99e3c9f38340a98fb79b36ab1c863f/1200.m3u8
+进来 陪你看动漫,https://live.ottiptv.cc/yy/1352866135
 韩国EBS少儿童,http://ebsonairios.ebs.co.kr/ebsutablet500k/_definst_/tablet500k/chunklist_w1965791004.m3u8?zshijd
 
 历年春晚,#genre#
@@ -225,108 +211,109 @@ EBS少儿,http://ebsonairios.ebs.co.kr/ebsutablet500k/_definst_/tablet500k/chunk
 春晚2022,https://alimov2.a.kwimgs.com/upic/2022/02/01/11/BMjAyMjAyMDExMTEwMjNfNDAzMDAxOTlfNjYzNzA4MTk4NzNfMF8z_b_B898cc7ddd0025bf54ddb18ec1f723c84.mp4
 2024年春晚,https://p2.bdstatic.com/rtmp.liveshow.lss-user.baidubce.com/live/stream_bduid_6488563992_8982723413/merged_1707497046297_88536_25144_41936.m3u8
 春晚2025,https://res.cctvnews.cctv.com/video/3005/record/cctv/merge1/133396667284143308839013005/8fbd6180bdef4da19f6155cf6b4652e1-4.m3u8
-贾玲春晚小品,https://live.ottiptv.cc/yy/1382736720
 
 斗鱼轮播,#genre#
-1900影剧室-【1900影剧室】精讲剧场,https://astar.cc.cd/douyu/7796193
-3030相声小品-陈佩斯喜剧放映中,https://astar.cc.cd/douyu/9286868
-60帧极致蓝光,http://epg.112114.xyz/douyu/747764
-AD卡特王-怀旧服！王者AD卡特把把4杀5杀！,https://astar.cc.cd/douyu/11350921
-CSGO解说爱华-神人缔造局 14280,https://astar.cc.cd/douyu/14280
+3030相声小品,https://lunbo.ottiptv.cc/douyu/9286868
+baby丶贝贝-【贝贝】二营长你的意大利炮呢~开炮哈~,https://astar.cc.cd/douyu/431460
+Cloud猪-【1.5】陆三金，完整版，未删减，补拍,https://astar.cc.cd/douyu/527502
 dw151295068-神探狄仁杰,https://astar.cc.cd/douyu/12655359
 gslaini-贾队长搞笑抗战情景剧,https://astar.cc.cd/douyu/6997954
 JhZj丶天明-为夫私访记,https://astar.cc.cd/douyu/1006179
 J墨墨果果-僵尸放映厅,https://astar.cc.cd/douyu/12911106
+Only丶邵氏,https://live.ottiptv.cc/douyu/4246519
 Only丶邵氏-【经典剧场】经典武侠 动作 老剧你懂的,https://astar.cc.cd/douyu/4246519
 Poison丶冰冰-【冰】平安顺遂~~~,https://astar.cc.cd/douyu/74374
-PP看动漫-【樱木花道灌篮】PP动漫精彩解说,https://astar.cc.cd/douyu/9837291
+shalou88沙漏哥-X2仙剑邪道速通赛（any%）第一轮,https://astar.cc.cd/douyu/70249
+TSSS映画,https://live.ottiptv.cc/douyu/9749339
 一把钢刀镇斗虞-全网最清晰林正英僵尸道长,https://astar.cc.cd/douyu/7356023
+万事通熊猫,https://live.ottiptv.cc/douyu/7812810
 万事通熊猫-范闲：第二部什么时候可以播？,https://astar.cc.cd/douyu/7812810
 三国演义-top1-三国演义-top1的直播间,https://astar.cc.cd/douyu/12886210
-三国颜老师-新三国老三国鼎之轻重，何以问呼？,https://astar.cc.cd/douyu/12253936
 不接了466-本源怀旧24区,https://astar.cc.cd/douyu/11812760
-代娱说美剧-经典美剧解说，悬疑科幻惊悚,https://astar.cc.cd/douyu/9123570
 伊太刀刀-【女神金】一起来看剧啦！,https://astar.cc.cd/douyu/747764
-侃片大师兄-【科幻片】最专业的科幻片解说,https://astar.cc.cd/douyu/9338839
-刘哔电影-刘哔讲电影，东北话解说嘎嘎强,https://astar.cc.cd/douyu/2632223
-刘老师说电影-【刘老师】每天爆笑解说不断,https://astar.cc.cd/douyu/8317926
+电影刘油果-老刘带你看大片,https://astar.cc.cd/douyu/3985805
 剧能下饭鹰-燕双鹰の下饭专场：我赌你碗里没菜,https://astar.cc.cd/douyu/11931032
-动漫推荐i,https://live.ottiptv.cc/douyu/5187099
-半打星冰乐-失眠的时候听听下雨的声音吧,https://astar.cc.cd/douyu/7481383
-博然讲电影-带您走进博然的电影世界,https://astar.cc.cd/douyu/9561992
-喜剧电影笑不停-今日宜“哈哈哈哈哈”,https://astar.cc.cd/douyu/10298856
+只关于篮球的只老师,https://live.ottiptv.cc/douyu/9367541
+吸奇侠-已更新！聊聊武侠与江湖,https://astar.cc.cd/douyu/8986636
+嘴巴鼻子没有沟,https://live.ottiptv.cc/douyu/10217984
+圈踢动漫-漫威与DC，精彩有声漫画,https://astar.cc.cd/douyu/1952680
+堇姑娘-史剧解说洪武年间大案,https://astar.cc.cd/douyu/297689
+大黄喵吖-线上狄仁杰,https://astar.cc.cd/douyu/12392971
 天才大熊猫啊-搞笑段子日常更新 点点关注,https://astar.cc.cd/douyu/10646699
-奥雷卡尔克斯-【奥雷】带你看遍奇葩老电影,https://astar.cc.cd/douyu/1224356
-家热热热-团子怀旧第一天公,https://astar.cc.cd/douyu/12922707
-小小甜的骑士-【吐槽】吐槽一下，快乐一天,https://astar.cc.cd/douyu/9236042
+宇哥讲电影-已更新：宇哥带你几分钟看完一部好电影,https://astar.cc.cd/douyu/2104744
+安安601801-吃饭点到了,https://astar.cc.cd/douyu/11283504
+小毅主播e-（小毅）你的童年我的童年好像不一样,https://astar.cc.cd/douyu/11851549
 小毅主播K-（小毅)国内情景喜剧天花板,https://astar.cc.cd/douyu/12851401
 小毅主播q-(小毅）小毅剧场点播,https://astar.cc.cd/douyu/6906628
 小沫沫oO-[大自然纪录片]轮播,https://astar.cc.cd/douyu/4837387
-小片片说大片二台-【小片片】国产经典剧集专属直播间,https://astar.cc.cd/douyu/10011547
-小片片说大片-【片片】片荒的时候看片片,https://astar.cc.cd/douyu/4258555
 小猪优版剧院-跟着小猪一起看【热剧联播】,https://astar.cc.cd/douyu/10297898
-岚FLL-带您进入岚FL的动漫小屋,https://astar.cc.cd/douyu/9409703
+小约翰可汗,https://live.ottiptv.cc/douyu/9738854
+小陶气说动漫-【正在解说光头琦玉】饭点陪聊,https://astar.cc.cd/douyu/9527700
+小马哥说电影-小马哥说电影的直播间,https://astar.cc.cd/douyu/9396672
 帅帅的汪团-新游放映直播间,https://astar.cc.cd/douyu/4874542
 师落-家有诤子 不败其家,https://astar.cc.cd/douyu/6911044
+当幽兰剑遇上链子刀-元芳到底看不看,https://astar.cc.cd/douyu/6027991
+当燕双鹰遇见李元芳-【神 剧】的直播间,https://astar.cc.cd/douyu/3439096
+当铁手团遇到光复社-【神 剧】,https://astar.cc.cd/douyu/5875025
 往事vs随风1-美丽的孔雀公主,https://astar.cc.cd/douyu/3113309
 心底有场电影-在前行中阿,https://astar.cc.cd/douyu/12162069
 快看张不止-【快看张不止】带你看香港经典电影,https://astar.cc.cd/douyu/8413226
-怀旧游戏推荐-龙之谷启程手游可以玩啦，人气火爆,https://astar.cc.cd/douyu/12616484
-懒猫是只喵,https://live.ottiptv.cc/douyu/260322
-懒猫是只喵-懒猫 美食家 点播,https://astar.cc.cd/douyu/260322
-成龙历险纪-还有一件事,https://astar.cc.cd/douyu/2287949
-指缝里看电影-指缝君看大片,https://astar.cc.cd/douyu/9647834
-断水流-[三国战纪]这游戏好催眠啊,https://astar.cc.cd/douyu/14299
+斗鱼恐怖游戏合集-恐怖游戏全看【主播视频轮播】,https://astar.cc.cd/douyu/10401481
+我们可爱的程程-【斗鱼最强女团】Kpop女团点播直播间,https://astar.cc.cd/douyu/329667
 早川秋you-【早川秋】【本年有鱼弹幕观动画】,https://astar.cc.cd/douyu/12289484
+是个小可爱iiii-【饭店】我们把装蒜当美学来修炼的,https://astar.cc.cd/douyu/9650782
 智仗心-胡八一 ：胖子促发剧情,https://astar.cc.cd/douyu/5635000
 朔月OvO-全能人皇 在线点播~,https://astar.cc.cd/douyu/12066052
+果冻萌萌的丶-林正英混剪 各类电影剪辑混剪盘点系列,https://astar.cc.cd/douyu/9607934
 梦幻黄河-梦幻西游175五开,https://astar.cc.cd/douyu/12907847
-橙記Orange丶,https://live.ottiptv.cc/douyu/4549169
 橙記Orange丶-─「 橙記 最人气港剧间 」─,https://astar.cc.cd/douyu/4549169
-渔戈兄弟赶海,https://live.ottiptv.cc/douyu/9091847
-牛奶味的梦猪猪,https://live.ottiptv.cc/douyu/5261342
+浣茶茶-视频轮播中下午17来,https://astar.cc.cd/douyu/10607332
+灯泡兄弟影游谈-电影解说：了解不为人知的真实电影,https://astar.cc.cd/douyu/1690081
 牛奶味的梦猪猪-【超清3】人气港剧天地,https://astar.cc.cd/douyu/5261342
 狂拽酷炫-【贝爷】统治食物链顶端的男人~回来啦~！,https://astar.cc.cd/douyu/4332
 狄胖胖与李乖乖-狄仁杰:元芳你怎么看,https://astar.cc.cd/douyu/12183882
+猎奇笔记本-【影视/动作】那些操作猛如虎的精彩瞬间,https://astar.cc.cd/douyu/9627172
 猫咪天龙八部-天龙八部循环播放,https://astar.cc.cd/douyu/12879724
 甜漫妮666-【回首往事】仨房间画面同步显示,https://astar.cc.cd/douyu/1569773
-用户7262542242-冒险岛怀旧表弟直播间,https://astar.cc.cd/douyu/12910287
+用户2979576101,https://live.ottiptv.cc/douyu/9273031
+用户2979576101-经典小品相声乐不停,https://astar.cc.cd/douyu/9273031
+田浅浅w,https://live.ottiptv.cc/douyu/9747144
 疯狂小潴潴-【超清2】热门港剧天地,https://astar.cc.cd/douyu/5522351
+疯狂尛瀦瀦,https://live.ottiptv.cc/douyu/4290711
 疯狂尛瀦瀦-【超清1】经典港剧天地,https://astar.cc.cd/douyu/4290711
 白了个痴-正常开播，欢迎欢迎,https://astar.cc.cd/douyu/319576
+看电影了没V-【看电影了没】深度讲解电影,https://astar.cc.cd/douyu/9562616
 科幻动作经典喜剧,http://epg.112114.xyz/douyu/4332
 笨鸟最后飞-【童年记忆】小时候看过的【电视动画】,https://astar.cc.cd/douyu/7360064
 米尼影院-【米尼影院】经典电视剧,https://astar.cc.cd/douyu/7642724
 粤语电影丶-【粤语电影】粤电视剧 禁止弹幕报任何剧名,https://astar.cc.cd/douyu/1226741
 粮满了个仓-谦卑，学习，升华,https://astar.cc.cd/douyu/6173973
-纸鸢SomniumV-看动画听听歌,https://astar.cc.cd/douyu/9506782
+纪录片之家字幕组-看遍世界各地的纪录片,https://astar.cc.cd/douyu/8834003
+绿阿掌-爆笑解说各种动漫,https://astar.cc.cd/douyu/2365
 网神影厅-经典神剧！！,https://astar.cc.cd/douyu/508118
-老秦说秦-【红雷】经典电视剧精讲,https://astar.cc.cd/douyu/9650131
-老邪说电影-【吐槽】烂片的克星，老邪入驻啦,https://astar.cc.cd/douyu/9222870
+老烟斗鬼故事,https://live.ottiptv.cc/douyu/2337939
 聚聚聚一个月-【倍速播放】快乐会加倍！,https://astar.cc.cd/douyu/4105989
-脑袋大1937-《武侠剧》,https://astar.cc.cd/douyu/7655471
+胡椒粉的胡歌-【胡椒粉的胡歌】 你清高，你了不起！,https://astar.cc.cd/douyu/5448413
+胥渡吧直播号-【胥渡吧】经典搞笑 神配音~,https://astar.cc.cd/douyu/2040822
 芊艺Remix-世界之旅需要动力,https://astar.cc.cd/douyu/12804900
-苹果Zei妖,https://live.ottiptv.cc/douyu/2793084
+芙芙家的洗碗君-【洗碗君】 解说 爷青回！,https://astar.cc.cd/douyu/9446706
+花花与三猫CatLive,https://live.ottiptv.cc/douyu/7348194
 苹果Zei甜-【动漫】超燃 怀旧 经典,https://astar.cc.cd/douyu/1174353
 菜刀三国杀-继续战斗！ 160504,https://astar.cc.cd/douyu/160504
 菠萝屋SpongeBob-欢迎来到比基尼海滩,https://astar.cc.cd/douyu/12400977
 菠萝屋的海绵宝宝,https://live.ottiptv.cc/douyu/3949681
-菠萝屋的海绵宝宝-大星与海绵方块,https://astar.cc.cd/douyu/3949681
 萌小鬼-【萌小鬼】剧,https://astar.cc.cd/douyu/3928
 蓝翔新三国-【蓝翔】弹幕天团,https://astar.cc.cd/douyu/5908256
 解说小狼-小狼：都是故事,https://astar.cc.cd/douyu/97
-贝爷求生影视-荒野求生纪录片小天地,https://astar.cc.cd/douyu/9661369
-贾玲经典小品-贾玲经典小品的直播间,https://astar.cc.cd/douyu/10419541
+谁语说电影-【谁语Whospeak】精彩电影解说,https://astar.cc.cd/douyu/8705754
+贰哥电影-贰哥带你看电影,https://astar.cc.cd/douyu/9338867
 贾贵队长真男神-鼎香楼的故事,https://astar.cc.cd/douyu/299854
-赵本山经典小品-【全体起立】你的本山大叔超强来袭,https://astar.cc.cd/douyu/9817716
 过往1908-【李小龙】以无法为有法，以无限为有限,https://astar.cc.cd/douyu/8721095
-钟意嚼完唔松弟弟邊爐-[弟邊爐][粤语港剧]日常被举报能看就看,https://astar.cc.cd/douyu/8912325
-铁血影视汇-【经典武侠】时代的记忆！,https://astar.cc.cd/douyu/9649701
+邵氏影院,http://www.goodiptv.club/douyu/4246519
 飘洋过海来-祝大家马年大吉大利,https://astar.cc.cd/douyu/9548850
 飞天猪0v0-说相声的播间~欢迎大家~~,https://astar.cc.cd/douyu/12050981
-鯋鱼辰辰-【电视剧】本直播间由天使点播提供技术支持,https://astar.cc.cd/douyu/7623292
 龍組队长天昊-幸福的童年治愈一生，不幸的童年用一生治愈,https://astar.cc.cd/douyu/1487654
-龙馍馍UP,https://live.ottiptv.cc/douyu/1717648
+龙视本山快乐营-宋小宝早期经典作品，爆笑了家人们,https://astar.cc.cd/douyu/9374865
 
 虎牙轮播,#genre#
 4K花园,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F22188414
@@ -351,7 +338,6 @@ No1常在心,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhu
 SJ-倾甜,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F396729
 SMG吐槽担当,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11352961
 SMG开怀时刻,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11352908
-SMG最强大脑,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11352914
 super一拳超人,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F30080169
 S哥影视,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F24720260
 Time小时间,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F30080246
@@ -402,7 +388,7 @@ YJ-无语凝烟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2
 主播辣眼睛,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11352915
 主播黑猫,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11352896
 举重大能,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F30080144
-之而成冠毛,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F26355802
+之而成冠毛,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F26355802
 乌龙闯情关,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F26355767
 乔我说动漫频道,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F17941367
 九叔林正英,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F30631704
@@ -419,8 +405,8 @@ YJ-无语凝烟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2
 亚运体育7号台,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F136154
 亮剑,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F30080238
 亮哥讲电影,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F16144175
-亮哥讲电影2,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F29982687
-亮哥讲电影2 [线路2],https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F21059622
+亮哥讲电影2,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F21059622
+亮哥讲电影2 [线路2],https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F29982687
 [贾玲电影] 人活着，总得拼一次,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F30080235
 人狠话不多 王宝强经典电影！,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F30080251
 人类观察员love,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F29982628
@@ -435,11 +421,10 @@ YJ-无语凝烟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2
 伍德雅特,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F20985805
 余小二哦,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F10279885
 你是我的荣耀,https://lb.lym.loc.cc/__stream?u=http%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11352920
-你是我的荣耀 [线路2],https://lunbo.ottiptv.cc/yy/1354931488
 使臣响画轮,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F29465873
 依一不吃香菜,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F31307996
-倚天屠龙记,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F23734246
-倚天屠龙记 [线路2],https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11342403
+倚天屠龙记,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11342403
+倚天屠龙记 [线路2],https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F23734246
 假装,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11352948
 假面骑士干巴爹,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F29982654
 偶像在线,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F20432237
@@ -491,7 +476,7 @@ YJ-无语凝烟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2
 十八里铺大当家,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F21059562
 千与千寻的思考,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F21059592
 千绪小绘,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F29465867
-千里,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F20985776
+千里,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F20985776
 半斤七两,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F21241838
 华视-动作大片,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F23352535
 华视-喜剧大片,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F23352525
@@ -502,7 +487,6 @@ YJ-无语凝烟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2
 卓卓脑婆,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F27564478
 南中莫甘娜,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F26355789
 南柯寒梦,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F30080193
-南西视频,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F16913382
 南跃-俊轩,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F10299733
 印度高分电影 看阿三哥开挂,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F26355799
 危险犯罪电影 坚如磐石周处除三害,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F26355797
@@ -514,7 +498,6 @@ YJ-无语凝烟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2
 变形金刚,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F21059596
 变形金刚 [线路2],https://live.ottiptv.cc/yy/1382736803
 口袋妖怪COVER,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F21241789
-古个哒,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F31140717
 古古三十年,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F29982675
 古咕咕,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F29465875
 电影_古墓系列,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11352913
@@ -548,6 +531,9 @@ YJ-无语凝烟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2
 呆萌小岳岳,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11342398
 周周盘瓜,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F20985775
 周星星梦里的朱茵,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F21059587
+周星驰,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11342412
+周星驰 [线路2],https://lb.lym.loc.cc/__stream?u=http%3A%2F%2Flive.metshop.top%2Fhuya%2F11336587%3Fcdn%3Dalicdn
+周星驰 [线路3],http://173.208.234.146/live/vlzxc.m3u8
 周星驰--喜剧之王,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F30631741
 咔咔一顿玩,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F30824456
 哀是麦子的球迷,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F16162176
@@ -561,7 +547,7 @@ YJ-无语凝烟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2
 啵比小登西,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F29982615
 电影_喜乐影院,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F21059580
 电影喜剧专场,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11352877
-电影喜剧专场 [线路2],https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11602044
+电影喜剧专场 [线路2],https://lb.lym.loc.cc/__stream?u=http%3A%2F%2Flive.metshop.top%2Fhuya%2F11602044%3Fcdn%3Dalicdn
 喜剧之王周星驰经典电影 一起来看！！,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F30631741
 喜来乐狮子头,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F21059580
 喜羊羊与灰太狼,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F23865080
@@ -578,7 +564,6 @@ YJ-无语凝烟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2
 国外骗术艺术大赏！谁才是套路之王？,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F23903085
 国师名场面暴击！张艺谋电影全收录每帧都是教科书！,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F23863895
 国际化style,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F29982623
-圆圆元仔,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F30574220
 圆圆可爱妹,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F31311956
 圣逗事,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F18390254
 地狱ヽ妖妖,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11352869
@@ -641,7 +626,6 @@ YJ-无语凝烟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2
 娇妹,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11342404
 娜娜Q,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F20969125
 娥姐来了,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F23734234
-婧丶,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F26298751
 嫣然,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11601977
 电影嫣然影厅,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11601977
 嫩模下厨房,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F23735181
@@ -666,7 +650,7 @@ YJ-无语凝烟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2
 封神榜 [线路2],https://lb.lym.loc.cc/__stream?u=http%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F20432237
 射雕英雄传,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F23824164
 對君白蜥蜴,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F26355776
-小丑讲电影,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F16857432
+小丑讲电影,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F16857432
 小丛发疯ing,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F29982650
 小亮亮,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11342432
 小兔,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F30080214
@@ -701,6 +685,7 @@ YJ-无语凝烟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2
 小虎牙-aRGiVjLtcn,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F20985831
 小虎牙-cRh4SZBiun,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F880241
 小虎牙-DiBhnT8XDX,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F31119391
+小虎牙-gj0OAus6Bl,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F30826131
 小虎牙-JBo8XZZWSw,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11601965
 小虎牙-jPhz6R8hIC,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11352918
 小虎牙-kiffxZpWm5,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F31119378
@@ -708,10 +693,10 @@ YJ-无语凝烟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2
 小虎牙-pTSEbHriOn,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F23863796
 小虎牙-QGOoMx3C4k,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F20985822
 小虎牙-UJvLCU73jW,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F26355828
+小虎牙直播FM,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F29076690
 小轩,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11352899
 小迷糊,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F29580971
 小雅陪你看,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F30080225
-小饭事件簿,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F20985830
 尐饭团,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11352907
 少女乐手,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F21241786
 就爱看电视,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F21059545
@@ -733,7 +718,6 @@ YJ-无语凝烟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2
 庆余年,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11352960
 庆余年 [线路2],https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F29982639
 康熙微服私访记,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11342418
-康熙微服私访记 [线路2],https://live.ottiptv.cc/yy/1352811698
 延禧攻略,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F26355864
 开心喷火龙,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F23865148
 开船老湿基,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11342387
@@ -775,6 +759,9 @@ YJ-无语凝烟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2
 惊悚电影放映厅,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F26355795
 惟美,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11352885
 惡紫之奪氈酒,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F26355866
+成龙,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11342386
+成龙 [线路2],http://173.208.234.146/live/vlcl.m3u8
+成龙 [线路3],http://192.151.150.154/live/lbcl.m3u8
 成龙历险记|老司机,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11352946
 我们都爱笑,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11352882
 我叫Laughing哥,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F23734243
@@ -784,7 +771,7 @@ YJ-无语凝烟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2
 我才是打工人,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F23860039
 我摊牌啦 一起看热门大片,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F880261
 我是一颗小虎牙,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F21241841
-我是一颗小虎牙 [线路2],https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F21241840
+我是一颗小虎牙 [线路2],https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F21241844
 我是一颗小虎牙 [线路3],https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F21241815
 我是三三呀,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F25105263
 我是周粤驰,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F23864973
@@ -806,7 +793,7 @@ YJ-无语凝烟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2
 战争电影放映厅,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F21059618
 战士吹沙埃,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F30344039
 扁豆看电影,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F16028551
-扁豆看电影2,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F21059623
+扁豆看电影2,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F21059623
 扣人心弦海外悬疑大片 结局超乎想象,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F21059530
 扫地僧,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11342394
 扫黄先锋,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F29465855
@@ -850,6 +837,7 @@ YJ-无语凝烟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2
 明天吃啥好呢,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F20969130
 明日香世界第一可爱,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F21059530
 明月少年,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F23652238
+易中天品三国,https://yg.ygbox.de5.net/huya.php?id=11602032
 昔日女神柳清茶,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11279247
 星河信箱,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F20969101
 星球大战: 宇宙电影的起点,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F30080234
@@ -959,17 +947,20 @@ YJ-无语凝烟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2
 泡菜电影,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F25105448
 泱泱看剧,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F30373462
 洗冤录,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F29465851
+洪金宝,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11279251
+洪金宝 [线路2],http://173.208.234.146/live/vlhjb.m3u8
 活泼如清泉,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F30826141
 活泼有趣的熊猫,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F29982632
 流水迢迢,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F23865036
 流浪者行,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F20985829
 测测胆量！惊悚电影，笔仙神探,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F26355795
+浮生没有若梦,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11601986
 海星puff,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F20432221
 海浪拍岸热情妹,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F30080239
 海绵宝宝,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11352919
 海绵宝宝宝,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11352919
 涂涂观影团,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F30513350
-涵哥评电影,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F16865726
+涵哥评电影,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F16865726
 深秋有诗,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F29982627
 渐渐不想长大,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F31307674
 渔洞墨,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F26355767
@@ -995,7 +986,7 @@ YJ-无语凝烟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2
 溪水潺潺公子,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F30080175
 滴妹,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F20985788
 滴水恋,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F30080218
-漓江塔景区售票阿姨,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11602082
+漓江塔景区售票阿姨,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11602082
 电影_漫威,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11602034
 漫改电影系列 超强剑心来袭,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11336593
 漫长的季节,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11342393
@@ -1017,9 +1008,11 @@ YJ-无语凝烟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2
 燃到起鸡皮疙瘩！体育电影名场面，一次性看个够！,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F23864480
 爆燃屏幕！经典武打电影合集连播，拳拳到肉看过瘾,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F23865179
 爆笑喜剧电影 热辣滚烫保你平安,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11602031
-爆裂电影2,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F29982678
+爆裂电影2,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F29982678
 爱吃桃子的喵,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F18501378
 爱吃蛋蛋糕,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F30995188
+爱情公寓,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11336726
+爱情公寓 [线路2],http://173.208.234.146/live/vlaqgy.m3u8
 父辈都在铁路 这个电视剧我家三代人在追,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F880241
 电影犯罪片,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11352974
 犯罪电影合集  全员疯批！,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11352908
@@ -1046,7 +1039,7 @@ YJ-无语凝烟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2
 虎牙现场,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F20985839
 瑞克与莫蒂1-6，科幻动画神作,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F29982655
 瓦萨卡,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F20969131
-甄子丹电影,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11352935
+甄子丹,https://yg.ygbox.de5.net/huya.php?id=11352935
 甘雨超级甜,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F21059620
 甜甜,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F20985796
 甜美之声,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F21241784
@@ -1086,8 +1079,8 @@ YJ-无语凝烟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2
 科技这样玩,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11602033
 童可可,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11352967
 童心依旧，动画电影！哆啦A梦航海王,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11352878
-笑看风云,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F29465858
-笑看风云 [线路2],https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F23865058
+笑看风云,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F23865058
+笑看风云 [线路2],https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F29465858
 笑笑,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F20985764
 笙歌,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11352965
 第一放映室,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11352979
@@ -1160,6 +1153,7 @@ YJ-无语凝烟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2
 芳草细雨烟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F30080188
 苍苍不是猪,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F20985789
 苏仨,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11601972
+茱麗葉,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11602072
 草莓肠粉酱,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F23650774
 荒爷求生007,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F29468771
 荒野大世界,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F30298239
@@ -1177,6 +1171,7 @@ YJ-无语凝烟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2
 葱爆牛柳鱂魚,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F26355778
 葱花,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11352938
 蒲公英电影,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F28806637
+蓶1淳爷,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11336719
 薔薇六,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F26355799
 薛教授,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11342385
 薰衣草雀,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F30080143
@@ -1186,7 +1181,7 @@ YJ-无语凝烟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2
 虎虎剧社呀,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F29831106
 虹猫蓝兔系列|虹猫蓝兔官方,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F22592516
 蛮多的功夫,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F23740156
-电影蜘蛛侠,https://lb.lym.loc.cc/__stream?u=http%3A%2F%2Flive.metshop.top%2Fhuya%2F21059599%3Fcdn%3Dalicdn
+电影蜘蛛侠,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F21059599
 蝉噪见之矣,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F29982609
 街头熟男颜控社,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F20969118
 袖中忽见洮河北,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F26355788
@@ -1197,6 +1192,9 @@ YJ-无语凝烟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2
 西哥来了,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F10849208
 西塘美景,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F29465893
 西忆故人喧昨晚,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F26355804
+西游记,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F26355861
+西游记 [线路2],http://173.208.234.146/live/vlxyj.m3u8
+西游记 [线路3],https://txmov2.a.kwimgs.com/bs3/video-hls/5239093806671579134_hlsb.m3u8
 西游记2,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F29465859
 西班牙巴斯光年,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F30080256
 西红柿,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11601979
@@ -1217,9 +1215,11 @@ YJ-无语凝烟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2
 贝爷,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F20969143
 贷款小说家,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F30080249
 电影贺岁,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11601971
+电影贺岁 [线路2],https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11601986
 贺岁海外电影，春节笑哈哈,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F29982623
 赛博的朋克,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F29982649
 赛文777,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F21059607
+电影_赛车,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11279247
 赫丽摸宇，开始推理吧2！,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F23735126
 超人的归来,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F21059588
 超爽动作电影 九龙城寨精武英雄,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F10871113
@@ -1279,7 +1279,7 @@ YJ-无语凝烟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2
 阿呀呀阿sir,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F23865171
 阿咪阿咪,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F23864480
 阿夹,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F20985783
-阿斗归来了,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F13303478
+阿斗归来了,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F13303478
 阿斗归来了3,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F29982685
 阿杰cxj,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F30080234
 阿森木木木,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11601971
@@ -1307,6 +1307,7 @@ YJ-无语凝烟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2
 雪狐啸谷,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F30080251
 雪见,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F30765312
 雪豹,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F29580970
+露茜、,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F28274529
 露露姐,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11601964
 霸总傲天短剧,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F29465896
 青年电影馆,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F21388479
@@ -1323,7 +1324,6 @@ YJ-无语凝烟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2
 风中的蜡烛,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F20985856
 飙车的老司机,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11352894
 飞天女警,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11601958
-飞燕剧场,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F30705109
 飞鸟鸣春小满日,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F29982646
 香港刑侦实录,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F23865058
 香港喜剧大全,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F23865080
@@ -1341,6 +1341,7 @@ YJ-无语凝烟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2
 鬼吹灯之云南虫谷,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11352898
 鬼吹灯之怒晴湘西,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11602075
 鬼吹灯之昆仑神宫,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11601957
+鬼吹灯之精绝古城,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11352871
 鬼吹灯之龙岭迷窟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F29465863
 鬼畜娘,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F21241803
 魔幻手机|如意菜头,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11352966
@@ -1353,19 +1354,19 @@ YJ-无语凝烟,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2
 鸽宝小改改,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11601970
 鹿鼎记,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F23650774
 麋鹿,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F11342419
+黄渤电影,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11352876
 黄金圣母烂好人 刘三好,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F29465861
 黄金妖狐猫,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F30080157
 黄金屋,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F20969119
 电影_黑帮斗争,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11342419
-电影_黑帮片,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.metshop.top%2Fhuya%2F11336719
 黑羽,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F20985791
 鼻屎多少卡,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F30080195
 齐鲁影视,https://lb.lym.loc.cc/__stream?u=https%3A%2F%2Flive.ottiptv.cc%2Fhuya%2F29807061
 
 B站轮播,#genre#
-喵喵的松鸽鸽-官方游戏电影院（极致观影）,https://astar.cc.cd/bilibili/24543861
+一只铪基咪-双界争霸 铁剑VS僵尸快来一起玩,https://astar.cc.cd/bilibili/32409791
 摇摆阳一直努力-回味经典花手起飞,https://astar.cc.cd/bilibili/22674439
-杰瑞互游-弹幕僵尸对抗弹幕植物一起来玩吧,https://astar.cc.cd/bilibili/1746177161
+这不核礼-发弹幕种植物，快来一起打僵尸,https://astar.cc.cd/bilibili/22618845
 
 相声小品与音乐,#genre#
 DJ13首《经典老歌》,https://vd4.bdstatic.com/mda-igbpw1bm4vdxitj0/logo/sc/mda-igbpw1bm4vdxitj0.mp4
@@ -1381,7 +1382,6 @@ IPTV11戏曲,http://123.117.173.7:8118/rtp/239.3.1.78:4120
 梨园,https://vdse.bdstatic.com//5787b4fd8574dafb0362d30820022447.mp4?
 梨园 [线路2],https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=41543190cdf375f1c73207222bb96542&wsTime=1769313549
 爆笑小品大合集,https://live.ottiptv.cc/yy/1382736821
-相声小品,http://120.238.84.45:9901/tsfile/live/1081_1.m3u8?key=txiptv&playlive=1&authid=0
 粤语和华语经典歌曲【完整版】,https://vdse.bdstatic.com//2922763f303705ef65c46689578439ea.mp4
 精选韩宝仪经典歌曲10首,https://vdse.bdstatic.com//42d5ac65a9070eeab2513bf6bc65ea4d.mp4
 经典dj《站台》,https://vd2.bdstatic.com/mda-mju7bud6vwuub0nq/hd/cae_h264_nowatermark/1635484907845663119/mda-mju7bud6vwuub0nq.mp4
@@ -1393,7 +1393,6 @@ IPTV11戏曲,http://123.117.173.7:8118/rtp/239.3.1.78:4120
 24H地下交通站全,https://live.ottiptv.cc/yy/37880083
 8090年的热血与回忆,https://live.ottiptv.cc/yy/1356243352
 TVB千禧经典,http://php.jdshipin.com:8880/TVOD/iptv.php?id=tvbc
-TVB经典台,https://hrtv.118138.xyz/hr/VFZC57uP5YW45Y-w.m3u8
 YY用户,https://live.ottiptv.cc/yy/1382736795
 【武林客栈】,https://live.ottiptv.cc/yy/1382773728
 【狂飙】,https://live.ottiptv.cc/yy/1354806550
@@ -1403,19 +1402,17 @@ YY用户,https://live.ottiptv.cc/yy/1382736795
 一起来笑吧,https://live.ottiptv.cc/yy/1454859415
 不用加班真开心,https://live.ottiptv.cc/yy/1354930924
 中华英雄之风云再起,https://live.ottiptv.cc/yy/1354932402
-中国味道 第4季-美食纪录片,https://live.ottiptv.cc/yy/1382736845
+中国味道第4季-美食纪录片,https://live.ottiptv.cc/yy/1382736845
 【靓剑】乐乐陪看,https://live.ottiptv.cc/yy/1352946111
 九品芝麻官,https://alimov2.a.kwimgs.com/upic/2021/12/28/11/BMjAyMTEyMjgxMTIyMTJfNDAzMDAxOTlfNjM2NjgxODA5MTBfMF8z_b_B6a0bcfcdbdaac183fa7dcbcd3e11bcaf.mp4
-二号交通站,https://live.ottiptv.cc/yy/1354930965
-二号交通站 [线路2],https://live.ottiptv.cc/yy/1382735582
-亲爱的味道,https://live.ottiptv.cc/yy/1382749953
+二号交通站,https://live.ottiptv.cc/yy/1382735582
+二号交通站 [线路2],https://live.ottiptv.cc/yy/1354930965
 从溺水到冠军，热血泳坛励志传奇,https://live.ottiptv.cc/yy/1382736723
 他的一生竟然如此悲伤,https://live.ottiptv.cc/yy/1354930957
 以家人之名,https://live.ottiptv.cc/yy/1382736908
 你的回忆有我吗,https://live.ottiptv.cc/yy/1354889024
 侏罗纪复活战,https://live.ottiptv.cc/yy/1354930945
 儿大不由爹,https://live.ottiptv.cc/yy/1382745106
-兴风作浪 2：爆笑搞事再升级,https://live.ottiptv.cc/yy/1354936120
 兵王绝境狙杀,https://live.ottiptv.cc/yy/1382736833
 农家小菜,https://live.ottiptv.cc/yy/1382736894
 决战中的较量才是神仙打架,https://live.ottiptv.cc/yy/1382828769
@@ -1428,19 +1425,17 @@ YY用户,https://live.ottiptv.cc/yy/1382736795
 双月之城-国漫,https://live.ottiptv.cc/yy/1382736907
 发哥系列,https://live.ottiptv.cc/yy/1354888733
 叛逆者,https://live.ottiptv.cc/yy/1382736868
-史前一万年,https://live.ottiptv.cc/yy/1382736855
+名不虚传-韩剧,https://live.ottiptv.cc/yy/1382749904
 向日葵的爱恋-泰剧,https://live.ottiptv.cc/yy/1382749898
 呆萌飞行员,https://live.ottiptv.cc/yy/1354930968
-周星星系列,https://live.ottiptv.cc/yy/1354888671
-哈利波特全集,https://live.ottiptv.cc/yy/1382745105
 哑巴竟然会说话,https://live.ottiptv.cc/yy/1354932427
 哮天犬闹龙宫,https://live.ottiptv.cc/yy/1382736913
 啊咧,https://live.ottiptv.cc/yy/1459243913
 嗜血巨狼突袭人类,https://live.ottiptv.cc/yy/1382735560
 嘻嘻熙熙,https://live.ottiptv.cc/yy/1382735585
 四平青年喋血曼谷,https://live.ottiptv.cc/yy/1382749950
-回家的诱惑,https://live.ottiptv.cc/yy/1354658048
-回家的诱惑 [线路2],https://live.ottiptv.cc/yy/1354658043
+回家的诱惑,https://live.ottiptv.cc/yy/1354658043
+回家的诱惑 [线路2],https://live.ottiptv.cc/yy/1354658048
 国内经典玄幻,https://live.ottiptv.cc/yy/1354932444
 国内高分悬疑剧-风筝,https://live.ottiptv.cc/yy/1354931585
 国外经典—小鬼当家,https://live.ottiptv.cc/yy/1354658064
@@ -1450,6 +1445,7 @@ YY用户,https://live.ottiptv.cc/yy/1382736795
 大台风,https://live.ottiptv.cc/yy/1382735583
 大家车言论,https://live.ottiptv.cc/yy/1382570702
 大明王朝,https://live.ottiptv.cc/yy/1382736879
+大染坊,https://live.ottiptv.cc/yy/1353215589
 大汉贤后卫子夫,https://live.ottiptv.cc/yy/1382735569
 大江大河-高分影视推荐,https://live.ottiptv.cc/yy/1382736806
 大铸剑师传奇,https://live.ottiptv.cc/yy/1354932371
@@ -1462,16 +1458,19 @@ YY用户,https://live.ottiptv.cc/yy/1382736795
 宝莲灯前传,https://live.ottiptv.cc/yy/1354931631
 宫锁珠帘,https://live.ottiptv.cc/yy/1354926666
 宰相刘罗锅,https://live.ottiptv.cc/yy/1382745191
+宰相刘罗锅 [线路2],https://live.ottiptv.cc/yy/1353892468
+密子君,https://live.ottiptv.cc/yy/1382736717
 小敏,https://live.ottiptv.cc/yy/1382828771
 小朋友可爱到家了,https://live.ottiptv.cc/yy/1354930887
-少年歌行,https://live.ottiptv.cc/yy/1450556636
 少年歌行~1.2,https://live.ottiptv.cc/yy/29067083
+就是要疯狂,https://live.ottiptv.cc/yy/1354936145
 巅峰救援行动,https://live.ottiptv.cc/yy/1382736857
+巨蛛嗜血狂,https://live.ottiptv.cc/yy/1354930903
 带你领略四季的变化,https://live.ottiptv.cc/yy/1354930816
 幸运贩卖机,https://live.ottiptv.cc/yy/1354932407
 弹幕天团 下饭神剧,https://live.ottiptv.cc/yy/23512910
 强悍“杀猪婆”的励志人生,https://live.ottiptv.cc/yy/1354658062
-彪哥逆袭笑翻天,https://live.ottiptv.cc/yy/1354936170
+影视小艺,https://live.ottiptv.cc/yy/1382737886
 忠诚无畏，战犬出击,https://live.ottiptv.cc/yy/1354930225
 怀旧合集,http://vodcdn.video.taobao.com/oss/ali-video/8f45a35108ebe1b1951d2936007e3cd0/video.m3u8
 怀旧音乐,http://vodcdn.video.taobao.com/oss/ali-video/84722d96b62883dafdcc154afbf0bb03/video.m3u8
@@ -1479,15 +1478,14 @@ YY用户,https://live.ottiptv.cc/yy/1382736795
 我爱我家,https://live.ottiptv.cc/yy/1382735557
 我的父亲我的兵,https://live.ottiptv.cc/yy/1353413714
 战俘营大逃亡,https://live.ottiptv.cc/yy/1354930915
-战狼10086,https://live.ottiptv.cc/yy/1382773686
 战狼7吴京退役,https://live.ottiptv.cc/yy/1382773714
 抗战神剧,https://live.ottiptv.cc/yy/1507704566
 抗日神片，燃爆抗战热血魂,https://live.ottiptv.cc/yy/1354926600
 护卫者守护真情,https://live.ottiptv.cc/yy/1382735627
+拳拳到肉，搏击燃情,https://live.ottiptv.cc/yy/1382736870
 搬山道人之落天荒,https://live.ottiptv.cc/yy/1382736916
 新世界,https://live.ottiptv.cc/yy/1382736850
 新时代农村青年的热血奋斗记,https://live.ottiptv.cc/yy/1382736715
-新独臂刀诠释老派暴力美学,https://live.ottiptv.cc/yy/1353413683
 施公奇案2-欧阳震华,https://live.ottiptv.cc/yy/1382736824
 无厘头的出处,https://live.ottiptv.cc/yy/1354930891
 无双花木兰,https://live.ottiptv.cc/yy/1382749917
@@ -1495,12 +1493,10 @@ YY用户,https://live.ottiptv.cc/yy/1382736795
 最佳时机：命运转角的最佳抉择与奔赴,https://live.ottiptv.cc/yy/1354936207
 最美的青春,https://live.ottiptv.cc/yy/1382851530
 有个精灵闺蜜是种什么神仙体验,https://live.ottiptv.cc/yy/1354889015
-本山快乐营1,https://live.ottiptv.cc/yy/1354936209
 本山快乐营2,https://live.ottiptv.cc/yy/1382736718
 机械战警1-3,https://live.ottiptv.cc/yy/1382736854
 杀机四伏,https://live.ottiptv.cc/yy/1354936195
 村里来了个洋媳妇,https://live.ottiptv.cc/yy/1354936181
-横行不霸道,https://live.ottiptv.cc/yy/1354930189
 欢乐一起看,https://live.ottiptv.cc/yy/1354930926
 欢乐集结号,https://live.ottiptv.cc/yy/1382735550
 欢乐集结号2,https://live.ottiptv.cc/yy/1354930919
@@ -1510,26 +1506,32 @@ YY用户,https://live.ottiptv.cc/yy/1382736795
 欢乐颂,https://live.ottiptv.cc/yy/1382851577
 欢喜冤家宜解不宜结,https://live.ottiptv.cc/yy/1382736853
 欢喜冤家的爱情-夏日乐悠悠,https://live.ottiptv.cc/yy/1354936191
+每天都要快乐哦！,https://live.ottiptv.cc/yy/1354930909
 毒力觉醒的异能逆袭狂潮,https://live.ottiptv.cc/yy/1354926735
 毒液：致命守护者,https://live.ottiptv.cc/yy/1382745095
 水怪2黑木林,https://live.ottiptv.cc/yy/1354936221
 求索纪录,http://192.151.150.154/live/qsjl.m3u8
+求索纪录 [线路2],http://38.75.136.137:98/gslb/dsdqpub/qsjl.m3u8?auth=testpub
 沉浸式体验深海死斗,https://live.ottiptv.cc/yy/1354936169
 没大哥求VP,https://live.ottiptv.cc/yy/1351537467
 河山,https://live.ottiptv.cc/yy/1382749952
+沸点,https://live.ottiptv.cc/yy/1354926622
+法证先锋,https://live.ottiptv.cc/yy/1354930939
 泰式欢乐超上头,https://live.ottiptv.cc/yy/1354936217
+济公,https://live.ottiptv.cc/yy/1355265814
+海南文旅,http://hainan.lbds.us.ci/?id=6
+海南新闻,http://hainan.lbds.us.ci/?id=3
+海南自贸,http://hainan.lbds.us.ci/?id=1
 海洋幻梦-泰剧,https://live.ottiptv.cc/yy/1382749889
 淮水情深深,https://live.ottiptv.cc/yy/1382749888
+深海利剑,https://live.ottiptv.cc/yy/1382736906
 清官难当？看芝麻官如何破局,https://live.ottiptv.cc/yy/1382749909
 炊事班的故事,https://live.ottiptv.cc/yy/1382749901
-烈焰战车破黑暗,https://live.ottiptv.cc/yy/1382735559
 热血激辩社里的天才学霸神级对喷,https://live.ottiptv.cc/yy/1382745189
-熊出没之探险日记S1-国漫,https://live.ottiptv.cc/yy/1354930977
 熊出没之探险日记-森林探险记,https://live.ottiptv.cc/yy/1382745122
 燃眉追击（普通话）,https://live.ottiptv.cc/yy/1354936136
-爱在璀璨时,https://live.ottiptv.cc/yy/1354926671
-狂虐悍匪姐姐太飒了,https://live.ottiptv.cc/yy/1382828768
 狂飙,https://live.ottiptv.cc/yy/1382626335
+狄仁杰智破红瞳谜案,https://live.ottiptv.cc/yy/1354936116
 瓦尔多,https://live.ottiptv.cc/yy/1354936122
 生死极速救援,https://live.ottiptv.cc/yy/1382736719
 田园生活,https://live.ottiptv.cc/yy/1382736898
@@ -1537,6 +1539,7 @@ YY用户,https://live.ottiptv.cc/yy/1382736795
 百家讲坛-红楼梦篇,https://live.ottiptv.cc/yy/1382741639
 皮皮虾总裁也太沙雕了,https://live.ottiptv.cc/yy/1354936210
 监狱风云2,https://live.ottiptv.cc/yy/1354933540
+看十四天之暖春来如何治愈严冬,https://live.ottiptv.cc/yy/1354936154
 真心想让你幸福,https://live.ottiptv.cc/yy/1382736876
 知否知否应是绿肥红瘦,https://live.ottiptv.cc/yy/1354936134
 神偷次世代,https://live.ottiptv.cc/yy/1382749907
@@ -1544,39 +1547,40 @@ YY用户,https://live.ottiptv.cc/yy/1382736795
 笑傲帮,https://live.ottiptv.cc/yy/1382735555
 笑傲江湖 第1季,https://live.ottiptv.cc/yy/1382749896
 第8号当铺,https://live.ottiptv.cc/yy/1382736905
+紧急营救,https://live.ottiptv.cc/yy/1354926676
 经典合集,http://vodcdn.video.taobao.com/oss/ali-video/fe68ff471420aaefcb3a7f4f413ad3f4/video.m3u8
-经典合集 [线路2],http://120.196.235.42:9901/tsfile/live/1045_1.m3u8?key=txiptv&playlive=1&authid=0
+经典反转之战,https://live.ottiptv.cc/yy/1382736861
 经典合集2,http://vodcdn.video.taobao.com/oss/ali-video/f2b27944f9960f3dbb2c6dd6c4679747/video.m3u8
-缺宅男女,https://live.ottiptv.cc/yy/1354930937
-老妖鬼片,https://live.ottiptv.cc/yy/1354952229
+老九门24,https://live.ottiptv.cc/yy/1355171357
+老夫少妻搞笑忘年恋,https://live.ottiptv.cc/yy/1354932391
 老广的味道 第3季-美食纪录片,https://live.ottiptv.cc/yy/1382735565
 老广的味道-美食之旅,https://live.ottiptv.cc/yy/1354932375
-能耐大了第1季,https://live.ottiptv.cc/yy/1354930195
 致命伴旅,https://live.ottiptv.cc/yy/1382736852
-艾迪格里芬：经典就是我,https://live.ottiptv.cc/yy/1354932409
 苍狼特战突击,https://live.ottiptv.cc/yy/1382736849
+苦乐村官,https://live.ottiptv.cc/yy/1382736864
 萌妹特攻队爆笑出击,https://live.ottiptv.cc/yy/1354930971
 萌鸡小队S1-国漫,https://live.ottiptv.cc/yy/1382736904
 薛仁贵传奇,https://live.ottiptv.cc/yy/1355260662
 请回答1988,https://live.ottiptv.cc/yy/1354932362
+豪哥带我们发财,https://live.ottiptv.cc/yy/23402146
 赌神-发哥,https://live.ottiptv.cc/yy/1354889044
 超燃警匪片,https://live.ottiptv.cc/yy/1382735576
 超精彩武打场景,https://live.ottiptv.cc/yy/1354936131
 躺平还是奋斗？搞笑中见真谛,https://live.ottiptv.cc/yy/1382851586
 轻松+愉快,https://live.ottiptv.cc/yy/1382736874
-迈阿密行动街头狂飙,https://live.ottiptv.cc/yy/1354936228
+辣警狂花,https://live.ottiptv.cc/yy/1382736892
 这反差萌让猫奴顶不住,https://live.ottiptv.cc/yy/1354930984
 这才是真巨星养成记,https://live.ottiptv.cc/yy/1382735561
 这部剧你居然没看过？,https://live.ottiptv.cc/yy/1354932355
-进来 陪你看电视,https://live.ottiptv.cc/yy/1353518742
 远去的飞鹰-影视剧,https://live.ottiptv.cc/yy/1354930912
 逃学威龙2,https://alimov2.a.kwimgs.com/upic/2021/12/28/16/BMjAyMTEyMjgxNjUxMzhfNDAzMDAxOTlfNjM2ODQ1ODYxNzhfMF8z_b_Ba5bdfedb34d432e906dbc401975d5387.mp4
 野山鹰-影视剧,https://live.ottiptv.cc/yy/1354932395
 金牌配角达叔系列,https://live.ottiptv.cc/yy/1354888728
 铁甲狂猴雷霆,https://live.ottiptv.cc/yy/1382735552
-霸星降临,https://live.ottiptv.cc/yy/1354936168
+间接伤害,https://live.ottiptv.cc/yy/1354936128
 霹雳火：速度与激情,https://live.ottiptv.cc/yy/1382736895
 靓剑,https://live.ottiptv.cc/yy/1382658790
 非典型恋爱,https://live.ottiptv.cc/yy/1354936157
 音乐才女与霸道总裁的治愈之恋,https://live.ottiptv.cc/yy/1382735573
 飓风营救,https://live.ottiptv.cc/yy/1382735547
+马永贞,https://live.ottiptv.cc/yy/1382736866
