@@ -1,48 +1,48 @@
 {
-  "updated_at_cst": "2026-12-30 09:16:19 CST",
-  "total_candidates": 31927,
-  "checked_count": 3748,
-  "carousel_candidates": 2852,
-  "unique_carousel_programs": 501,
-  "valid_carousel_count": 549,
-  "invalid_carousel_count": 2233,
-  "merged_duplicates_count": 70,
-  "valid_all_count": 782,
-  "invalid_all_count": 2783,
-  "avg_latency_ms": 814,
-  "avg_speed_kbps": 3022.0,
+  "updated_at_cst": "2026-12-31 09:00:51 CST",
+  "total_candidates": 38244,
+  "checked_count": 3757,
+  "carousel_candidates": 2858,
+  "unique_carousel_programs": 441,
+  "valid_carousel_count": 491,
+  "invalid_carousel_count": 2307,
+  "merged_duplicates_count": 60,
+  "valid_all_count": 709,
+  "invalid_all_count": 2868,
+  "avg_latency_ms": 780,
+  "avg_speed_kbps": 2287.2,
   "top_carousel_groups": [
     {
       "group": "电影轮播",
-      "count": 30
+      "count": 29
     },
     {
       "group": "电视剧轮播",
-      "count": 17
+      "count": 21
     },
     {
       "group": "经典剧场",
-      "count": 15
+      "count": 12
     },
     {
       "group": "少儿动漫",
-      "count": 22
+      "count": 9
     },
     {
       "group": "历年春晚",
-      "count": 38
+      "count": 40
     },
     {
       "group": "斗鱼轮播",
-      "count": 96
+      "count": 35
     },
     {
       "group": "虎牙轮播",
-      "count": 296
+      "count": 305
     },
     {
       "group": "B站轮播",
-      "count": 1
+      "count": 10
     },
     {
       "group": "相声小品与音乐",
@@ -50,25 +50,14 @@
     },
     {
       "group": "综合轮播",
-      "count": 20
+      "count": 16
     }
   ],
   "discovered_github_repos": [
     {
-      "repo": "Free-TV/IPTV",
-      "stars": 22940,
-      "pushed_at": "2026-12-30",
-      "files": [
-        "playlists/playlist_latvia.m3u8",
-        "playlist.m3u8",
-        "flag_order.txt",
-        "playlists/playlist_uk.m3u8"
-      ]
-    },
-    {
       "repo": "zilong7728/Collect-IPTV",
-      "stars": 2999,
-      "pushed_at": "2026-12-30",
+      "stars": 3010,
+      "pushed_at": "2026-12-31",
       "files": [
         "best_sorted.m3u",
         "best_sorted.m3u8"
@@ -76,8 +65,8 @@
     },
     {
       "repo": "hujingguang/ChinaIPTV",
-      "stars": 2213,
-      "pushed_at": "2026-12-30",
+      "stars": 2216,
+      "pushed_at": "2026-12-31",
       "files": [
         "HunanTV1.m3u8",
         "HunanTV2.m3u8",
@@ -87,8 +76,8 @@
     },
     {
       "repo": "Supprise0901/TVBox_live",
-      "stars": 1085,
-      "pushed_at": "2026-12-30",
+      "stars": 1086,
+      "pushed_at": "2026-12-31",
       "files": [
         "live.txt",
         "Tv_search/🇭🇰港台.txt",
@@ -98,8 +87,8 @@
     },
     {
       "repo": "cluntop/tvbox",
-      "stars": 849,
-      "pushed_at": "2026-12-30",
+      "stars": 854,
+      "pushed_at": "2026-12-31",
       "files": [
         "lib/4gtv.txt",
         "lib/iptv.m3u",
@@ -109,8 +98,8 @@
     },
     {
       "repo": "yujian0815/fnmedia-ext",
-      "stars": 773,
-      "pushed_at": "2026-12-30",
+      "stars": 778,
+      "pushed_at": "2026-12-31",
       "files": [
         "proxy/assets/placeholder/placeholder.m3u8",
         "proxy/assets/hongguo-web/core/UPSTREAM-说明.txt"
@@ -118,8 +107,8 @@
     },
     {
       "repo": "CCSH/IPTV",
-      "stars": 648,
-      "pushed_at": "2026-12-30",
+      "stars": 649,
+      "pushed_at": "2026-12-31",
       "files": [
         "live.txt",
         "live_lite.m3u",
@@ -127,19 +116,9 @@
       ]
     },
     {
-      "repo": "euzu/tuliprox",
-      "stars": 627,
-      "pushed_at": "2026-12-30",
-      "files": [
-        "config/user.txt",
-        "plugins/examples/matrix-notifier/demo/input.m3u",
-        "plugins/examples/sports-enricher/demo/playlist.m3u"
-      ]
-    },
-    {
       "repo": "atsushi444/iptv",
       "stars": 315,
-      "pushed_at": "2026-12-30",
+      "pushed_at": "2026-12-31",
       "files": [
         "tv.m3u",
         "channel/CN.txt",
@@ -149,8 +128,8 @@
     },
     {
       "repo": "doms9/iptv",
-      "stars": 310,
-      "pushed_at": "2026-12-30",
+      "stars": 311,
+      "pushed_at": "2026-12-31",
       "files": [
         "M3U8/TV.m3u8",
         "M3U8/base.m3u8",
@@ -159,28 +138,9 @@
       ]
     },
     {
-      "repo": "fk0u/once-home",
-      "stars": 242,
-      "pushed_at": "2026-12-30",
-      "files": [
-        "data/once/live.m3u",
-        "debloat-list.txt",
-        "website/public/llms.txt",
-        "launcher/src/main/baseline-prof.txt"
-      ]
-    },
-    {
-      "repo": "abusaeeidx/Mrgify-BDIX-IPTV",
-      "stars": 157,
-      "pushed_at": "2026-12-30",
-      "files": [
-        "playlist.m3u"
-      ]
-    },
-    {
-      "repo": "torysuper/IPTV-P",
-      "stars": 115,
-      "pushed_at": "2026-12-30",
+      "repo": "illbnm/iptv",
+      "stars": 55,
+      "pushed_at": "2026-12-31",
       "files": [
         "CCTV.m3u",
         "CNTV.m3u",
@@ -188,17 +148,9 @@
       ]
     },
     {
-      "repo": "Baron-Chen/iptv",
-      "stars": 60,
-      "pushed_at": "2026-12-30",
-      "files": [
-        "IPTV.m3u"
-      ]
-    },
-    {
       "repo": "Inliang/tvbox",
-      "stars": 47,
-      "pushed_at": "2026-12-30",
+      "stars": 48,
+      "pushed_at": "2026-12-31",
       "files": [
         "lib/iptv.m3u",
         "lib/live-4k.m3u",
@@ -207,20 +159,53 @@
       ]
     },
     {
+      "repo": "4yt1k/m3u-autoupdate",
+      "stars": 46,
+      "pushed_at": "2026-12-31",
+      "files": [
+        "output/result.m3u",
+        "output/result.txt",
+        "output/user_result.m3u",
+        "output/user_result.txt"
+      ]
+    },
+    {
       "repo": "saeidrahmanbd/BDIX-IPTV",
       "stars": 37,
-      "pushed_at": "2026-12-30",
+      "pushed_at": "2026-12-31",
       "files": [
         "IPTV-Playlist.m3u",
         "International-Playlist.m3u"
       ]
     },
     {
-      "repo": "liwei9745/tvbox-lan",
-      "stars": 27,
-      "pushed_at": "2026-12-30",
+      "repo": "antonio-bravo/m3u",
+      "stars": 16,
+      "pushed_at": "2026-12-31",
       "files": [
-        "openclash/domains.txt"
+        "lista_zicotv.m3u",
+        "lista_tv247us.m3u",
+        "lista_tvnow247.m3u",
+        "lista_daddylive.m3u"
+      ]
+    },
+    {
+      "repo": "IvanStoilov2/iptv",
+      "stars": 11,
+      "pushed_at": "2026-12-31",
+      "files": [
+        "bg.m3u"
+      ]
+    },
+    {
+      "repo": "SPxMM3R1/lista-m3u",
+      "stars": 11,
+      "pushed_at": "2026-12-31",
+      "files": [
+        "data/lista2-tvvoo-bloque.m3u",
+        "1.m3u",
+        "2.m3u",
+        "m3u.m3u"
       ]
     }
   ],
@@ -238,8 +223,8 @@
       "url": "http://r.jdshipin.com/Voac4",
       "valid": true,
       "reason": "ok",
-      "latency_ms": 47,
-      "speed_kbps": 2009.4,
+      "latency_ms": 44,
+      "speed_kbps": 737.5,
       "final_norm": "https://cdn3.indevs.in/stream/live/tvbxh/stream_0.php"
     },
     {
@@ -253,7 +238,7 @@
     {
       "url": "https://hrtv.118138.xyz/hr/VFZCIOaYn-ays-eypA.m3u8",
       "valid": false,
-      "reason": "Slow HLS segment (19 KB/s)",
+      "reason": "SocketTimeoutError",
       "latency_ms": null,
       "speed_kbps": null,
       "final_norm": ""
@@ -270,32 +255,32 @@
       "url": "https://cdn3.indevs.in/stream/live/tvbxh/",
       "valid": true,
       "reason": "ok",
-      "latency_ms": 89,
-      "speed_kbps": 2525.1,
+      "latency_ms": 136,
+      "speed_kbps": 1817.0,
       "final_norm": "https://cdn3.indevs.in/stream/live/tvbxh/stream_0.php"
     },
     {
       "url": "http://r.jdshipin.com/Voac4",
       "valid": true,
       "reason": "ok",
-      "latency_ms": 47,
-      "speed_kbps": 2009.4,
+      "latency_ms": 44,
+      "speed_kbps": 737.5,
       "final_norm": "https://cdn3.indevs.in/stream/live/tvbxh/stream_0.php"
     },
     {
       "url": "https://cdn6.cc.cd/163189/tvbxh",
       "valid": true,
       "reason": "ok",
-      "latency_ms": 104,
-      "speed_kbps": 1342.2,
+      "latency_ms": 119,
+      "speed_kbps": 1869.3,
       "final_norm": "https://cdn6.cc.cd/163189/tvbxh"
     },
     {
       "url": "https://cdn.qd.je/163189.php?id=tvbxh",
       "valid": true,
       "reason": "ok",
-      "latency_ms": 103,
-      "speed_kbps": 3702.8,
+      "latency_ms": 110,
+      "speed_kbps": 2936.7,
       "final_norm": "https://cdn6.cc.cd/163189/tvbxh"
     },
     {
@@ -310,16 +295,16 @@
       "url": "http://120.198.95.220:9901/tsfile/live/1005_1.m3u8?key=txiptv&playlive=1&down=1",
       "valid": false,
       "reason": "Stalled during 4.5s continuous playback",
-      "latency_ms": 462,
-      "speed_kbps": 101.9,
+      "latency_ms": 370,
+      "speed_kbps": 50.8,
       "final_norm": "http://120.198.95.220:9901/tsfile/live/1005_1.m3u8"
     },
     {
       "url": "http://112.92.129.96:9898/hls/122/index.m3u8",
       "valid": false,
       "reason": "Stalled during 4.5s continuous playback",
-      "latency_ms": 385,
-      "speed_kbps": 248.9,
+      "latency_ms": 427,
+      "speed_kbps": 227.8,
       "final_norm": "http://112.92.129.96:9898/hls/122/index.m3u8"
     }
   ],
